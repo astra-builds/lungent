@@ -1,6 +1,6 @@
 /**
  * IndexedDB Offline Storage Engine
- * Phase 1.21 — Limited Offline Functionality
+ * Phase 1.21 - Limited Offline Functionality
  *
  * Provides structured, encrypted local storage for assessment drafts.
  * Enforces user and patient access isolation with quota management.

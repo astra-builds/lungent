@@ -202,8 +202,7 @@ export function ClinicalAlertsClient({ initialAlerts }: ClinicalAlertsClientProp
                           <span className="font-semibold">{isBn ? 'নিষ্পত্তির মন্তব্য: ' : 'Clinician Resolution Notes: '}</span>
                           <span>{alt.resolutionNotes}</span>
                           {alt.resolvedByName && (
-                            <div className="text-[11px] text-muted-foreground mt-0.5">
-                              — {alt.resolvedByName} ({alt.resolvedAt ? alt.resolvedAt.slice(0, 10) : ''})
+                            <div className="text-[11px] text-muted-foreground mt-0.5"> - {alt.resolvedByName} ({alt.resolvedAt ? alt.resolvedAt.slice(0, 10) : ''})
                             </div>
                           )}
                         </div>

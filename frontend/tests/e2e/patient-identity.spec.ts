@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.6 — Patient Identity & Management E2E Suite', () => {
+test.describe('Phase 1.6 - Patient Identity & Management E2E Suite', () => {
   test('displays centralized patient directory with search, filter, and privacy masking', async ({
     page,
   }) => {
@@ -49,7 +49,7 @@ test.describe('Phase 1.6 — Patient Identity & Management E2E Suite', () => {
     await expect(page.locator('text=/Potential Duplicate Matches Detected/i')).toBeVisible()
     await expect(page.locator('text=LGT-2026-8K2M7P').first()).toBeVisible()
 
-    // Staff decides this is a distinct new patient and clicks "Confirmed Distinct Person — Proceed to Register"
+    // Staff decides this is a distinct new patient and clicks "Confirmed Distinct Person - Proceed to Register"
     const proceedBtn = page.getByRole('button', { name: /Confirmed Distinct Person/i })
     await expect(proceedBtn).toBeVisible()
     await proceedBtn.click()

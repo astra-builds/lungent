@@ -95,13 +95,13 @@ function seedBenchmarkScreeningRecords() {
     criteriaEvaluations: [
       {
         criterionKey: 'age_range',
-        criterionLabel: 'Age Criterion (50–80 years)',
+        criterionLabel: 'Age Criterion (5 - 0 years)',
         criterionRuleDescription: 'Individual must be between 50 and 80 years of age.',
         requiredValueExpression: '50 <= age <= 80',
         patientActualValue: '58 years',
         status: 'met',
         isBlockingExclusion: false,
-        clinicalExplanation: 'Age 58 is within 50–80 range.',
+        clinicalExplanation: 'Age 58 is within 5 - 0 range.',
       },
       {
         criterionKey: 'pack_years',
@@ -154,7 +154,7 @@ function seedBenchmarkScreeningRecords() {
       ],
       whatThisMeans: 'The individual satisfies the inclusion criteria under USPSTF 2021 for annual Low-Dose CT screening.',
       whatThisDoesNotMean: 'Screening eligibility is NOT a diagnosis of lung cancer. Ineligibility does not mean zero risk.',
-      guidelineCitation: 'JAMA. 2021;325(10):962–970.',
+      guidelineCitation: 'JAMA. 2021;325(10):96 - 70.',
       symptomPriorityWarning: null,
     },
     executedBy: 'usr-clinician-001',

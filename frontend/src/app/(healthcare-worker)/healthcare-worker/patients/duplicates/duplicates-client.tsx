@@ -424,7 +424,7 @@ export function DuplicatesClient({ initialCandidates }: DuplicatesClientProps) {
                                 {t.registration.dobLabel} / {t.registration.ageLabel}
                               </span>
                               <span className="text-foreground">
-                                {primary.dateOfBirth || `${primary.approximateAge || '—'} yrs`}
+                                {primary.dateOfBirth || `${primary.approximateAge || '-'} yrs`}
                               </span>
                             </div>
                             <div>
@@ -449,7 +449,7 @@ export function DuplicatesClient({ initialCandidates }: DuplicatesClientProps) {
                                 {t.registration.divisionLabel}
                               </span>
                               <span className="text-foreground">
-                                {primary.addressDivision || '—'}
+                                {primary.addressDivision || '-'}
                               </span>
                             </div>
                           </div>
@@ -506,7 +506,7 @@ export function DuplicatesClient({ initialCandidates }: DuplicatesClientProps) {
                                 {t.registration.dobLabel} / {t.registration.ageLabel}
                               </span>
                               <span className="text-foreground">
-                                {secondary.dateOfBirth || `${secondary.approximateAge || '—'} yrs`}
+                                {secondary.dateOfBirth || `${secondary.approximateAge || '-'} yrs`}
                               </span>
                             </div>
                             <div>
@@ -531,7 +531,7 @@ export function DuplicatesClient({ initialCandidates }: DuplicatesClientProps) {
                                 {t.registration.divisionLabel}
                               </span>
                               <span className="text-foreground">
-                                {secondary.addressDivision || '—'}
+                                {secondary.addressDivision || '-'}
                               </span>
                             </div>
                           </div>

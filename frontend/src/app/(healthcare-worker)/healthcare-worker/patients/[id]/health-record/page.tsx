@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const patientId = patient?.patientId || id
 
   return {
-    title: `Health Record — ${name} (${patientId}) | Lungent`,
+    title: `Health Record - ${name} (${patientId}) | Lungent`,
     description: `Comprehensive longitudinal health information ledger, clinical measurements, exposures, and verification records for ${patientId}.`,
   }
 }

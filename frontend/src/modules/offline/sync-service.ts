@@ -1,6 +1,6 @@
 /**
  * Client-Side Offline Synchronization Service
- * Phase 1.21 — Limited Offline Functionality
+ * Phase 1.21 - Limited Offline Functionality
  *
  * Coordinates draft queueing, automatic online synchronization, retry handling,
  * and conflict detection dispatch.

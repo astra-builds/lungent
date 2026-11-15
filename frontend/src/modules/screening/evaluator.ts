@@ -96,7 +96,7 @@ export class ScreeningEligibilityEvaluator {
     const ageMet = d.age >= latestVersion.minAge && d.age <= latestVersion.maxAge
     evaluations.push({
       criterionKey: 'age_range',
-      criterionLabel: `Age Criterion (${latestVersion.minAge}–${latestVersion.maxAge} years)`,
+      criterionLabel: `Age Criterion (${latestVersion.minAge}-${latestVersion.maxAge} years)`,
       criterionRuleDescription: `Individual must be between ${latestVersion.minAge} and ${latestVersion.maxAge} years of age.`,
       requiredValueExpression: `${latestVersion.minAge} <= age <= ${latestVersion.maxAge}`,
       patientActualValue: `${d.age} years`,
@@ -230,7 +230,7 @@ export class ScreeningEligibilityEvaluator {
     } else if (evaluations.every((e) => e.status === 'met')) {
       outcome = 'eligible'
       execStatus = 'completed'
-      summary = `Eligible for lung cancer screening under ${guideline.name}. Meets all criteria: age ${d.age} (window ${latestVersion.minAge}–${latestVersion.maxAge}), ${d.packYears.toFixed(1)} pack-years (threshold ≥${latestVersion.minPackYears}), and qualifying smoking status.`
+      summary = `Eligible for lung cancer screening under ${guideline.name}. Meets all criteria: age ${d.age} (window ${latestVersion.minAge}-${latestVersion.maxAge}), ${d.packYears.toFixed(1)} pack-years (threshold ≥${latestVersion.minPackYears}), and qualifying smoking status.`
     } else {
       outcome = 'not_eligible'
       execStatus = 'completed'

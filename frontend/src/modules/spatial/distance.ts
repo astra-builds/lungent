@@ -50,7 +50,7 @@ export function validateCoordinates(
     ) {
       return {
         isValid: false,
-        error: `Coordinates (${lat}, ${lon}) fall outside the geographical bounding box of Bangladesh (${BANGLADESH_BOUNDS.minLat}°–${BANGLADESH_BOUNDS.maxLat}°N, ${BANGLADESH_BOUNDS.minLon}°–${BANGLADESH_BOUNDS.maxLon}°E).`,
+        error: `Coordinates (${lat}, ${lon}) fall outside the geographical bounding box of Bangladesh (${BANGLADESH_BOUNDS.minLat}°-${BANGLADESH_BOUNDS.maxLat}°N, ${BANGLADESH_BOUNDS.minLon}°-${BANGLADESH_BOUNDS.maxLon}°E).`,
       }
     }
   }
@@ -107,7 +107,7 @@ export function isWithinRadius(
 }
 
 /**
- * Converts geographic coordinates (WGS84) to relative 0–100% SVG coordinates within Bangladesh bounds.
+ * Converts geographic coordinates (WGS84) to relative  - 00% SVG coordinates within Bangladesh bounds.
  * Useful for lightweight, zero-dependency, responsive vector map rendering.
  */
 export function projectCoordinatesToSvg(

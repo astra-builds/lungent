@@ -265,7 +265,7 @@ export function AILoadingSequence() {
 
       {/* Render Cold-Start Reassurance Footer */}
       <p className="text-center text-[11px] sm:text-xs text-muted-foreground/80 mt-4 leading-relaxed">
-        <span className="font-semibold text-primary/90">Note:</span> Free tier backend instances enter sleep when idle and may take 30–60s to boot on initial request. Please keep this tab open.
+        <span className="font-semibold text-primary/90">Note:</span> Free tier backend instances enter sleep when idle and may take 3 - 0s to boot on initial request. Please keep this tab open.
       </p>
     </div>
   )

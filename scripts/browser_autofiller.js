@@ -1,5 +1,5 @@
 /**
- * Lungent — In-Browser Autofiller (Paste into F12 DevTools Console)
+ * Lungent - In-Browser Autofiller (Paste into F12 DevTools Console)
  * 1. Switches between tabs to mount all form sections.
  * 2. Uses native React prototype setters to bypass React synthetic state traps.
  * 3. Fills all text inputs, textareas, selects, and checks all high-scoring AI/Data checkboxes.

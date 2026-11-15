@@ -1,4 +1,4 @@
-# LUNGENT V2.0 — BUGS, MISMATCHES & DEFECT LOG
+# LUNGENT V2.0 - BUGS, MISMATCHES & DEFECT LOG
 **Audit Standard:** Comprehensive Failure-Mode & Quality Assurance Audit  
 **System Target:** Lungent V2.0 Full-Stack Application  
 **Last Updated:** November 7, 2026  
@@ -23,8 +23,8 @@
 
 ### BUG-001: SHAP Visualization Key Divergence
 - **File Affected:**
-  - `Lungent V2.0/backend/predictor.py` (Line 230–248)
-  - `Lungent V2.0/frontend/src/app/(public)/ai-assessment/ai-assessment-client.tsx` (Line 160–210)
+  - `Lungent V2.0/backend/predictor.py` (Line 23 - 48)
+  - `Lungent V2.0/frontend/src/app/(public)/ai-assessment/ai-assessment-client.tsx` (Line 16 - 10)
 - **Problem Statement:** The explainability dashboard is a key requirement of the AI Detail Usage criteria. In early testing, the SHAP waterfall bars were collapsing to 0px or displaying `NaN%`, preventing clinicians from visually auditing feature attribution.
 - **Verification Evidence:**
   Executed inference on test vector:
@@ -41,7 +41,7 @@
 
 ### BUG-002: Borderline Evaluator Persona Misclassification
 - **File Affected:**
-  - `Lungent V2.0/frontend/src/app/(public)/ai-assessment/ai-assessment-client.tsx` (Line 80–110)
+  - `Lungent V2.0/frontend/src/app/(public)/ai-assessment/ai-assessment-client.tsx` (Line 8 - 10)
 - **Problem Statement:** The tri-tier threshold system is the scientific cornerstone of Lungent V2.0 ($t_{\text{out}} = 0.000301$, $t_{\text{in}} = 0.006265$). If the Borderline preset button triggers `REFER`, judges cannot evaluate the intermediate `REVIEW` shared decision-making workflow.
 - **Verification Evidence:**
   Loaded Borderline preset in clinical interface:

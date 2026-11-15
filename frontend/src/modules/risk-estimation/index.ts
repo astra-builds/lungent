@@ -1,6 +1,6 @@
 /**
  * Risk Estimation Engine Module
- * Phase 1.12 — Asymptomatic Preventive Pathway Risk Estimation & Clinical Governance
+ * Phase 1.12 - Asymptomatic Preventive Pathway Risk Estimation & Clinical Governance
  */
 
 export * from './types'

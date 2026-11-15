@@ -119,7 +119,7 @@ describe('FormField & Accessibility Bindings', () => {
 describe('Logo Component', () => {
   it('renders brand wordmark and accessible label', () => {
     render(<Logo variant="full" showTagline />)
-    expect(screen.getByLabelText('Lungent — Home')).toBeInTheDocument()
+    expect(screen.getByLabelText('Lungent - Home')).toBeInTheDocument()
     expect(screen.getByText(/Understand risk/i)).toBeInTheDocument()
   })
 })

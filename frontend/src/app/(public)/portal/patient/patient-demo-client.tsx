@@ -51,7 +51,7 @@ export function PatientDemoClient() {
       exposure: 'Indoor Wood Cooking & Ambient Particulates',
       riskTier: 'REVIEW',
       riskColor: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
-      action: 'Scheduled Clinical Review: Recommended routine follow-up with a local healthcare provider within 3–6 months.',
+      action: 'Scheduled Clinical Review: Recommended routine follow-up with a local healthcare provider within  -  months.',
       guidance: 'Your risk score is intermediate. Because you successfully ceased smoking, your overall trajectory is improving, but past exposure warrants periodic checkups.',
       factors: ['Moderate Past Tobacco Use', 'Indoor Biomass Smoke Exposure', 'Smoking Cessation >5 Years (Protective)'],
     },

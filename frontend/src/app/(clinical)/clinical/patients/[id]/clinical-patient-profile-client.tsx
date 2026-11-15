@@ -326,7 +326,7 @@ export function ClinicalPatientProfileClient({
               <div className="rounded-lg border border-border p-3">
                 <span className="text-xs text-muted-foreground">{isBn ? 'জন্ম তারিখ / বয়স' : 'DOB / Age'}</span>
                 <div className="text-sm font-medium text-foreground">
-                  {patient.dateOfBirth || '—'} ({patient.approximateAge || 60} yrs)
+                  {patient.dateOfBirth || '-'} ({patient.approximateAge || 60} yrs)
                 </div>
               </div>
               <div className="rounded-lg border border-border p-3">
@@ -335,7 +335,7 @@ export function ClinicalPatientProfileClient({
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="text-xs text-muted-foreground">{isBn ? 'ফোন নম্বর' : 'Primary Phone'}</span>
-                <div className="text-sm font-medium text-foreground">{patient.phoneNumber || '—'}</div>
+                <div className="text-sm font-medium text-foreground">{patient.phoneNumber || '-'}</div>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="text-xs text-muted-foreground">{isBn ? 'জেলা / ঠিকানা' : 'District / Address'}</span>
@@ -403,7 +403,7 @@ export function ClinicalPatientProfileClient({
                               {mc.clinicalStatus}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-xs text-muted-foreground">{mc.treatmentSummary || '—'}</TableCell>
+                          <TableCell className="text-xs text-muted-foreground">{mc.treatmentSummary || '-'}</TableCell>
                           <TableCell>{renderProvenanceBadge(mc.dataSource, mc.verificationStatus === 'verified')}</TableCell>
                         </TableRow>
                       ))
@@ -623,9 +623,9 @@ export function ClinicalPatientProfileClient({
                               </Badge>
                             </TableCell>
                             <TableCell className="text-xs">
-                              {s.durationWeeks ? `${s.durationWeeks} weeks` : '—'}
+                              {s.durationWeeks ? `${s.durationWeeks} weeks` : '-'}
                             </TableCell>
-                            <TableCell className="text-xs text-muted-foreground">{s.notes || '—'}</TableCell>
+                            <TableCell className="text-xs text-muted-foreground">{s.notes || '-'}</TableCell>
                             <TableCell>{renderProvenanceBadge(s.dataSource, s.verificationStatus === 'verified')}</TableCell>
                           </TableRow>
                         )

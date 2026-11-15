@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.18 — Healthcare Referral and Follow-up Management', () => {
+test.describe('Phase 1.18 - Healthcare Referral and Follow-up Management', () => {
   test('1. Clinical Workspace: Renders Referrals Dashboard, KPIs, and Safety Policy', async ({ page }) => {
     await page.goto('/clinical/referrals')
 

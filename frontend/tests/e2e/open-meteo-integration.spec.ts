@@ -26,7 +26,7 @@ test.describe('Phase 1.16 Open-Meteo Air Quality API Integration', () => {
     // US EPA AQI Card
     const usAqiCard = page.getByTestId('us-aqi-card')
     await expect(usAqiCard).toBeVisible()
-    await expect(usAqiCard.getByText('US EPA AQI (0–500 Scale)')).toBeVisible()
+    await expect(usAqiCard.getByText('US EPA AQI ( - 00 Scale)')).toBeVisible()
     await expect(usAqiCard.getByText('Standard: 40 CFR Part 58')).toBeVisible()
 
     const usVal = await usAqiCard.getByTestId('us-aqi-value').innerText()
@@ -35,7 +35,7 @@ test.describe('Phase 1.16 Open-Meteo Air Quality API Integration', () => {
     // European CAQI Card
     const euAqiCard = page.getByTestId('eu-aqi-card')
     await expect(euAqiCard).toBeVisible()
-    await expect(euAqiCard.getByText('European CAQI (0–100 Scale)')).toBeVisible()
+    await expect(euAqiCard.getByText('European CAQI ( - 00 Scale)')).toBeVisible()
     await expect(euAqiCard.getByText('Standard: EEA Directive 2008/50/EC')).toBeVisible()
 
     const euVal = await euAqiCard.getByTestId('eu-aqi-value').innerText()

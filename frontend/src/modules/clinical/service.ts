@@ -476,7 +476,7 @@ export class ClinicalService {
         dateOfBirth: p.dateOfBirth || null,
         age,
         gender: p.gender,
-        primaryPhone: p.phoneNumber || '—',
+        primaryPhone: p.phoneNumber || '-',
         facilityId: p.primaryFacilityId,
         facilityName:
           p.primaryFacilityId === DEFAULT_FACILITY_ID ? DEFAULT_FACILITY_NAME : p.primaryFacilityId,

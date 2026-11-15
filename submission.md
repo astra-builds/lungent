@@ -1,4 +1,4 @@
-# AI Builders Congress 2026 — Official Submission Document
+# AI Builders Congress 2026 - Official Submission Document
 **Project Name:** Lungent  
 **Category:** Idea to Unicorn / Healthcare & Life Sciences AI  
 **Repository:** https://github.com/HYDRA-BD/LungCancer.NET  

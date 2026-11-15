@@ -216,7 +216,7 @@ export function ClinicalPatientsClient({ initialData }: ClinicalPatientsClientPr
                             {p.activeAlertsCount} {p.hasCriticalAlert ? 'CRITICAL' : 'Alert'}
                           </Badge>
                         ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
+                          <span className="text-xs text-muted-foreground">-</span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -226,11 +226,11 @@ export function ClinicalPatientsClient({ initialData }: ClinicalPatientsClientPr
                               {p.lastAssessmentType.replace(/_/g, ' ')}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
-                              {p.lastAssessmentDate ? p.lastAssessmentDate.slice(0, 10) : '—'}
+                              {p.lastAssessmentDate ? p.lastAssessmentDate.slice(0, 10) : '-'}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
+                          <span className="text-xs text-muted-foreground">-</span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -240,7 +240,7 @@ export function ClinicalPatientsClient({ initialData }: ClinicalPatientsClientPr
                             {p.nextFollowUpDate}
                           </div>
                         ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
+                          <span className="text-xs text-muted-foreground">-</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right">

@@ -16,7 +16,7 @@ Filesystem root used for resolution: E:\Hackathon Ai Congress\Lungent V2.0\front
 Possible causes:
   - node_modules is being reorganized by a concurrent install (e.g. pnpm adding a package with a `next` peer dependency). This is transient and should clear once the install completes.
   - node_modules/next was removed, renamed, or has a broken symlink.
-  - The workspace root is incorrect — see turbopack.root in the Next.js config docs for how to configure it.
+  - The workspace root is incorrect - see turbopack.root in the Next.js config docs for how to configure it.
   - In a monorepo, the Next.js package may only exist in a directory above the closest directory containing a package manager lockfile. The workspace root is detected by locating the nearest package manager lockfile.
   - Next.js is installed globally rather than as a project dependency. This is not supported; install it locally.
 

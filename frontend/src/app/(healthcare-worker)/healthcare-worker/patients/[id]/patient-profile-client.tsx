@@ -325,7 +325,7 @@ export function PatientProfileClient({ initialPatient }: PatientProfileClientPro
               <div className="flex justify-between py-1 border-b border-border/50">
                 <span className="text-muted-foreground">{t.registration.ageLabel}:</span>
                 <span className="font-semibold text-foreground">
-                  {patient.approximateAge || (patient.dateOfBirth ? new Date().getFullYear() - new Date(patient.dateOfBirth).getFullYear() : '—')}{' '}
+                  {patient.approximateAge || (patient.dateOfBirth ? new Date().getFullYear() - new Date(patient.dateOfBirth).getFullYear() : '-')}{' '}
                   {isBn ? 'বছর' : 'years'}
                 </span>
               </div>

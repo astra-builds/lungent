@@ -204,7 +204,7 @@ export function evaluateSelfCheck(responses: SelfCheckResponses): SelfCheckResul
 
   if (smokingStatus === 'current') {
     nextStepsEn.push(
-      'TOBACCO CESSATION: Quitting tobacco smoking—whether filtered cigarettes or bidis—is the single most impactful action to reduce further pulmonary disease risk. Ask your doctor about cessation support and nicotine replacement therapy.'
+      'TOBACCO CESSATION: Quitting tobacco smokin - hether filtered cigarettes or bidi - s the single most impactful action to reduce further pulmonary disease risk. Ask your doctor about cessation support and nicotine replacement therapy.'
     )
     nextStepsBn.push(
       'ধূমপান বর্জন: সিগারেট বা বিড়ি সম্পূর্ণ বর্জন করা ফুসফুসের দীর্ঘস্থায়ী ক্ষতি রোধের সবচেয়ে কার্যকর উপায়। প্রয়োজনে চিকিৎসকের সাহায্য নিন।'

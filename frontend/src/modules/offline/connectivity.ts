@@ -1,6 +1,6 @@
 /**
  * Connectivity Monitor and Heartbeat Probe
- * Phase 1.21 — Limited Offline Functionality
+ * Phase 1.21 - Limited Offline Functionality
  *
  * Combines browser online/offline events with active server reachability checks.
  * Provides resilient connectivity detection:

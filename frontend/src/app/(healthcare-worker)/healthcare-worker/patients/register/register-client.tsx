@@ -363,9 +363,9 @@ export function RegisterClient() {
                             </Badge>
                           </div>
                           <p className="text-xs text-muted-foreground">
-                            {patient.approximateAge || '—'} {isBn ? 'বছর' : 'yrs'} •{' '}
+                            {patient.approximateAge || '-'} {isBn ? 'বছর' : 'yrs'} •{' '}
                             <span className="capitalize">{patient.gender}</span> •{' '}
-                            {maskPhoneNumber(patient.phoneNumber)} • {patient.addressDivision || '—'}
+                            {maskPhoneNumber(patient.phoneNumber)} • {patient.addressDivision || '-'}
                           </p>
                           <div className="flex flex-wrap gap-1 pt-1">
                             {matchReasons.map((reason, idx) => (
@@ -820,7 +820,7 @@ export function RegisterClient() {
                 <div className="flex justify-between py-1 border-b border-border/50">
                   <span className="text-muted-foreground">{t.registration.ageLabel}:</span>
                   <span className="font-semibold text-foreground">
-                    {registeredPatient.approximateAge || '—'} {isBn ? 'বছর' : 'years'}
+                    {registeredPatient.approximateAge || '-'} {isBn ? 'বছর' : 'years'}
                   </span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-border/50">
@@ -831,7 +831,7 @@ export function RegisterClient() {
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-muted-foreground">{t.registration.divisionLabel}:</span>
-                  <span className="font-semibold text-foreground">{registeredPatient.addressDivision || '—'}</span>
+                  <span className="font-semibold text-foreground">{registeredPatient.addressDivision || '-'}</span>
                 </div>
               </div>
             </CardContent>

@@ -166,8 +166,8 @@ export function RiskAssessmentView({
                 </span>
                 <span className="text-xl font-bold tracking-tight text-foreground">
                   {assessment.uncertaintyRange
-                    ? `[${assessment.uncertaintyRange.lowerBound.toFixed(1)}% – ${assessment.uncertaintyRange.upperBound.toFixed(1)}%]`
-                    : '—'}
+                    ? `[${assessment.uncertaintyRange.lowerBound.toFixed(1)}% - ${assessment.uncertaintyRange.upperBound.toFixed(1)}%]`
+                    : '-'}
                 </span>
                 <span className="text-[11px] text-muted-foreground block mt-1">
                   {isBn ? 'পরিসংখ্যানগত আস্থা সীমা' : 'Statistical Confidence Bounds'}
@@ -346,7 +346,7 @@ export function RiskAssessmentView({
                 <div>
                   <span className="text-muted-foreground block">{t.provenance.bmi}</span>
                   <span className="font-semibold text-foreground">
-                    {assessment.inputSnapshot.derived.bmi?.toFixed(1) || '—'}
+                    {assessment.inputSnapshot.derived.bmi?.toFixed(1) || '-'}
                   </span>
                 </div>
                 <div>

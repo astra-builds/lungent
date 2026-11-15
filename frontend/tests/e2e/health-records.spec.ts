@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.7 — Patient Health Information Management E2E Suite', () => {
+test.describe('Phase 1.7 - Patient Health Information Management E2E Suite', () => {
   const patientId = '11111111-1111-4111-a111-111111111111'
   const patientHealthRecordUrl = `/healthcare-worker/patients/${patientId}/health-record`
 
@@ -18,7 +18,7 @@ test.describe('Phase 1.7 — Patient Health Information Management E2E Suite', (
 
     // 2. Health record view
     await expect(page).toHaveURL(new RegExp(patientHealthRecordUrl))
-    await expect(page).toHaveTitle(/Health Record — Md. Rafiqul Islam/i)
+    await expect(page).toHaveTitle(/Health Record - Md. Rafiqul Islam/i)
 
     // 3. Clinical Safety Disclaimer
     await expect(

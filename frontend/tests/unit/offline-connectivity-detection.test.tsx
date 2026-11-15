@@ -77,7 +77,7 @@ describe('Reliable Offline Mode & Connectivity Detection', () => {
     })
 
     expect(screen.getByRole('status')).toBeInTheDocument()
-    expect(screen.getByText(/Offline Mode — Limited Assessment Preservation Active/i)).toBeInTheDocument()
+    expect(screen.getByText(/Offline Mode - Limited Assessment Preservation Active/i)).toBeInTheDocument()
     expect(screen.getByText(/Responses are securely stored on this device/i)).toBeInTheDocument()
   })
 

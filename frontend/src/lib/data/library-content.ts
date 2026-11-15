@@ -22,7 +22,7 @@ export const LIBRARY_ARTICLES: LibraryArticle[] = [
     summaryBn: 'ফুসফুসে কীভাবে ক্যান্সার কোষ বৃদ্ধি পায়, নন-স্মল সেল ও স্মল সেল ক্যান্সারের পার্থক্য এবং কেন দ্রুত শনাক্তকরণ জীবন বাঁচায়।',
     contentEn: [
       'Lung cancer occurs when abnormal cells in the lungs multiply uncontrollably, forming tumors that impair breathing and the body oxygen supply. Unlike benign nodules, malignant lung tumors can invade surrounding tissues and spread to other organs (metastasis).',
-      'The two primary classifications of lung cancer are Non-Small Cell Lung Cancer (NSCLC)—which represents roughly 80% to 85% of cases—and Small Cell Lung Cancer (SCLC), which is more aggressive and strongly correlated with heavy tobacco smoking.',
+      'The two primary classifications of lung cancer are Non-Small Cell Lung Cancer (NSCLC)-which represents roughly 80% to 85% of case - nd Small Cell Lung Cancer (SCLC), which is more aggressive and strongly correlated with heavy tobacco smoking.',
       'In early stages (Stage I and II), lung cancer often produces subtle or no symptoms. This is why risk stratification and screening for eligible high-risk individuals before severe symptoms arise is the single most effective way to improve long-term survival.',
     ],
     contentBn: [
@@ -63,7 +63,7 @@ export const LIBRARY_ARTICLES: LibraryArticle[] = [
     summaryEn: 'Why domestic biomass fuel exposure (chula stoves) is a major contributor to lung diseases among non-smoking women in rural Bangladesh.',
     summaryBn: 'গ্রামীণ বাংলায় মাটির চুলায় লাকড়ির ধোঁয়া কীভাবে অধূমপায়ী নারীদের ফুসফুসের ক্যান্সারের অন্যতম প্রধান ঝুঁকি তৈরি করে।',
     contentEn: [
-      'In developing regions including rural Bangladesh, millions of households rely on traditional solid biomass fuels—firewood, cow dung cakes, and agricultural crop residues—burned in unventilated indoor traditional stoves (chulas).',
+      'In developing regions including rural Bangladesh, millions of households rely on traditional solid biomass fuel - irewood, cow dung cakes, and agricultural crop residue - urned in unventilated indoor traditional stoves (chulas).',
       'Inhaling biomass combustion smoke exposes women and children to high concentrations of particulate matter, carbon monoxide, sulfur oxides, and carcinogenic polycyclic organic matter. Daily exposure over 20 to 30 years causes chronic airway inflammation and DNA damage comparable to active smoking.',
       'Epidemiological studies confirm that heavy long-term biomass fuel exposure is a major independent risk factor for lung cancer and chronic obstructive pulmonary disease (COPD) in non-smoking South Asian women.',
     ],
@@ -128,7 +128,7 @@ export const LIBRARY_ARTICLES: LibraryArticle[] = [
     contentEn: [
       'Low-Dose Computed Tomography (LDCT) is the gold standard clinical screening tool for lung cancer. It uses up to 75% less radiation than conventional diagnostic CT scans while capturing detailed cross-sectional images of pulmonary tissue.',
       'Standard two-dimensional chest X-rays frequently miss small, localized nodules hidden behind the heart or ribs. Landmark clinical trials (such as the National Lung Screening Trial / NLST and NELSON study) proved that annual LDCT screening reduces lung cancer mortality by 20% to 24% in high-risk individuals.',
-      'Screening is intended specifically for asymptomatic people who meet high-risk criteria (e.g., adults aged 50–80 with a 20+ pack-year smoking history). It is not recommended for low-risk individuals due to the potential for false-positive findings and unnecessary invasive biopsies.',
+      'Screening is intended specifically for asymptomatic people who meet high-risk criteria (e.g., adults aged 5 - 0 with a 20+ pack-year smoking history). It is not recommended for low-risk individuals due to the potential for false-positive findings and unnecessary invasive biopsies.',
     ],
     contentBn: [
       'লো-ডোজ কম্পিউটেড টমোগ্রাফি (LDCT) হলো ফুসফুসের ক্যান্সার প্রাথমিক পর্যায়ে শনাক্ত করার জন্য বিশ্বজুড়ে স্বীকৃত সবচেয়ে আধুনিক স্ক্রীনিং পরীক্ষা। এতে সাধারণ সিটি স্ক্যানের চেয়ে প্রায় ৭৫% কম রেডিয়েশন ব্যবহৃত হয়।',

@@ -173,7 +173,7 @@ export function OpenMeteoDashboard({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    US EPA AQI (0–500 Scale)
+                    US EPA AQI ( - 00 Scale)
                   </span>
                   <Badge variant={usAqiInfo.badgeVariant} className="text-[11px]">
                     {usAqiInfo.labelEn}
@@ -198,7 +198,7 @@ export function OpenMeteoDashboard({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    European CAQI (0–100 Scale)
+                    European CAQI ( - 00 Scale)
                   </span>
                   <Badge variant={euAqiInfo.badgeVariant} className="text-[11px]">
                     {euAqiInfo.labelEn}
@@ -373,11 +373,11 @@ export function OpenMeteoDashboard({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2 border-t border-border/40">
               <div>
                 <strong className="text-foreground block">US EPA AQI Standard:</strong>
-                Calculated per 40 CFR Part 58 breakpoints (0–500). Focuses on high-concentration sensitivity tiers.
+                Calculated per 40 CFR Part 58 breakpoints ( - 00). Focuses on high-concentration sensitivity tiers.
               </div>
               <div>
                 <strong className="text-foreground block">European CAQI Standard:</strong>
-                Calculated per EEA Directive 2008/50/EC (0–100+). Normalized across multi-pollutant European urban baselines.
+                Calculated per EEA Directive 2008/50/EC ( - 00+). Normalized across multi-pollutant European urban baselines.
               </div>
             </div>
             <div className="pt-2 border-t border-border/40 flex flex-wrap items-center justify-between text-[11px] gap-2">

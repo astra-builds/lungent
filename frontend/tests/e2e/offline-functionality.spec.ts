@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.21 — Limited Offline Functionality E2E Suite', () => {
+test.describe('Phase 1.21 - Limited Offline Functionality E2E Suite', () => {
   test.describe.configure({ mode: 'serial' })
 
   test('1. Anonymous self-check automatically saves drafts locally in IndexedDB and restores progress on reload', async ({

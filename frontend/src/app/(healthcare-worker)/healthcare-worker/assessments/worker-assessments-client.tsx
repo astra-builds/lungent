@@ -264,7 +264,7 @@ export function WorkerAssessmentsClient({
                         </Badge>
                       </TableCell>
                       <TableCell className="max-w-xs text-xs text-muted-foreground truncate">
-                        {item.summary || '—'}
+                        {item.summary || '-'}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-1.5 justify-end">

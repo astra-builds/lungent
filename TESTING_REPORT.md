@@ -1,4 +1,4 @@
-# LUNGENT V2.0 — TESTING & VERIFICATION REPORT
+# LUNGENT V2.0 - TESTING & VERIFICATION REPORT
 **Audit Standard:** Comprehensive Failure-Mode, Mismatch & Quality Assurance Audit  
 **Target:** Lungent V2.0 Full-Stack Application  
 **Execution Date:** November 7, 2026  

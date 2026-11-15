@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.9 — Healthcare Facility Management E2E Suite', () => {
+test.describe('Phase 1.9 - Healthcare Facility Management E2E Suite', () => {
   test('displays centralized facility directory with stats, filters, and benchmark facilities', async ({
     page,
   }) => {

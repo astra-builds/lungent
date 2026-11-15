@@ -726,7 +726,7 @@ export const BASELINE_XAI_PROFILES: ModelXAIProfile[] = [
       },
       {
         feature: 'age_group_12.0',
-        labelEn: 'Age Bracket 75–79',
+        labelEn: 'Age Bracket 7 - 9',
         labelBn: 'বয়সের স্তর ৭৫-৭৯ বছর',
         domain: 'Demographics',
         oddsRatio: 2.2276,
@@ -858,7 +858,7 @@ export const BASELINE_XAI_PROFILES: ModelXAIProfile[] = [
     nonCausalDisclaimerEn:
       'Feature attributions describe associations with reported LDCT screening utilization in the US. They DO NOT prove that changing personal doctor access or insurance status causally alters screening uptake in different international healthcare environments.',
     nonCausalDisclaimerBn:
-      'বৈশিষ্ট্যের ব্যাখ্যাগুলো যুক্তরাষ্ট্রে স্ক্রিনিং ব্যবহারের সাথে সম্পর্কিত। আন্তর্জাতিক বা স্থানীয় ক্ষেত্রে চিকিৎসক পরিবর্তন করলেই স্ক্রিনিং বৃদ্ধি পাবে—এটি তা নির্দেশ করে না।',
+      'বৈশিষ্ট্যের ব্যাখ্যাগুলো যুক্তরাষ্ট্রে স্ক্রিনিং ব্যবহারের সাথে সম্পর্কিত। আন্তর্জাতিক বা স্থানীয় ক্ষেত্রে চিকিৎসক পরিবর্তন করলেই স্ক্রিনিং বৃদ্ধি পাব - টি তা নির্দেশ করে না।',
     baselineProbability: 0.9039,
     globalFeatureImportance: [
       {

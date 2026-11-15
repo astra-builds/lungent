@@ -1,5 +1,5 @@
 /**
- * Phase 1.21 — Offline Synchronization & Idempotency Unit Tests
+ * Phase 1.21 - Offline Synchronization & Idempotency Unit Tests
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'

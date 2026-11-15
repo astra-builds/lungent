@@ -91,14 +91,14 @@ describe('Phone Number Normalization & Privacy Masking', () => {
   it('masks middle digits to safeguard personal privacy', () => {
     expect(maskPhoneNumber('01712345678')).toBe('017••••5678')
     expect(maskPhoneNumber('+8801898765432')).toBe('018••••5432')
-    expect(maskPhoneNumber(null)).toBe('—')
-    expect(maskPhoneNumber(undefined)).toBe('—')
+    expect(maskPhoneNumber(null)).toBe('-')
+    expect(maskPhoneNumber(undefined)).toBe('-')
   })
 
   it('masks national identity numbers retaining only last 4 digits', () => {
     expect(maskNationalId('19842691234567890')).toBe('•••• •••• 7890')
     expect(maskNationalId('1234567890')).toBe('•••• •••• 7890')
-    expect(maskNationalId(null)).toBe('—')
+    expect(maskNationalId(null)).toBe('-')
   })
 })
 

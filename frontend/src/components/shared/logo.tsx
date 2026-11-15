@@ -103,7 +103,7 @@ export function Logo({
       <Link
         href={href}
         className="inline-flex items-center focus-visible:ring-2 focus-visible:ring-ring rounded-xl p-1 transition-all duration-200 hover:opacity-85 hover:scale-[1.02] cursor-pointer"
-        aria-label="Lungent — Home"
+        aria-label="Lungent - Home"
       >
         {content}
       </Link>

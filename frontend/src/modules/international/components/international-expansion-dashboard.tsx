@@ -104,7 +104,7 @@ export function InternationalExpansionDashboard({
             <Globe className="h-6 w-6 text-indigo-400" />
             <h2 className="text-xl font-bold tracking-tight">Lungent International Expansion Gateway</h2>
             <Badge variant="outline" className="text-xs bg-indigo-500/20 text-indigo-200 border-indigo-400/40">
-              Phase 2.12 — Global Architecture
+              Phase 2.12 - Global Architecture
             </Badge>
           </div>
           <p className="text-sm text-slate-300 mt-1">
@@ -129,7 +129,7 @@ export function InternationalExpansionDashboard({
           >
             {countries.map(c => (
               <option key={c.countryCode} value={c.countryCode}>
-                {c.countryCode} — {c.nameEn} {c.status === 'synthetic_example' ? '(Synthetic)' : ''}
+                {c.countryCode} - {c.nameEn} {c.status === 'synthetic_example' ? '(Synthetic)' : ''}
               </option>
             ))}
           </select>
@@ -281,7 +281,7 @@ export function InternationalExpansionDashboard({
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <CardTitle className="text-sm font-semibold">{g.title}</CardTitle>
-                      <p className="text-xs text-muted-foreground mt-0.5">{g.titleNative} — Published {g.publicationYear}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{g.titleNative} - Published {g.publicationYear}</p>
                       <p className="text-xs text-muted-foreground">Source: {g.sourceOrganization}</p>
                     </div>
                     <Badge

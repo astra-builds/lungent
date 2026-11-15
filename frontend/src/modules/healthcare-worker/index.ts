@@ -1,6 +1,6 @@
 /**
  * Healthcare Worker Workspace Module
- * Phase 1.10 — Role-Based Workspace, Multi-Facility Operations, Field Intakes,
+ * Phase 1.10 - Role-Based Workspace, Multi-Facility Operations, Field Intakes,
  * Information Completion Tracking, Operational Tasks, and Assessment Initiation.
  */
 

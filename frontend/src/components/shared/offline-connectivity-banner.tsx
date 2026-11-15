@@ -49,11 +49,10 @@ export function OfflineConnectivityBanner() {
           <div>
             <span className="font-semibold">
               {isBn
-                ? 'অফলাইন মোড — ডেটা সংরক্ষণে সীমিত সুবিধা সক্রিয়'
-                : 'Offline Mode — Limited Assessment Preservation Active'}
+                ? 'অফলাইন মোড - ডেটা সংরক্ষণে সীমিত সুবিধা সক্রিয়'
+                : 'Offline Mode - Limited Assessment Preservation Active'}
             </span>
-            <span className="hidden md:inline ml-1 text-amber-900/80 dark:text-amber-300/80">
-              —{' '}
+            <span className="hidden md:inline ml-1 text-amber-900/80 dark:text-amber-300/80"> -{' '}
               {isBn
                 ? 'ফর্মের তথ্য ডিভাইসে সুরক্ষিত রাখা হচ্ছে। সংযোগ ফিরে পেলে স্বয়ংক্রিয়ভাবে সিঙ্ক হবে।'
                 : 'Responses are securely stored on this device and will sync automatically when connectivity returns.'}

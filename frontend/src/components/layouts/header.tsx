@@ -280,7 +280,7 @@ export function Header() {
             AI Risk Assessment
           </Link>
 
-          {/* Portals Dropdown — Strictly controlled by RBAC Matrix */}
+          {/* Portals Dropdown - Strictly controlled by RBAC Matrix */}
           {showPortals && (
             <div
               ref={portalsRef}
@@ -510,7 +510,7 @@ export function Header() {
                 </Link>
               </div>
 
-              {/* Portals Showcase in Mobile Dropdown — RBAC Gated */}
+              {/* Portals Showcase in Mobile Dropdown - RBAC Gated */}
               {showPortals && (
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 p-3.5 flex flex-col gap-2">
                   <div className="flex items-center justify-between px-2">

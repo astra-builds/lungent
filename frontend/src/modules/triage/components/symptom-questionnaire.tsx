@@ -431,7 +431,7 @@ export function SymptomQuestionnaire({
                 <Badge variant="destructive" className="text-[10px]">RED FLAG</Badge>
               </div>
               <CardDescription className="text-xs">
-                {isBn ? 'ডায়েট বা ইচ্ছাকৃত চেষ্টা ব্যতীত গত ৩-৬ মাসে শরীরের উল্লেখযোগ্য ওজন হ্রাস।' : 'Significant body weight drop (>10%) without intentional dieting in past 3–6 months.'}
+                {isBn ? 'ডায়েট বা ইচ্ছাকৃত চেষ্টা ব্যতীত গত ৩-৬ মাসে শরীরের উল্লেখযোগ্য ওজন হ্রাস।' : 'Significant body weight drop (>10%) without intentional dieting in past  -  months.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="p-4 pt-2 space-y-3">

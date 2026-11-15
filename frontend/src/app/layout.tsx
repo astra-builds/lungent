@@ -13,7 +13,7 @@ const geist = Geist({
 })
 
 export const metadata: Metadata = {
-  title: 'Lungent — Intelligent Lung Health Assessment',
+  title: 'Lungent - Intelligent Lung Health Assessment',
   description:
     'A web-based lung cancer risk assessment, screening eligibility evaluation, symptom-based clinical triage, and clinical decision-support platform.',
   icons: {

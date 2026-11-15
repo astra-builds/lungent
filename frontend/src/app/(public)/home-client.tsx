@@ -29,6 +29,7 @@ import dynamic from 'next/dynamic'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/i18n'
 import { createClient } from '@/lib/supabase/client'
+import { InteractiveUserGuide } from '@/components/shared/interactive-user-guide'
 
 // Dynamic imports to optimize initial bundle size & defer client rendering
 const Hero3DPeople = dynamic(
@@ -140,7 +141,7 @@ export function HomeClient() {
       title: dict.home.patientCardTitle,
       desc: dict.home.patientCardDesc,
       icon: HeartPulse,
-      iconColor: 'bg-primary/10 text-primary',
+      iconColor: 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300',
       href: '/portal/patient',
       btnLabel: 'View Demo',
       isDemo: true,
@@ -150,7 +151,7 @@ export function HomeClient() {
       title: dict.home.chwCardTitle,
       desc: dict.home.chwCardDesc,
       icon: Building2,
-      iconColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+      iconColor: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
       href: '/portal/community',
       btnLabel: 'View Demo',
       isDemo: true,
@@ -160,7 +161,7 @@ export function HomeClient() {
       title: dict.home.clinicianCardTitle,
       desc: dict.home.clinicianCardDesc,
       icon: Stethoscope,
-      iconColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
+      iconColor: 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300',
       href: '/portal/clinician',
       btnLabel: 'View Demo',
       isDemo: true,
@@ -170,7 +171,7 @@ export function HomeClient() {
       title: dict.home.governanceCardTitle,
       desc: dict.home.governanceCardDesc,
       icon: ShieldCheck,
-      iconColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
+      iconColor: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
       href: '/portal/admin',
       btnLabel: 'View Demo',
       isDemo: true,
@@ -180,12 +181,11 @@ export function HomeClient() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background selection:bg-primary/20">
-      {/* Ambient Respiration & Floating Glow (Pulmonary AI Aesthetic) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[680px] pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
+      {/* Ambient Gentle Glow - Clinical & Calming */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[680px] pointer-events-none overflow-hidden -z-10 opacity-50">
+        <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-700/5 dark:bg-teal-600/5 blur-3xl" />
         <div
-          className="absolute top-28 right-1/4 w-80 h-80 rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-3xl animate-lung-breathe"
-          style={{ animationDelay: '3.5s' }}
+          className="absolute top-28 right-1/4 w-80 h-80 rounded-full bg-slate-300/20 dark:bg-slate-700/10 blur-3xl"
         />
       </div>
 
@@ -224,7 +224,7 @@ export function HomeClient() {
                 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight text-foreground font-sans leading-[1.14] text-center max-w-4xl"
               >
                 <span>{dict.home.heroTitlePrefix}</span>{' '}
-                <span className="bg-gradient-to-r from-primary via-teal-600 to-sky-600 bg-clip-text text-transparent inline-block">
+                <span className="text-teal-700 dark:text-teal-300 inline-block font-black">
                   {dict.home.heroTitleHighlight}
                 </span>{' '}
                 <span className="inline-block">{dict.home.heroTitleSuffix}</span>
@@ -253,7 +253,7 @@ export function HomeClient() {
                     variant: 'default',
                     size: 'xl',
                     className:
-                      'w-full sm:w-auto shrink-0 shadow-md text-base sm:text-lg font-bold bg-primary hover:bg-primary/95 hover:scale-105 active:scale-98 transition-all duration-300 hover:shadow-xl hover:shadow-primary/30 h-14 px-8 whitespace-nowrap',
+                      'w-full sm:w-auto shrink-0 shadow-md text-base sm:text-lg font-bold bg-primary hover:bg-primary/95 transition-all duration-200 h-14 px-8 whitespace-nowrap',
                   })}
                 >
                   <Activity className="size-5 mr-2 shrink-0" />
@@ -297,7 +297,7 @@ export function HomeClient() {
               </div>
               <div className="space-y-1.5">
                 <h2 className="text-base sm:text-lg font-bold text-foreground">
-                  Clinical Decision Support — Not Medical Diagnosis
+                  Clinical Decision Support - Not Medical Diagnosis
                 </h2>
                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-4xl">
                   {dict.common.clinicalNoticeBody}
@@ -483,6 +483,7 @@ export function HomeClient() {
       </main>
 
       <Footer />
+      <InteractiveUserGuide />
     </div>
   )
 }

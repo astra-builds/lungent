@@ -314,7 +314,7 @@ export const en = {
 
   // Offline Capabilities & Data Preservation
   offline: {
-    bannerTitle: 'Offline Mode — Limited Assessment Preservation Active',
+    bannerTitle: 'Offline Mode - Limited Assessment Preservation Active',
     bannerSubtitle: 'Responses are securely stored on this device and will sync automatically when connectivity returns.',
     checkConnection: 'Check Link',
     featuresTitle: 'Features & Restrictions',
@@ -353,7 +353,7 @@ export const en = {
     heroTitleHighlight: 'Reveal insights.',
     heroTitleSuffix: 'Guide decisions.',
     heroDescription:
-      'A clinical decision-support and lung cancer risk assessment platform engineered for Bangladesh and international healthcare systems. Lungent is engineered to minimize false negatives, ensuring high-risk patients are never missed during preliminary triage.',
+      'Detect lung cancer risk early without needing an expensive CT scan. Answer a few simple health and lifestyle questions to check your risk level and get clear next steps to share with your doctor.',
     heroCtaPrimary: 'Explore How It Works',
     heroCtaSecondary: 'Browse Health Library',
     capabilitiesTitle: 'Built for Multi-Disciplinary Pulmonary Care',
@@ -374,7 +374,7 @@ export const en = {
     whyEarlyDetectionTitle: 'Why Early Detection & Risk Awareness Matter',
     whyEarlyDetectionSubtitle:
       'Lung cancer remains one of the leading causes of cancer mortality worldwide and across South Asia. Early detection significantly improves treatment outcomes.',
-    stat1Value: '60–70%',
+    stat1Value: '60-70%',
     stat1Label: 'of lung cancers in Bangladesh are diagnosed at advanced Stage III or IV when treatment options are limited.',
     stat2Value: '5× Higher',
     stat2Label: 'survival rate when localized pulmonary nodules are detected and evaluated early via low-dose CT screening.',
@@ -382,7 +382,7 @@ export const en = {
     stat3Label: 'environmental risk factors: heavy biomass fuel smoke, ambient particulate matter (PM2.5), and tobacco smoking.',
     triageSectionTitle: 'Structured Clinical Triage Pathways',
     triageSectionBody:
-      'Lungent guides users through multi-factorial assessment pathways—analyzing smoking duration, biomass cooking smoke exposure, occupational hazards (silica, asbestos), family history, and cardinal respiratory red flags.',
+      'Lungent guides users through multi-factorial assessment pathways, analyzing smoking duration, biomass cooking smoke exposure, occupational hazards (silica, asbestos), family history, and cardinal respiratory red flags.',
     ctaBannerTitle: 'Take the First Step Toward Better Lung Health',
     ctaBannerBody:
       'Learn more about pulmonary risk factors, understand screening guidelines, or review how healthcare professionals use Lungent.',
@@ -402,7 +402,7 @@ export const en = {
     approachTitle: 'Our Clinical Approach',
     approachItem1Title: 'Evidence-Based Risk Stratification',
     approachItem1Body:
-      'We incorporate validated clinical criteria—including age, tobacco smoking pack-years, biomass cooking smoke exposure duration, occupational carcinogen exposure, and family history.',
+      'We incorporate validated clinical criteria, including age, tobacco smoking pack-years, biomass cooking smoke exposure duration, occupational carcinogen exposure, and family history.',
     approachItem2Title: 'Context-Specific for Bangladesh',
     approachItem2Body:
       'Unlike Western models that consider only cigarette smoking, Lungent explicitly accounts for regional environmental factors such as biomass fuel exposure (chula stoves), ambient air pollution (PM2.5), and bidi smoking.',
@@ -519,7 +519,7 @@ export const en = {
   // Privacy Policy
   privacy: {
     title: 'Privacy Policy',
-    subtitle: 'Initial Clinical Governance Draft — Subject to Formal Legal Review',
+    subtitle: 'Initial Clinical Governance Draft - Subject to Formal Legal Review',
     noticeBadge: 'Preliminary Draft for Pilot Testing',
     effectiveDate: 'Effective Date: November 2026',
     introTitle: '1. Introduction and Commitment',
@@ -539,7 +539,7 @@ export const en = {
   // Terms of Use
   terms: {
     title: 'Terms of Use',
-    subtitle: 'Initial Clinical Governance Draft — Subject to Formal Legal Review',
+    subtitle: 'Initial Clinical Governance Draft - Subject to Formal Legal Review',
     noticeBadge: 'Preliminary Draft for Pilot Testing',
     effectiveDate: 'Effective Date: November 2026',
     acceptanceTitle: '1. Acceptance of Terms',
@@ -601,9 +601,9 @@ export const en = {
         ageRangeLabel: 'Age Group',
         ageRangePlaceholder: 'Select your age range',
         ageUnder40: 'Under 40 years',
-        age40_49: '40 – 49 years',
-        age50_59: '50 – 59 years',
-        age60_69: '60 – 69 years',
+        age40_49: '40 - 49 years',
+        age50_59: '50 - 59 years',
+        age60_69: '60 - 69 years',
         age70Plus: '70 years and older',
         sexLabel: 'Biological Sex',
         sexFemale: 'Female',
@@ -731,7 +731,7 @@ export const en = {
         screeningEligibleBadge: 'Screening Candidate',
         screeningNotEligibleBadge: 'Not Currently Eligible for High-Risk Screening',
         screeningEligibleText:
-          'Based on age (50–80) and smoking history (>= 20 pack-years, currently smoking or quit within 15 years), you meet global criteria to discuss an annual Low-Dose CT (LDCT) screening scan with a doctor.',
+          'Based on age (50-80) and smoking history (>= 20 pack-years, currently smoking or quit within 15 years), you meet global criteria to discuss an annual Low-Dose CT (LDCT) screening scan with a doctor.',
         screeningNotEligibleText:
           'You do not meet the specific high-risk criteria for routine annual Low-Dose CT screening under USPSTF 2021 guidelines. Routine screening is not recommended unless suggested by a clinician for other specific clinical indications.',
         packYearsSummary: 'Cumulative Tobacco Exposure: {value} pack-years',
@@ -783,12 +783,12 @@ export const en = {
         'Please enter patient identifying details to check if they are already registered at any participating facility.',
       stepIndicator: 'Step 1 of 2: Search Verification',
       searchPrompt: 'Search Existing Patients',
-      proceedToForm: 'No Matches Found — Continue to Registration Form',
+      proceedToForm: 'No Matches Found - Continue to Registration Form',
       potentialMatchesFound: 'Potential Duplicate Matches Detected ({count})',
       exactMatchAlert:
         'Exact record match detected! Please review the record carefully before proceeding.',
       selectExistingBtn: 'Select Existing Patient Record',
-      dismissAndProceedBtn: 'Confirmed Distinct Person — Proceed to Register',
+      dismissAndProceedBtn: 'Confirmed Distinct Person - Proceed to Register',
     },
     registration: {
       title: 'New Patient Identity Registration',
@@ -1221,7 +1221,7 @@ export const en = {
       notEligible: 'Not Currently Recommended for Annual Screening',
       guideline: 'Clinical Guideline',
       guidelineDesc:
-        'USPSTF 2021: Adults aged 50–80 with at least 20 pack-years who currently smoke or quit within 15 years.',
+        'USPSTF 2021: Adults aged 50-80 with at least 20 pack-years who currently smoke or quit within 15 years.',
       screeningDisclaimer:
         'Screening is a preventative imaging tool for high-risk asymptomatic individuals; it is NOT a confirmation of cancer.',
       nextSteps: 'Recommended Next Steps',
@@ -2009,8 +2009,8 @@ export const en = {
     },
     openMeteo: {
       title: 'Open-Meteo Atmospheric Intelligence',
-      usAqiTitle: 'US EPA AQI (0–500 Scale)',
-      europeanAqiTitle: 'European CAQI (0–100 Scale)',
+      usAqiTitle: 'US EPA AQI (0-500 Scale)',
+      europeanAqiTitle: 'European CAQI (0-100 Scale)',
       liveCams: 'Live CAMS Feed',
       cachedTelemetry: 'Cached Telemetry',
       offlineBenchmark: 'Offline Reference',

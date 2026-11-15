@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.5 — Anonymous Basic Self-Check E2E Suite', () => {
+test.describe('Phase 1.5 - Anonymous Basic Self-Check E2E Suite', () => {
   test('navigates from homepage hero to self-check', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveTitle(/Lungent/i)

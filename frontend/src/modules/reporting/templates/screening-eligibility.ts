@@ -57,9 +57,9 @@ export function renderScreeningEligibilityReport(data: ScreeningEligibilityTempl
   }[data.overallResult.outcome]
 
   const outcomeLabel = {
-    eligible: isBn ? 'যোগ্য — বাৎসরিক LDCT স্ক্রীনিং নির্দেশিত' : 'ELIGIBLE — Annual Low-Dose CT Recommended',
-    ineligible: isBn ? 'অনুপযুক্ত — বর্তমান নির্দেশিকা মোতাবেক স্ক্রীনিং প্রযোজ্য নয়' : 'INELIGIBLE — Criteria Not Met For Annual Screening',
-    requires_review: isBn ? 'পর্যালোচনা প্রয়োজন — অতিরিক্ত তথ্যের প্রয়োজন' : 'REQUIRES CLINICAL REVIEW — Missing Key Parameters',
+    eligible: isBn ? 'যোগ্য - বাৎসরিক LDCT স্ক্রীনিং নির্দেশিত' : 'ELIGIBLE - Annual Low-Dose CT Recommended',
+    ineligible: isBn ? 'অনুপযুক্ত - বর্তমান নির্দেশিকা মোতাবেক স্ক্রীনিং প্রযোজ্য নয়' : 'INELIGIBLE - Criteria Not Met For Annual Screening',
+    requires_review: isBn ? 'পর্যালোচনা প্রয়োজন - অতিরিক্ত তথ্যের প্রয়োজন' : 'REQUIRES CLINICAL REVIEW - Missing Key Parameters',
   }[data.overallResult.outcome]
 
   const body = `

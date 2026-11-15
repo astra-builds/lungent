@@ -46,9 +46,9 @@ Lungent is powered by a proprietary, research-grade machine learning pipeline tr
 - **Non-Imaging Input:** Uses accessible clinical, behavioral, occupational, and environmental survey data (including longitudinal 5-year PM2.5/AQI exposure).
 - **Interpretable ML:** Avoids "black-box" predictions by providing transparent TreeSHAP feature attributions for every assessment.
 - **3-Tier Decision Policy:** Translates complex risk probabilities into actionable clinical guidance:
-  - 🚩 **REFER** (High Risk) — Fast-track for LDCT evaluation.
-  - 🔍 **REVIEW** (Borderline Risk) — Shared clinical decision-making and heightened surveillance.
-  - 🛡️ **RULE-OUT** (Low Risk) — High negative predictive value (NPV) surveillance and preventative lifestyle counseling.
+  - 🚩 **REFER** (High Risk) - Fast-track for LDCT evaluation.
+  - 🔍 **REVIEW** (Borderline Risk) - Shared clinical decision-making and heightened surveillance.
+  - 🛡️ **RULE-OUT** (Low Risk) - High negative predictive value (NPV) surveillance and preventative lifestyle counseling.
 - **Clinical RAG Integration:** Semantically searches the official USPSTF 2021 Lung Cancer Screening recommendations via ChromaDB to provide evidence-based justification for every clinical recommendation.
 
 *(Deep technical architecture, feature engineering, and proprietary model weights are kept confidential).*

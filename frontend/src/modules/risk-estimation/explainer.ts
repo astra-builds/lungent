@@ -30,7 +30,7 @@ export class RiskExplainabilityService {
     } else if (d.age >= 50) {
       factors.push({
         factorKey: 'age',
-        factorLabel: 'Age Group (50–59)',
+        factorLabel: 'Age Group (5 - 9)',
         valueDisplay: `${d.age} years`,
         direction: 'increases_risk',
         relativeSignificance: 'moderate',

@@ -29,6 +29,7 @@ import { Header } from '@/components/layouts/header'
 import { Footer } from '@/components/layouts/footer'
 import { SectionContainer } from '@/components/layouts/section-container'
 import { AILoadingSequence } from '@/components/ai-assessment/ai-loading-sequence'
+import { InteractiveUserGuide } from '@/components/shared/interactive-user-guide'
 
 // ── Types ────────────────────────────────────────────────────────────
 interface FormData {
@@ -65,31 +66,31 @@ const US_STATES = [
 
 const TIER_CONFIG = {
   'REFER': {
-    label: 'HIGH RISK — REFER',
+    label: 'HIGH RISK - REFER',
     sublabel: 'Immediate LDCT evaluation recommended',
-    color: 'text-red-600 dark:text-red-400',
-    bg: 'bg-red-50 dark:bg-red-950/30',
-    border: 'border-red-200 dark:border-red-900/60',
+    color: 'text-rose-800 dark:text-rose-300',
+    bg: 'bg-rose-50/70 dark:bg-rose-950/30',
+    border: 'border-rose-200 dark:border-rose-800/60',
     icon: ShieldAlert,
-    barColor: 'bg-red-500',
+    barColor: 'bg-rose-700 dark:bg-rose-600',
   },
   'REVIEW': {
-    label: 'MODERATE RISK — REVIEW',
+    label: 'MODERATE RISK - REVIEW',
     sublabel: 'Clinical shared decision-making advised',
-    color: 'text-amber-600 dark:text-amber-400',
-    bg: 'bg-amber-50 dark:bg-amber-950/30',
-    border: 'border-amber-200 dark:border-amber-900/60',
+    color: 'text-amber-800 dark:text-amber-300',
+    bg: 'bg-amber-50/70 dark:bg-amber-950/30',
+    border: 'border-amber-200 dark:border-amber-800/60',
     icon: AlertTriangle,
-    barColor: 'bg-amber-500',
+    barColor: 'bg-amber-600 dark:bg-amber-500',
   },
   'RULE-OUT': {
-    label: 'LOW RISK — RULE-OUT',
+    label: 'LOW RISK - RULE-OUT',
     sublabel: 'Routine primary care monitoring',
-    color: 'text-emerald-600 dark:text-emerald-400',
-    bg: 'bg-emerald-50 dark:bg-emerald-950/30',
-    border: 'border-emerald-200 dark:border-emerald-900/60',
+    color: 'text-teal-800 dark:text-teal-300',
+    bg: 'bg-teal-50/70 dark:bg-teal-950/30',
+    border: 'border-teal-200 dark:border-teal-800/60',
     icon: CheckCircle2,
-    barColor: 'bg-emerald-500',
+    barColor: 'bg-teal-700 dark:bg-teal-600',
   },
 }
 
@@ -133,19 +134,19 @@ function ShapChart({ items }: { items: Array<{ feature: string; label: string; v
             <div className="flex-1 relative h-5 flex items-center">
               <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
                 <div
-                  className={`h-full rounded-full ${isIncrease ? 'bg-red-400' : 'bg-emerald-400'}`}
+                  className={`h-full rounded-full ${isIncrease ? 'bg-rose-600 dark:bg-rose-500' : 'bg-teal-700 dark:bg-teal-600'}`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
             </div>
-            <span className={`w-12 text-right font-medium shrink-0 ${isIncrease ? 'text-red-600' : 'text-emerald-600'}`}>
-              {isIncrease ? '+' : '−'}{(Math.abs(val) * 100).toFixed(1)}%
+            <span className={`w-12 text-right font-semibold shrink-0 ${isIncrease ? 'text-rose-700 dark:text-rose-300' : 'text-teal-800 dark:text-teal-300'}`}>
+              {isIncrease ? '+' : '-'}{(Math.abs(val) * 100).toFixed(1)}%
             </span>
           </div>
         )
       })}
-      <p className="text-[10px] text-muted-foreground pt-1">
-        Red bars increase risk contribution · Green bars decrease risk contribution
+      <p className="text-[11px] text-muted-foreground pt-1.5 font-medium">
+        Red indicates factors that increased risk, green indicates factors that lowered risk.
       </p>
     </div>
   )
@@ -308,7 +309,7 @@ export function AIAssessmentClient() {
     if (calculatedBmi <= 24.9) {
       return {
         label: 'Normal Weight',
-        range: '18.5 – 24.9',
+        range: '18.5 - 24.9',
         color: 'text-teal-600 dark:text-teal-400',
         badgeBg: 'bg-teal-50 dark:bg-teal-950/50 border-teal-300 dark:border-teal-800 text-teal-700 dark:text-teal-300',
         dotColor: 'bg-teal-500 ring-teal-300',
@@ -317,7 +318,7 @@ export function AIAssessmentClient() {
     if (calculatedBmi <= 29.9) {
       return {
         label: 'Overweight',
-        range: '25.0 – 29.9',
+        range: '25.0 - 29.9',
         color: 'text-amber-600 dark:text-amber-400',
         badgeBg: 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300',
         dotColor: 'bg-amber-500 ring-amber-300',
@@ -503,7 +504,7 @@ export function AIAssessmentClient() {
             </div>
           </div>
 
-          {/* Warning Banner (Yellow) — Positioned directly after Header */}
+          {/* Warning Banner (Yellow) - Positioned directly after Header */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -512,7 +513,7 @@ export function AIAssessmentClient() {
           >
             <AlertTriangle className="size-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <p className="text-sm sm:text-[15px] text-amber-900 dark:text-amber-200 leading-relaxed">
-              <strong>Research Tool — Not Medical Diagnosis.</strong> This AI assessment uses an interpretable ensemble model for educational risk stratification. It cannot confirm or exclude lung cancer. All results must be reviewed by a qualified healthcare professional before clinical decisions are made.
+              <strong>Research Tool - Not Medical Diagnosis.</strong> This AI assessment uses an interpretable ensemble model for educational risk stratification. It cannot confirm or exclude lung cancer. All results must be reviewed by a qualified healthcare professional before clinical decisions are made.
             </p>
           </motion.div>
 
@@ -669,7 +670,7 @@ export function AIAssessmentClient() {
                   )}
                 </div>
 
-                {/* Computed BMI Display — PURELY READ-ONLY VISUALIZER */}
+                {/* Computed BMI Display - PURELY READ-ONLY VISUALIZER */}
                 <div className="sm:col-span-2 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -695,13 +696,13 @@ export function AIAssessmentClient() {
                     <div className="relative w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                       <div className="absolute inset-0 flex w-full h-full">
                         {/* Underweight: 15 to 18.5 -> 14% */}
-                        <div style={{ width: '14%' }} className="bg-sky-400/80" />
+                        <div style={{ width: '14%' }} className="bg-slate-400/80" />
                         {/* Normal: 18.5 to 25 -> 26% */}
-                        <div style={{ width: '26%' }} className="bg-teal-500/85" />
+                        <div style={{ width: '26%' }} className="bg-teal-600/85" />
                         {/* Overweight: 25 to 30 -> 20% */}
-                        <div style={{ width: '20%' }} className="bg-amber-400/85" />
+                        <div style={{ width: '20%' }} className="bg-amber-500/85" />
                         {/* Obese: 30 to 40+ -> 40% */}
-                        <div style={{ width: '40%' }} className="bg-rose-500/85" />
+                        <div style={{ width: '40%' }} className="bg-rose-600/85" />
                       </div>
                     </div>
 
@@ -717,10 +718,10 @@ export function AIAssessmentClient() {
 
                     {/* Scale Legend */}
                     <div className="grid grid-cols-4 text-center text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 pt-0.5">
-                      <span className={calculatedBmi < 18.5 ? 'font-bold text-sky-600 dark:text-sky-400' : ''}>Underweight (&lt;18.5)</span>
-                      <span className={calculatedBmi >= 18.5 && calculatedBmi <= 24.9 ? 'font-bold text-teal-600 dark:text-teal-400' : ''}>Normal (18.5–24.9)</span>
-                      <span className={calculatedBmi >= 25 && calculatedBmi <= 29.9 ? 'font-bold text-amber-600 dark:text-amber-400' : ''}>Overweight (25–29.9)</span>
-                      <span className={calculatedBmi >= 30 ? 'font-bold text-rose-600 dark:text-rose-400' : ''}>Obese (&ge;30)</span>
+                      <span className={calculatedBmi < 18.5 ? 'font-bold text-slate-700 dark:text-slate-300' : ''}>Underweight (&lt;18.5)</span>
+                      <span className={calculatedBmi >= 18.5 && calculatedBmi <= 24.9 ? 'font-bold text-teal-700 dark:text-teal-300' : ''}>Normal (18.5-24.9)</span>
+                      <span className={calculatedBmi >= 25 && calculatedBmi <= 29.9 ? 'font-bold text-amber-700 dark:text-amber-300' : ''}>Overweight (25-29.9)</span>
+                      <span className={calculatedBmi >= 30 ? 'font-bold text-rose-700 dark:text-rose-300' : ''}>Obese (&ge;30)</span>
                     </div>
                   </div>
                 </div>
@@ -774,7 +775,7 @@ export function AIAssessmentClient() {
                   </div>
                 </div>
 
-                {/* Computed Pack-Years Display — PURELY READ-ONLY VISUALIZER */}
+                {/* Computed Pack-Years Display - PURELY READ-ONLY VISUALIZER */}
                 <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -804,12 +805,12 @@ export function AIAssessmentClient() {
                     <div className="relative w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                       {/* Sub-threshold & High-Risk Zones */}
                       <div className="absolute inset-0 flex w-full h-full">
-                        <div style={{ width: '33.33%' }} className="bg-teal-500/20 dark:bg-teal-900/30" />
-                        <div style={{ width: '66.67%' }} className="bg-rose-500/20 dark:bg-rose-900/30" />
+                        <div style={{ width: '33.33%' }} className="bg-teal-700/20 dark:bg-teal-900/30" />
+                        <div style={{ width: '66.67%' }} className="bg-rose-700/20 dark:bg-rose-900/30" />
                       </div>
                       {/* Active Progress Fill */}
                       <div
-                        className={`h-full transition-all duration-300 ease-out ${isHighRiskSmoker ? 'bg-gradient-to-r from-amber-500 to-rose-600' : 'bg-teal-500'}`}
+                        className={`h-full transition-all duration-300 ease-out ${isHighRiskSmoker ? 'bg-rose-700 dark:bg-rose-600' : 'bg-teal-700 dark:bg-teal-600'}`}
                         style={{ width: `${packYearsPercent}%` }}
                       />
                     </div>
@@ -824,14 +825,14 @@ export function AIAssessmentClient() {
                         className="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-300 ease-out"
                         style={{ left: `${packYearsPercent}%` }}
                       >
-                        <div className={`size-4.5 rounded-full border-2 border-white dark:border-slate-900 shadow-md ${isHighRiskSmoker ? 'bg-rose-600 ring-2 ring-rose-300' : 'bg-teal-500 ring-2 ring-teal-300'}`} />
+                        <div className={`size-4.5 rounded-full border-2 border-white dark:border-slate-900 shadow-md ${isHighRiskSmoker ? 'bg-rose-700 ring-2 ring-rose-300' : 'bg-teal-700 ring-2 ring-teal-300'}`} />
                       </div>
                     </div>
 
                     {/* Legend */}
                     <div className="flex justify-between text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 pt-0.5">
                       <span>0 py (Never Smoked)</span>
-                      <span className="font-semibold text-amber-600 dark:text-amber-400">20 py (USPSTF Screening Threshold)</span>
+                      <span className="font-semibold text-amber-700 dark:text-amber-400">20 py (USPSTF Screening Threshold)</span>
                       <span>40 py</span>
                       <span>60+ py</span>
                     </div>
@@ -840,8 +841,8 @@ export function AIAssessmentClient() {
                   {/* Dynamic USPSTF Status Banner */}
                   <div className={`rounded-xl border p-4 text-sm font-medium ${isHighRiskSmoker ? 'border-amber-300 bg-amber-50/80 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200' : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-300'}`}>
                     {isHighRiskSmoker
-                      ? '⚠️ USPSTF High-Risk Screening Threshold Met (≥ 20 pack-years) — Clinical LDCT evaluation recommended.'
-                      : `Current exposure: ${calculatedPackYears.toFixed(1)} pack-years — below the 20 pack-year LDCT screening threshold.`}
+                      ? '⚠️ USPSTF High-Risk Screening Threshold Met (≥ 20 pack-years) - Clinical LDCT evaluation recommended.'
+                      : `Current exposure: ${calculatedPackYears.toFixed(1)} pack-years - below the 20 pack-year LDCT screening threshold.`}
                   </div>
                 </div>
               </div>
@@ -1057,12 +1058,12 @@ export function AIAssessmentClient() {
                       </div>
                       {result.prediction.uncertainty_flag && (
                         <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 font-medium">
-                          ⚠️ High inter-model uncertainty detected — clinical review strongly recommended
+                          ⚠️ High inter-model uncertainty detected - clinical review strongly recommended
                         </div>
                       )}
                       {result.prediction.equity_override && (
-                        <div className="mt-3 rounded-xl border border-sky-300 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-sm text-sky-900 dark:text-sky-200 font-medium">
-                          🛡️ Equity override applied — sensitivity floor constraint enforced for this demographic
+                        <div className="mt-3 rounded-xl border border-slate-300 bg-slate-50 dark:bg-slate-900/40 px-4 py-3 text-sm text-slate-800 dark:text-slate-200 font-medium">
+                          🛡️ Equity override applied - sensitivity floor constraint enforced for this demographic
                         </div>
                       )}
                     </div>
@@ -1073,11 +1074,14 @@ export function AIAssessmentClient() {
                       <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-3.5 hover:shadow-md transition-shadow">
                         <div className="flex items-center gap-2.5">
                           <Brain className="size-5 text-primary" />
-                          <h3 className="text-base sm:text-lg font-bold">Feature Attribution (Tree-SHAP)</h3>
+                          <div>
+                            <h3 className="text-base sm:text-lg font-bold">Why did the AI give this result?</h3>
+                            <p className="text-xs text-muted-foreground">Key health and lifestyle factors analyzed</p>
+                          </div>
                         </div>
                         <ShapChart items={result.prediction.shap_items ?? []} />
                         {(!result.prediction.shap_items?.length) && (
-                          <p className="text-sm text-muted-foreground">SHAP factor data calculated from gradient-boosted trees.</p>
+                          <p className="text-sm text-muted-foreground">Health factor breakdown analyzed by the risk assessment model.</p>
                         )}
                       </div>
 
@@ -1202,6 +1206,7 @@ export function AIAssessmentClient() {
         </SectionContainer>
       </main>
       <Footer />
+      <InteractiveUserGuide />
     </div>
   )
 }

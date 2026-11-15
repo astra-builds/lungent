@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.8 — Patient Portal Comprehensive E2E Suite', () => {
+test.describe('Phase 1.8 - Patient Portal Comprehensive E2E Suite', () => {
   test('1. Patient Dashboard renders complete identity, stats, pending actions, and clinical notices', async ({
     page,
   }) => {
@@ -154,7 +154,7 @@ test.describe('Phase 1.8 — Patient Portal Comprehensive E2E Suite', () => {
 
     // USPSTF 2021 criteria
     await expect(page.locator('text=Clinical Guideline')).toBeVisible()
-    await expect(page.locator('text=Adults aged 50–80')).toBeVisible()
+    await expect(page.locator('text=Adults aged 5 - 0')).toBeVisible()
 
     // Shared decision making
     await expect(page.locator('text=Benefits & Considerations')).toBeVisible()

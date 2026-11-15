@@ -17,7 +17,7 @@ export const FAQS_DATA: FAQItem[] = [
     answerEn:
       'Lungent is an intelligent lung health assessment and clinical decision-support web platform. Its primary mission is to identify individuals at elevated risk of lung cancer early, evaluate their eligibility for low-dose CT screening, and assist healthcare workers and clinicians in clinical triage. It is designed specifically for healthcare environments in Bangladesh and international expansion.',
     answerBn:
-      'লানজেন্ট হলো একটি আধুনিক ওয়েব প্ল্যাটফর্ম যা ফুসফুসের ক্যান্সারের ঝুঁকি আগেভাগে নিরূপণ করতে এবং স্ক্রীনিং সংক্রান্ত সিদ্ধান্ত নিতে সাহায্য করে। সাধারণ মানুষ যাতে সঠিক সময়ে চিকিৎসকের শরণাপন্ন হতে পারে এবং চিকিৎসকরা যেন কাঠামোগত তথ্য পান—সেই উদ্দেশ্যে এটি তৈরি করা হয়েছে।',
+      'লানজেন্ট হলো একটি আধুনিক ওয়েব প্ল্যাটফর্ম যা ফুসফুসের ক্যান্সারের ঝুঁকি আগেভাগে নিরূপণ করতে এবং স্ক্রীনিং সংক্রান্ত সিদ্ধান্ত নিতে সাহায্য করে। সাধারণ মানুষ যাতে সঠিক সময়ে চিকিৎসকের শরণাপন্ন হতে পারে এবং চিকিৎসকরা যেন কাঠামোগত তথ্য পা - েই উদ্দেশ্যে এটি তৈরি করা হয়েছে।',
   },
   {
     id: 'who-can-use-lungent',
@@ -131,9 +131,9 @@ export const FAQS_DATA: FAQItem[] = [
     questionEn: 'Do I need an account to read the Health Library or FAQs?',
     questionBn: 'স্বাস্থ্য তথ্যভাণ্ডার বা প্রশ্নোত্তর পড়তে কি অ্যাকাউন্টের প্রয়োজন আছে?',
     answerEn:
-      'No. The entire public portal—including the Lung Health Information Library, platform documentation, FAQs, and educational guides—is completely open and accessible without registering an account or logging in.',
+      'No. The entire public porta - ncluding the Lung Health Information Library, platform documentation, FAQs, and educational guide - s completely open and accessible without registering an account or logging in.',
     answerBn:
-      'না। পুরো পাবলিক পোর্টাল—যার মধ্যে রয়েছে স্বাস্থ্য তথ্যভাণ্ডার, প্ল্যাটফর্ম পরিচিতি, প্রশ্নোত্তরের পাতা এবং সচেতনতামূলক নির্দেশিকা—যেকোনো ব্যক্তি কোনো নিবন্ধন বা লগইন ছাড়াই অবাধে পড়তে পারবেন।',
+      'না। পুরো পাবলিক পোর্টা - ার মধ্যে রয়েছে স্বাস্থ্য তথ্যভাণ্ডার, প্ল্যাটফর্ম পরিচিতি, প্রশ্নোত্তরের পাতা এবং সচেতনতামূলক নির্দেশিক - েকোনো ব্যক্তি কোনো নিবন্ধন বা লগইন ছাড়াই অবাধে পড়তে পারবেন।',
   },
 
   // Accounts & Portals
@@ -143,7 +143,7 @@ export const FAQS_DATA: FAQItem[] = [
     questionEn: 'How do Community Health Workers and Clinicians get access?',
     questionBn: 'স্বাস্থ্যকর্মী ও বিশেষজ্ঞ চিকিৎসকরা কীভাবে অ্যাক্সেস পান?',
     answerEn:
-      'Public registration grants the baseline "Patient" portal access only. Privileged roles—such as Community Healthcare Worker, Clinician, or Facility Administrator—require identity verification and credential provisioning by an authorized platform administrator or healthcare institution.',
+      'Public registration grants the baseline "Patient" portal access only. Privileged role - uch as Community Healthcare Worker, Clinician, or Facility Administrato - equire identity verification and credential provisioning by an authorized platform administrator or healthcare institution.',
     answerBn:
       'সাধারণ অনলাইন নিবন্ধনের মাধ্যমে শুধুমাত্র "রোগী পোর্টাল" এর সুবিধা পাওয়া যায়। স্বাস্থ্যকর্মী বা বিশেষজ্ঞ চিকিৎসকের মতো বিশেষ অধিকারযুক্ত অ্যাকাউন্টের জন্য প্রাতিষ্ঠানিক যাচাইকরণ ও প্ল্যাটফর্ম প্রশাসকের অনুমোদনের প্রয়োজন হয়।',
   },

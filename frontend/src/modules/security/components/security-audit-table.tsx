@@ -191,7 +191,7 @@ export function SecurityAuditTable({ logs }: SecurityAuditTableProps) {
                     </TableCell>
 
                     <TableCell className="font-mono text-xs text-muted-foreground max-w-[160px] truncate">
-                      {log.targetResource || '—'}
+                      {log.targetResource || '-'}
                     </TableCell>
 
                     <TableCell className="text-xs max-w-[200px]">

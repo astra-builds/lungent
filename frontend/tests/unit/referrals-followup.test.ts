@@ -15,7 +15,7 @@ import {
   rescheduleFollowUpSchema,
 } from '@/modules/referrals/validation'
 
-describe('Phase 1.18 — Healthcare Referral and Follow-up Management', () => {
+describe('Phase 1.18 - Healthcare Referral and Follow-up Management', () => {
   const mockActorClinician = {
     id: 'usr-clinician-unit-01',
     name: 'Prof. Dr. Farhana Ahmed',

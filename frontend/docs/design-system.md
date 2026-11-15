@@ -1,6 +1,6 @@
 # Lungent Design System Specification (v1.2)
 
-> Intelligent Lung Health Assessment — Understand risk. Reveal insights. Guide decisions.
+> Intelligent Lung Health Assessment - Understand risk. Reveal insights. Guide decisions.
 
 ---
 
@@ -73,11 +73,11 @@ Lungent natively supports dual **English (`en`)** and **Bangla (`bn`)** typograp
 All design tokens are centralized in [`src/lib/design-tokens.ts`](file:///Users/kazi/Projects/Lungent/src/lib/design-tokens.ts) and configured in `src/app/globals.css`.
 
 ### Spacing Tokens
-- `compact`: `0.5rem` (8px) — tight lists, table cells, form item gaps.
-- `standard`: `1rem` (16px) — card padding, button padding.
-- `section`: `2rem` (32px) — intra-section spacing.
-- `container`: `3rem` (48px) — container margins.
-- `page`: `4rem` (64px) — page vertical padding.
+- `compact`: `0.5rem` (8px) - tight lists, table cells, form item gaps.
+- `standard`: `1rem` (16px) - card padding, button padding.
+- `section`: `2rem` (32px) - intra-section spacing.
+- `container`: `3rem` (48px) - container margins.
+- `page`: `4rem` (64px) - page vertical padding.
 
 ### Layout Dimensions
 - `maxContentWidth`: `1280px`

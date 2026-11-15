@@ -1,5 +1,5 @@
 /**
- * Phase 1.21 — Offline Storage & Data Protection Unit Tests
+ * Phase 1.21 - Offline Storage & Data Protection Unit Tests
  */
 
 import { describe, it, expect, beforeEach } from 'vitest'

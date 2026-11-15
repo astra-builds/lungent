@@ -11,7 +11,7 @@ export const CURATED_ENVIRONMENTAL_RISK_FACTORS: EnvironmentalRiskFactorDefiniti
     titleEn: 'Ambient Fine Particulate Matter (PM2.5)',
     titleBn: 'পরিবেষ্টিত সূক্ষ্ম ভাসমান কণা (PM2.5)',
     category: 'ambient_particulate',
-    iarcClassification: 'IARC Group 1 — Carcinogenic to humans',
+    iarcClassification: 'IARC Group 1 - Carcinogenic to humans',
     scientificReference: 'IARC Monographs on the Evaluation of Carcinogenic Risks to Humans, Vol 109 (2016)',
     measurementMethodology: 'Continuous Beta Attenuation Monitoring (BAM-1020) & Satellite Optical Depth Inversion',
     biologicalMechanism:
@@ -25,7 +25,7 @@ export const CURATED_ENVIRONMENTAL_RISK_FACTORS: EnvironmentalRiskFactorDefiniti
     titleEn: 'Household Biomass Combustion Smoke (Traditional Chula)',
     titleBn: 'গৃহস্থালির বায়োমাস রান্নার ধোঁয়া (ঐতিহ্যবাহী চুলা)',
     category: 'indoor_biomass',
-    iarcClassification: 'IARC Group 2A — Probably carcinogenic to humans (Biomass wood/agricultural residue combustion)',
+    iarcClassification: 'IARC Group 2A - Probably carcinogenic to humans (Biomass wood/agricultural residue combustion)',
     scientificReference: 'WHO Guidelines for Indoor Air Quality: Household Fuel Combustion (2014); Lancet Global Health (2021)',
     measurementMethodology: 'Self-reported household stove typology, daily cooking duration, kitchen ventilation status',
     biologicalMechanism:
@@ -39,7 +39,7 @@ export const CURATED_ENVIRONMENTAL_RISK_FACTORS: EnvironmentalRiskFactorDefiniti
     titleEn: 'Traffic-Related Air Pollution & Diesel Engine Exhaust',
     titleBn: 'যানবাহন ও ডিজেল নির্গমন সম্পর্কিত বায়ু দূষণ',
     category: 'traffic_proximity',
-    iarcClassification: 'IARC Group 1 — Carcinogenic to humans (Diesel engine exhaust)',
+    iarcClassification: 'IARC Group 1 - Carcinogenic to humans (Diesel engine exhaust)',
     scientificReference: 'IARC Monograph 105 (2012); Health Effects Institute (HEI) Special Report 23 (2022)',
     measurementMethodology: 'Roadway proximity buffer (<100m arterial road), traffic density metrics, elemental carbon proxy',
     biologicalMechanism:
@@ -66,7 +66,7 @@ export const CURATED_ENVIRONMENTAL_RISK_FACTORS: EnvironmentalRiskFactorDefiniti
     titleEn: 'Occupational Respirable Dusts (Silica, Shipbreaking, Asbestos)',
     titleBn: 'পেশাগত ধূলিকণা ও রাসায়নিক এক্সপোজার (সিলিকা, জাহাজ ভাঙা, অ্যাসবেস্টস)',
     category: 'occupational_dust',
-    iarcClassification: 'IARC Group 1 — Carcinogenic to humans (Crystalline silica quartz, Asbestos all forms)',
+    iarcClassification: 'IARC Group 1 - Carcinogenic to humans (Crystalline silica quartz, Asbestos all forms)',
     scientificReference: 'IARC Monograph 100C (2012); ILO/WHO Occupational Health Safety Standards',
     measurementMethodology: 'Occupational questionnaire, industry classification, employment duration (years), personal PPE use',
     biologicalMechanism:

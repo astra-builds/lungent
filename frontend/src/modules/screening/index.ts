@@ -1,6 +1,6 @@
 /**
  * Screening Module
- * Phase 1.13 — Lung Cancer Screening Eligibility Engine & Clinical Guidelines Registry
+ * Phase 1.13 - Lung Cancer Screening Eligibility Engine & Clinical Guidelines Registry
  */
 
 export * from './types'

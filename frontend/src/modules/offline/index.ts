@@ -1,6 +1,6 @@
 /**
  * Lungent Offline Module
- * Phase 1.21 — Limited Offline Functionality
+ * Phase 1.21 - Limited Offline Functionality
  */
 
 export * from './types'

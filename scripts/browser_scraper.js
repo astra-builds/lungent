@@ -1,5 +1,5 @@
 /**
- * Lungent — In-Browser Form Scraper (Paste into F12 DevTools Console)
+ * Lungent - In-Browser Form Scraper (Paste into F12 DevTools Console)
  * 1. Automatically clicks through all tabs & expands all accordions.
  * 2. Extracts all inputs, textareas, checkboxes (native & Radix), and dropdowns.
  * 3. Copies the complete JSON schema to your clipboard & logs it to console.

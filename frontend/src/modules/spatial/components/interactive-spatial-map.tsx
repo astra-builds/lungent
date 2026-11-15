@@ -446,11 +446,11 @@ export function InteractiveSpatialMap({
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-amber-500 inline-block" />
-                <span className="text-[11px]">{isBn ? 'সহনীয় (AQI 51–100)' : 'Moderate (AQI 51–100)'}</span>
+                <span className="text-[11px]">{isBn ? 'সহনীয় (AQI 5 - 00)' : 'Moderate (AQI 5 - 00)'}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-emerald-600 inline-block" />
-                <span className="text-[11px]">{isBn ? 'ভালো (AQI 0–50)' : 'Good (AQI 0–50)'}</span>
+                <span className="text-[11px]">{isBn ? 'ভালো (AQI  - 0)' : 'Good (AQI  - 0)'}</span>
               </div>
             </>
           )}

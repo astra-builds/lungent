@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Operational Analytics Workflows (Phase 1.23)', () => {
-  test('1. Admin Analytics Dashboard — render KPIs, tabs, and filter controls', async ({ page }) => {
+  test('1. Admin Analytics Dashboard - render KPIs, tabs, and filter controls', async ({ page }) => {
     await page.goto('/admin/analytics')
     await page.waitForLoadState('networkidle')
 
@@ -22,7 +22,7 @@ test.describe('Operational Analytics Workflows (Phase 1.23)', () => {
     await page.getByRole('button', { name: /Last 7 Days|গত ৭ দিন/i }).click()
   })
 
-  test('2. Metric Dictionary Modal — search definitions, formulas, and limitations', async ({ page }) => {
+  test('2. Metric Dictionary Modal - search definitions, formulas, and limitations', async ({ page }) => {
     await page.goto('/admin/analytics')
     await page.waitForLoadState('networkidle')
 
@@ -49,7 +49,7 @@ test.describe('Operational Analytics Workflows (Phase 1.23)', () => {
     await expect(dialog).not.toBeVisible()
   })
 
-  test('3. Tab Switching — inspect Workflows, Facilities, Geography, and Telemetry', async ({ page }) => {
+  test('3. Tab Switching - inspect Workflows, Facilities, Geography, and Telemetry', async ({ page }) => {
     await page.goto('/admin/analytics')
     await page.waitForLoadState('networkidle')
 
@@ -77,7 +77,7 @@ test.describe('Operational Analytics Workflows (Phase 1.23)', () => {
     await expect(page.getByText(/Platform Reliability & Technical Telemetry|সিস্টেম সক্ষমতা/i)).toBeVisible()
   })
 
-  test('4. Clinical Workspace — review queue analytics and safety override rule', async ({ page }) => {
+  test('4. Clinical Workspace - review queue analytics and safety override rule', async ({ page }) => {
     await page.goto('/clinical/analytics')
     await page.waitForLoadState('networkidle')
 
@@ -92,7 +92,7 @@ test.describe('Operational Analytics Workflows (Phase 1.23)', () => {
     await expect(page.getByText(/Clinical Safety Protocol|ক্লিনিকাল নন-সাপ্রেশন প্রোটোকল/i)).toBeVisible()
   })
 
-  test('5. Healthcare Worker Workspace — field outreach and non-punitive notice', async ({ page }) => {
+  test('5. Healthcare Worker Workspace - field outreach and non-punitive notice', async ({ page }) => {
     await page.goto('/healthcare-worker/analytics')
     await page.waitForLoadState('networkidle')
 
@@ -107,7 +107,7 @@ test.describe('Operational Analytics Workflows (Phase 1.23)', () => {
     await expect(page.getByText(/Operational Governance & Non-Punitive Notice|অপারেশনাল নীতিমালা/i)).toBeVisible()
   })
 
-  test('6. Bilingual Localization — verify Bangla typography and metric labels', async ({ page }) => {
+  test('6. Bilingual Localization - verify Bangla typography and metric labels', async ({ page }) => {
     await page.goto('/admin/analytics')
     await page.waitForLoadState('networkidle')
 

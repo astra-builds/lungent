@@ -1,4 +1,4 @@
-# Lungent — Intelligent Lung Health Assessment
+# Lungent - Intelligent Lung Health Assessment
 
 > Web-based lung cancer risk assessment, screening eligibility evaluation, symptom-based clinical triage, and clinical decision-support platform.
 
@@ -85,11 +85,11 @@ The application will be accessible at:
 - **Health Check Endpoint:** `http://localhost:3000/api/health`
 
 ### Route Groups Scaffolding
-- `(public)` — Landing page & product overview: `http://localhost:3000`
-- `(patient)` — Patient assessment portal: `http://localhost:3000/patient`
-- `(healthcare-worker)` — Community health worker portal: `http://localhost:3000/healthcare-worker`
-- `(clinical)` — Clinician decision-support portal: `http://localhost:3000/clinical`
-- `(admin)` — System administration & governance: `http://localhost:3000/admin`
+- `(public)` - Landing page & product overview: `http://localhost:3000`
+- `(patient)` - Patient assessment portal: `http://localhost:3000/patient`
+- `(healthcare-worker)` - Community health worker portal: `http://localhost:3000/healthcare-worker`
+- `(clinical)` - Clinician decision-support portal: `http://localhost:3000/clinical`
+- `(admin)` - System administration & governance: `http://localhost:3000/admin`
 
 ---
 
@@ -234,7 +234,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ## 12. Current Implementation Status & Roadmap
 
-### Phase 1.1 — Product Foundation & Project Setup: **COMPLETED**
+### Phase 1.1 - Product Foundation & Project Setup: **COMPLETED**
 - [x] Initialized Next.js App Router with TypeScript strict mode and Tailwind CSS v4.
 - [x] Configured shadcn/ui, Lucide React, React Hook Form, and Zod dependencies.
 - [x] Established modular directory layout supporting all 12 roadmap domains.
@@ -244,7 +244,7 @@ The project is pre-configured for deployment on the Vercel platform:
 - [x] Established Vercel deployment configuration (`vercel.json`) and environment templates (`.env.example`).
 - [x] Verified zero-warning type checking, linting, test execution, and production build.
 
-### Phase 1.2 — UI/UX Design System: **COMPLETED**
+### Phase 1.2 - UI/UX Design System: **COMPLETED**
 - [x] Established clinical brand visual language, pulmonary logo mark, and "Understand risk. Reveal insights. Guide decisions." wordmark.
 - [x] Centralized design tokens in `src/lib/design-tokens.ts` and `src/app/globals.css` with OKLCH clinical palette.
 - [x] Implemented bilingual typography with `Geist` (English) and `Hind Siliguri` (বাংলা) and dynamic language switcher.
@@ -257,7 +257,7 @@ The project is pre-configured for deployment on the Vercel platform:
 - [x] Created interactive showroom preview at `/design-system` and full specification in `docs/design-system.md`.
 - [x] Verified 100% test pass rate (20 tests), clean linting, and successful production build.
 
-### Phase 1.3 — Authentication & User Management: **COMPLETED**
+### Phase 1.3 - Authentication & User Management: **COMPLETED**
 - [x] Implemented Supabase Auth integration using `@supabase/ssr` with secure cookie session handling, PKCE authentication callback, and session refresh middleware.
 - [x] Built PostgreSQL schema migration (`supabase/migrations/20261105000001_auth_and_user_management.sql`) defining `roles`, `permissions`, `role_permissions`, `user_profiles`, `user_roles`, `user_facility_memberships`, and `audit_logs`.
 - [x] Configured PostgreSQL Row Level Security (RLS) on all 7 tables with helper security functions (`current_profile_id()`, `is_admin()`).
@@ -266,30 +266,30 @@ The project is pre-configured for deployment on the Vercel platform:
 - [x] Implemented server-side authorization guards (`requireAuth`, `requireRole`, `requirePermission`, `requireFacilityAccess`).
 - [x] Created authentication workflows & server actions: registration, login, logout, password recovery, password reset, and verification resend.
 - [x] Designed and implemented responsive, accessible authentication screens using Phase 1.2 design system:
-  - `/register` — Account registration with Zod validation, Bangla/English selector, and terms agreement.
-  - `/login` — Account sign-in with generic error handling, suspended account detection, and return URL redirection.
-  - `/forgot-password` — Password recovery dispatch with rate-limit guidance.
-  - `/reset-password` — Password reset with complexity enforcement.
-  - `/verify-email` — Email verification pending screen with resend link action.
-  - `/suspended` — Clinical account suspended notification with data retention notice and governance contact.
-  - `/unauthorized` — Multi-disciplinary role boundary notice with portal redirection.
-  - `/profile` — User profile view, editable personal details, role badges, and facility memberships.
+  - `/register` - Account registration with Zod validation, Bangla/English selector, and terms agreement.
+  - `/login` - Account sign-in with generic error handling, suspended account detection, and return URL redirection.
+  - `/forgot-password` - Password recovery dispatch with rate-limit guidance.
+  - `/reset-password` - Password reset with complexity enforcement.
+  - `/verify-email` - Email verification pending screen with resend link action.
+  - `/suspended` - Clinical account suspended notification with data retention notice and governance contact.
+  - `/unauthorized` - Multi-disciplinary role boundary notice with portal redirection.
+  - `/profile` - User profile view, editable personal details, role badges, and facility memberships.
 - [x] Added security audit logging (`audit_logs`) recording security-sensitive events without sensitive credentials.
 - [x] Implemented pgTAP database tests (`supabase/tests/database_test.sql`) covering extensions, schema tables, RLS enablement, seeds, and helper functions.
 - [x] Built Vitest unit test suites (`tests/unit/auth-validation.test.ts`, `tests/unit/authorization.test.ts`) and Playwright E2E tests (`tests/e2e/auth.spec.ts`).
 - [x] Verified 100% pass rate: 50 Vitest unit/integration tests, 9 Playwright E2E tests, 0 lint warnings, 0 type errors, and clean static/partial prerender Next.js build.
 
-### Phase 1.4 — Public Portal: **COMPLETED**
+### Phase 1.4 - Public Portal: **COMPLETED**
 - [x] Designed and implemented responsive, accessible public-facing portal for visitors without requiring authentication or account sign-in.
 - [x] Built the complete suite of public pages:
-  - `/` (Home Page) — Comprehensive hero section, non-diagnostic clinical safety banner, 4 stakeholder capability cards, pulmonary statistics callouts (60–70% late presentation, 5× early survival, regional air quality & biomass risks), and multi-factorial triage preview.
-  - `/about` (About Lungent) — Mission, vision, core objectives, clinical approach, and rigorous distinction between decision support and medical diagnosis.
-  - `/how-it-works` (How It Works) — 4-stage workflow architecture (intake, risk stratification, red-flag detection, referral notes), multi-disciplinary stakeholder pathways, and development roadmap transparency notice.
-  - `/library` (Lung Health Information Library) — Categorized evidence-based educational guides (Basics, Risks, Symptoms, Screening, Prevention), search & category filtering, and expandable articles with key clinical takeaways.
-  - `/faqs` (Frequently Asked Questions) — Accessible categorized Accordion FAQ covering platform purpose, screening vs diagnosis, Low-Dose CT eligibility, and data privacy.
-  - `/contact` (Contact & Support) — Verified communication channels (`support@lungent.org`, `governance@lungent.org`), SLA commitments, emergency medical warning, and inquiry form with Zod client-side validation.
-  - `/privacy` (Privacy Policy Draft) — Administrative governance draft detailing data collection, encryption (TLS 1.3), RLS isolation, user rights, and legal review advisory.
-  - `/terms` (Terms of Use Draft) — Administrative governance draft detailing non-diagnostic medical disclaimer, permitted use, liability limits, and legal review advisory.
+  - `/` (Home Page) - Comprehensive hero section, non-diagnostic clinical safety banner, 4 stakeholder capability cards, pulmonary statistics callouts (6 - 0% late presentation, 5× early survival, regional air quality & biomass risks), and multi-factorial triage preview.
+  - `/about` (About Lungent) - Mission, vision, core objectives, clinical approach, and rigorous distinction between decision support and medical diagnosis.
+  - `/how-it-works` (How It Works) - 4-stage workflow architecture (intake, risk stratification, red-flag detection, referral notes), multi-disciplinary stakeholder pathways, and development roadmap transparency notice.
+  - `/library` (Lung Health Information Library) - Categorized evidence-based educational guides (Basics, Risks, Symptoms, Screening, Prevention), search & category filtering, and expandable articles with key clinical takeaways.
+  - `/faqs` (Frequently Asked Questions) - Accessible categorized Accordion FAQ covering platform purpose, screening vs diagnosis, Low-Dose CT eligibility, and data privacy.
+  - `/contact` (Contact & Support) - Verified communication channels (`support@lungent.org`, `governance@lungent.org`), SLA commitments, emergency medical warning, and inquiry form with Zod client-side validation.
+  - `/privacy` (Privacy Policy Draft) - Administrative governance draft detailing data collection, encryption (TLS 1.3), RLS isolation, user rights, and legal review advisory.
+  - `/terms` (Terms of Use Draft) - Administrative governance draft detailing non-diagnostic medical disclaimer, permitted use, liability limits, and legal review advisory.
 - [x] Implemented bilingual localization (English & Bangla) across all public navigation, headers, footers, and page sections using `LanguageProvider` with React `useSyncExternalStore` and cookie/localStorage synchronization.
 - [x] Created accessible UI components: Accordion (`src/components/ui/accordion.tsx`) with accessible ARIA keyboard navigation, and responsive mobile navigation drawer with Escape key support.
 - [x] Implemented SEO metadata (titles, descriptions, Open Graph) for all public pages.
@@ -299,27 +299,27 @@ The project is pre-configured for deployment on the Vercel platform:
   - Playwright E2E tests for all public routes, mobile menu, search/filter, and language switching (`tests/e2e/public-portal.spec.ts`).
 - [x] Verified 100% QA pass rate: 60 Vitest unit/integration tests, 17 Playwright E2E tests, 0 TypeScript errors, 0 ESLint warnings, and 25 cleanly generated Next.js routes.
 
-### Phase 1.5 — Anonymous Basic Self-Check: **COMPLETED**
+### Phase 1.5 - Anonymous Basic Self-Check: **COMPLETED**
 - [x] Implemented public, 100% anonymous lung-health risk factor self-check at `/self-check` accessible without registration, login, or database persistence.
 - [x] Zero permanent patient records or Lungent Patient IDs generated; responses remain entirely ephemeral in client-side state.
 - [x] Established Step 0 informed consent and non-diagnostic acknowledgement enforcing explicit understanding of clinical boundaries.
 - [x] Built structured 6-step bilingual questionnaire stepper with responsive progress tracking:
-  - **Step 0 — Introduction & Scope:** Non-diagnostic clinical disclaimer, scope of assessment, and safety priority warning.
-  - **Step 1 — Basic Demographics:** Age ranges, biological sex, and Bangladesh division mapping without identifying PII (no names, national ID, or street addresses).
-  - **Step 2 — Tobacco & Smoking History:** Smoking status (never, former, current), cigarette and bidi distinction, daily counts, duration years, years since quitting, secondhand smoke exposure, and real-time transparent pack-year calculation.
-  - **Step 3 — Respiratory & Medical History:** Pre-existing pulmonary conditions (COPD, chronic bronchitis, emphysema, asthma, prior treated tuberculosis with residual scarring, pulmonary fibrosis), family history of lung cancer (first-degree, second-degree), and personal cancer history.
-  - **Step 4 — Environmental & Occupational Exposures:** Household cooking fuel (clean LPG/electric vs. traditional biomass wood/dung chula with duration years), occupational carcinogen exposures (silica dust, asbestos, shipbreaking/welding fumes, textile dyeing vapors, agricultural pesticides), and ambient air pollution perception.
-  - **Step 5 — Symptoms Awareness & Safety Check:** Independent symptom checklist covering urgent red flags (hemoptysis/coughing blood, cough >3 weeks, unexplained weight loss, persistent chest pain, severe breathlessness) and subacute symptoms (hoarseness, recurrent infections).
-  - **Step 6 — Result Presentation & Clinical Guidance:** Comprehensive summary including evaluated risk factor profile, cumulative pack-years metric, USPSTF 2021 Low-Dose CT screening eligibility evaluation, bulleted identified risk factors, actionable next steps, non-diagnostic disclaimers, and print/save summary controls.
+  - **Step 0 - Introduction & Scope:** Non-diagnostic clinical disclaimer, scope of assessment, and safety priority warning.
+  - **Step 1 - Basic Demographics:** Age ranges, biological sex, and Bangladesh division mapping without identifying PII (no names, national ID, or street addresses).
+  - **Step 2 - Tobacco & Smoking History:** Smoking status (never, former, current), cigarette and bidi distinction, daily counts, duration years, years since quitting, secondhand smoke exposure, and real-time transparent pack-year calculation.
+  - **Step 3 - Respiratory & Medical History:** Pre-existing pulmonary conditions (COPD, chronic bronchitis, emphysema, asthma, prior treated tuberculosis with residual scarring, pulmonary fibrosis), family history of lung cancer (first-degree, second-degree), and personal cancer history.
+  - **Step 4 - Environmental & Occupational Exposures:** Household cooking fuel (clean LPG/electric vs. traditional biomass wood/dung chula with duration years), occupational carcinogen exposures (silica dust, asbestos, shipbreaking/welding fumes, textile dyeing vapors, agricultural pesticides), and ambient air pollution perception.
+  - **Step 5 - Symptoms Awareness & Safety Check:** Independent symptom checklist covering urgent red flags (hemoptysis/coughing blood, cough >3 weeks, unexplained weight loss, persistent chest pain, severe breathlessness) and subacute symptoms (hoarseness, recurrent infections).
+  - **Step 6 - Result Presentation & Clinical Guidance:** Comprehensive summary including evaluated risk factor profile, cumulative pack-years metric, USPSTF 2021 Low-Dose CT screening eligibility evaluation, bulleted identified risk factors, actionable next steps, non-diagnostic disclaimers, and print/save summary controls.
 - [x] **MANDATORY SYMPTOM SAFETY OVERRIDE:** Engineered independent symptom triage engine where active concerning symptoms always trigger urgent clinical medical evaluation recommendations, guaranteeing that a low statistical risk profile never suppresses urgent clinical warnings.
-- [x] **Clinical Methodology & Guidelines Alignment:** Integrated empirical evidence-based screening criteria (USPSTF 2021: age 50–80 with >= 20 pack-years, currently smoking or quit <= 15 years) and risk predictors (PLCOm2012 adapted for South Asian bidi and biomass cooking smoke exposures).
+- [x] **Clinical Methodology & Guidelines Alignment:** Integrated empirical evidence-based screening criteria (USPSTF 2021: age 5 - 0 with >= 20 pack-years, currently smoking or quit <= 15 years) and risk predictors (PLCOm2012 adapted for South Asian bidi and biomass cooking smoke exposures).
 - [x] **Full Bilingual Localization (English & Bangla):** Preserved form responses across instant language switching with Bengali numeral formatting and localized medical terminology.
 - [x] **Automated Testing & QA Verification:**
   - Vitest unit tests (`tests/unit/self-check-engine.test.ts`): 20 tests covering pack-year math, USPSTF screening eligibility logic, risk category stratification, symptom safety override enforcement, and Zod validation schemas.
   - Playwright E2E tests (`tests/e2e/self-check.spec.ts`): 4 tests covering homepage hero navigation, informed consent enforcement, full 6-step assessment pathway with symptom safety override verification, and bilingual state preservation.
 - [x] Verified 100% QA pass rate: 80 Vitest unit/integration tests (across 9 test suites), 21 Playwright E2E tests, 0 TypeScript errors, 0 ESLint warnings, and 26 cleanly generated Next.js routes.
 
-### Phase 1.6 — Patient Identity and Management: **COMPLETED**
+### Phase 1.6 - Patient Identity and Management: **COMPLETED**
 - [x] **Centralized Patient Identity Model:**
   - Established canonical, permanent, collision-resistant **Lungent Patient ID** (`LGT-YYYY-XXXXXX`) using uppercase alphanumeric characters excluding ambiguous glyphs (`0`, `O`, `1`, `I`), yielding $1,073,741,824$ unique combinations per year.
   - Implemented database-level and application-level generators and format validators with strict immutability safeguards against ordinary profile mutations.
@@ -336,7 +336,7 @@ The project is pre-configured for deployment on the Vercel platform:
   - Engineered 2-step registration workflow requiring healthcare workers to verify existing records by name, phone, or patient ID before creating a new record.
   - Surfaces potential matching candidates with match probability scores and reasons to prevent record fragmentation across health camps and clinics.
 - [x] **Algorithmic Duplicate Detection & Controlled Merging:**
-  - Implemented Sørensen-Dice bigram algorithm with prefix stripping (`Md.`, `Mst.`, `Mohammad`) and multi-attribute probability scoring (exact ID match 100%, same phone + matching name 85–90%, shared family phone distinction 45%).
+  - Implemented Sørensen-Dice bigram algorithm with prefix stripping (`Md.`, `Mst.`, `Mohammad`) and multi-attribute probability scoring (exact ID match 100%, same phone + matching name 8 - 0%, shared family phone distinction 45%).
   - Built duplicate candidate review queue with side-by-side comparison, mandatory justification capture, and controlled non-destructive merge execution pointing retired records to surviving primary IDs.
 - [x] **Privacy Safeguards & Identity Verification:**
   - National ID (NID) handling via optional client input, SHA-256 cryptographic hashing for collision matching, and masked public display (`•••• •••• 5678`).
@@ -344,12 +344,12 @@ The project is pre-configured for deployment on the Vercel platform:
   - Independent identity verification actions (`community_intake`, `clinical_registration`, `national_id_card`).
   - Explicit informed consent documentation when linking anonymous self-checks or authenticating patient accounts.
 - [x] **Comprehensive UI Implementation:**
-  - `/healthcare-worker/patients` — Centralized directory with search, division filter, privacy masking, and duplicate prevention protocol banner.
-  - `/healthcare-worker/patients/register` — 2-step registration with Step 1 search verification and Step 2 structured intake.
-  - `/healthcare-worker/patients/[id]` — Detailed identity profile with ID badge, copy action, verification status dialog, account link modal, facility relationships, and audit trail.
-  - `/healthcare-worker/patients/[id]/edit` — Safe identity editor with permanent ID notice and contact/address updates.
-  - `/healthcare-worker/patients/duplicates` — Candidate review queue with "Pending", "Resolved", and "Merged" tabs, comparison cards, and merge modal.
-  - `/patient` — Patient dashboard displaying patient's own permanent Lungent Patient ID badge, copy action, verified status, and primary care facility.
+  - `/healthcare-worker/patients` - Centralized directory with search, division filter, privacy masking, and duplicate prevention protocol banner.
+  - `/healthcare-worker/patients/register` - 2-step registration with Step 1 search verification and Step 2 structured intake.
+  - `/healthcare-worker/patients/[id]` - Detailed identity profile with ID badge, copy action, verification status dialog, account link modal, facility relationships, and audit trail.
+  - `/healthcare-worker/patients/[id]/edit` - Safe identity editor with permanent ID notice and contact/address updates.
+  - `/healthcare-worker/patients/duplicates` - Candidate review queue with "Pending", "Resolved", and "Merged" tabs, comparison cards, and merge modal.
+  - `/patient` - Patient dashboard displaying patient's own permanent Lungent Patient ID badge, copy action, verified status, and primary care facility.
 - [x] **Full Bilingual Support (English & Bangla):**
   - Integrated complete translation dictionaries across all registration, profile, edit, search, and duplicate workflows in both English and Bangla.
 - [x] **Automated Testing & QA Verification:**
@@ -357,7 +357,7 @@ The project is pre-configured for deployment on the Vercel platform:
   - Playwright E2E tests (`tests/e2e/patient-identity.spec.ts`): 7 tests covering directory search, search-before-registration protocol, patient profile view, identity editing, duplicate review queue, patient dashboard ID display, and bilingual Bangla localization.
 - [x] Verified 100% QA pass rate: 103 Vitest unit/integration tests (across 10 test suites), 28 Playwright E2E tests (across 6 specs), 0 TypeScript errors, 0 ESLint warnings, and 31 cleanly generated Next.js routes.
 
-### Phase 1.7 — Patient Health Information Management: **COMPLETED**
+### Phase 1.7 - Patient Health Information Management: **COMPLETED**
 - [x] **Centralized Patient Health Record Architecture:**
   - Designed and implemented a structured, longitudinal health-information ledger connected to the permanent **Lungent Patient ID** (`LGT-YYYY-XXXXXX`).
   - Authored database migration `supabase/migrations/20261105000003_patient_health_information_management.sql` creating 10 comprehensive clinical tables:
@@ -376,7 +376,7 @@ The project is pre-configured for deployment on the Vercel platform:
   - Built-in PostgreSQL Row-Level Security (RLS) on all 10 tables, tied to `can_access_patient(patient_id)` and role permissions (`health_record.read`, `health_record.write`, `health_record.verify`).
 - [x] **Transparent Clinical Calculations:**
   - **Tobacco Pack-Years:** Evaluates formula `((cigarettes_per_day + bidis_per_day) / 20) * years_smoked` rounded to 1 decimal place. Does not calculate or guess if duration or consumption data is missing/incomplete to prevent misleading clinical decisions.
-  - **Body Mass Index (BMI):** Evaluates `weight_kg / (height_m ^ 2)` with physiological bounds checking (30–260 cm, 1–350 kg) and WHO weight classification categories.
+  - **Body Mass Index (BMI):** Evaluates `weight_kg / (height_m ^ 2)` with physiological bounds checking (3 - 60 cm,  - 50 kg) and WHO weight classification categories.
 - [x] **Point-in-Time Historical Reconstruction (Snapshot Extraction):**
   - Allows healthcare staff to specify any prior ISO timestamp and reconstruct the exact patient health profile as of that moment, ensuring complete historical reproducibility for audits and clinical reviews.
 - [x] **Comprehensive UI & Workflow Implementation:**
@@ -391,7 +391,7 @@ The project is pre-configured for deployment on the Vercel platform:
   - **Playwright E2E Tests (`tests/e2e/health-records.spec.ts`):** 6 tests covering navigation from patient profile, quick stats rendering, all 10 clinical categories with provenance badges, modal addition of medical conditions, live pack-year calculation preview, clinician review with mandatory rationale, and bilingual language toggling.
 - [x] Verified 100% QA pass rate: 128 Vitest unit/integration tests (across 11 test suites), 34 Playwright E2E tests (across 7 specs), 0 TypeScript errors, 0 ESLint warnings, and 32 cleanly generated Next.js routes.
 
-### Phase 1.8 — Patient Portal: **COMPLETED**
+### Phase 1.8 - Patient Portal: **COMPLETED**
 - [x] **Complete 11-Section Patient Portal Architecture:**
   - Designed and deployed Lungent's comprehensive patient self-service portal across 11 unified sections:
     1. **Dashboard (`/patient`):** Central dashboard with permanent Lungent Patient ID card (`LGT-YYYY-XXXXXX`), copy ID action, profile completion progress, quick health stats (Pack-years, BMI, Active conditions, Allergies), latest assessment summary, pending clinical actions, and emergency red-flag safety disclaimers.
@@ -400,7 +400,7 @@ The project is pre-configured for deployment on the Vercel platform:
     4. **My Assessments (`/patient/assessments`):** Assessment hub showcasing the 3 core clinical modules (Lung Cancer Risk Estimation, Screening Eligibility Evaluation, Symptom-Based Clinical Triage), new assessment initiation dialog with mandatory clinical disclaimer and consent acknowledgement, and recent assessments list.
     5. **Assessment History (`/patient/assessments/history`):** Chronological, tamper-evident assessment ledger with status tracking (`completed`, `submitted`, `in_progress`, `requires_additional_info`, `reviewed`).
     6. **Assessment Detail Results Foundation (`/patient/assessments/[id]`):** Clinical results viewer with plain-language explanations, calculated risk tiers, identified factors, model methodology versions, reviewing clinician provenance, limitations statement, recommended clinical next steps, print/download action, and crucial non-diagnostic safety alerts.
-    7. **Screening and Guidance (`/patient/screening`):** Dedicated Low-Dose CT (LDCT) educational portal detailing USPSTF 2021 criteria (ages 50–80, ≥ 20 pack-years, currently smoke or quit within 15 years), benefits versus considerations (false positives, low-dose radiation, incidental findings), shared decision-making guidelines, and asymptomatic safety disclaimers.
+    7. **Screening and Guidance (`/patient/screening`):** Dedicated Low-Dose CT (LDCT) educational portal detailing USPSTF 2021 criteria (ages 5 - 0, ≥ 20 pack-years, currently smoke or quit within 15 years), benefits versus considerations (false positives, low-dose radiation, incidental findings), shared decision-making guidelines, and asymptomatic safety disclaimers.
     8. **Referrals and Follow-ups (`/patient/referrals`):** Specialist appointment and consultation tracker displaying destination facility (e.g. National Institute of Diseases of the Chest and Hospital / NIDCH), referring clinician, patient-friendly reason, status (`pending`, `in_progress`, `completed`, `cancelled`), recommended follow-up window, and actionable preparation instructions.
     9. **Reports and Documents (`/patient/documents`):** Secure encrypted vault for clinical intake summaries, specialist referral letters, and imaging reports with file size metadata, creation dates, and authorized download actions.
     10. **Notification Center (`/patient/notifications`):** Centralized alert center with category badges (`assessment`, `referral`, `clinical_review`, `general`), read/unread status filtering, optimistic marking as read, mark all read action, and direct action links.
@@ -430,7 +430,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-### Phase 1.9 — Healthcare Facility Management: **COMPLETED**
+### Phase 1.9 - Healthcare Facility Management: **COMPLETED**
 - [x] **Centralized Healthcare Facility Registry & Canonical Facility ID:**
   - Designed and deployed centralized healthcare facility registry architecture.
   - Implemented collision-resistant, human-readable canonical Lungent Facility IDs in `FAC-YYYY-XXXXXX` format (e.g. `FAC-2026-N8K2M7`) using unambiguous base-32 characters, excluding visually confusing characters (`0, O, 1, I`).
@@ -468,10 +468,10 @@ The project is pre-configured for deployment on the Vercel platform:
     - `public.facility_audit_events`
   - Enforced PostgreSQL Row Level Security (RLS) on all tables with administrative security functions (`can_manage_facilities()`, `can_access_facility(facility_uuid)`).
 - [x] **Administrative UI & Operational Workflows:**
-  - `/admin/facilities` — Directory view with network aggregate stat cards (Total facilities, active facilities, pending review, total beds, LDCT scanners), multi-filter toolbar (search query, division dropdown, facility type, operational status, reset filters), and facilities data table.
-  - `/admin/facilities/register` — Multi-section facility registration form with cascading geographic selectors, capacity inputs, contacts, initial service selections, and instant feedback.
-  - `/admin/facilities/[id]` — Comprehensive facility profile and management view with Overview, Services & Imaging, Staff Memberships, Lifecycle & Approval, and Audit Trail tabs.
-  - `/admin/facilities/[id]/edit` — Facility editing with protected Facility ID immutability and cascading geographic updating.
+  - `/admin/facilities` - Directory view with network aggregate stat cards (Total facilities, active facilities, pending review, total beds, LDCT scanners), multi-filter toolbar (search query, division dropdown, facility type, operational status, reset filters), and facilities data table.
+  - `/admin/facilities/register` - Multi-section facility registration form with cascading geographic selectors, capacity inputs, contacts, initial service selections, and instant feedback.
+  - `/admin/facilities/[id]` - Comprehensive facility profile and management view with Overview, Services & Imaging, Staff Memberships, Lifecycle & Approval, and Audit Trail tabs.
+  - `/admin/facilities/[id]/edit` - Facility editing with protected Facility ID immutability and cascading geographic updating.
 - [x] **Full Bilingual Support (English & Bangla):**
   - Integrated `facilities` dictionary into `src/i18n/translations/en.ts` and `bn.ts` covering directory, forms, badges, modals, service categories, and status workflows.
 - [x] **Automated Testing & QA Verification:**
@@ -486,7 +486,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.10 — Healthcare Worker Workspace:**
+- [x] **Phase 1.10 - Healthcare Worker Workspace:**
   - Dedicated role-based workspace at `/healthcare-worker` with persistent multi-facility context switcher.
   - Operational dashboard with aggregate stat cards (Assigned Patients, Recently Registered, Incomplete Profiles, Active Assessments, Pending Tasks with urgent callouts).
   - Quick-action workflow shortcuts (+ Register New Patient, Start Assessment, Record Health Information, Completion Review).
@@ -500,7 +500,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.11 — Clinical Workspace:**
+- [x] **Phase 1.11 - Clinical Workspace:**
   - **Clinical Decision-Support Environment:** Role-based portal for authorized clinicians at `/clinical`.
   - **Clinical Dashboard (`/clinical`):** Executive overview of patients under care, pending reviews, active alerts, critical red-flag alerts banner, follow-ups due, recent clinical decisions, pending assessment reviews queue, and recent activity stream.
   - **Clinical Patient Directory (`/clinical/patients`):** Search by Patient ID, name, or phone; filtering by facility, clinical review status, and active alerts toggle; responsive clinical table with quick actions.
@@ -528,9 +528,9 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.12 — Lung Cancer Risk Estimation Engine & Clinical Governance:**
+- [x] **Phase 1.12 - Lung Cancer Risk Estimation Engine & Clinical Governance:**
   - **Clinical Decision-Support Risk Engine:** Modular, explainable, and clinically governed engine estimating lung cancer risk among asymptomatic preventive individuals.
-  - **Strict Clinical Governance Safety Gate:** Non-negotiable safety gate reviewing clinical governance status. Unapproved methodologies for Bangladesh (such as uncalibrated international models) safely pause calculation (`methodology_not_approved`, `estimatedRiskPercentage: null`) and explicitly inform clinicians—*never* fabricating an unapproved clinical score or false risk category.
+  - **Strict Clinical Governance Safety Gate:** Non-negotiable safety gate reviewing clinical governance status. Unapproved methodologies for Bangladesh (such as uncalibrated international models) safely pause calculation (`methodology_not_approved`, `estimatedRiskPercentage: null`) and explicitly inform clinicians-*never* fabricating an unapproved clinical score or false risk category.
   - **Methodology Catalog & Lifecycle Management:** Dynamic registry (`risk_methodologies`, `risk_methodology_versions`) with formal lifecycle states (`research_only`, `under_validation`, `awaiting_clinical_approval`, `approved_for_clinical_use`, `suspended`, `deprecated`), time horizons (6-year, 10-year, 5-year), evidence tiers, and parameter versioning.
   - **Deterministic Risk Calculation Engine:** Pure mathematical execution of validated clinical equations:
     - *PLCOm2012 (Tammemägi et al., NEJM 2012)*: Logistic regression with 95% confidence bounds.
@@ -557,13 +557,13 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.13 — Lung Cancer Screening Eligibility Engine & Clinical Guidelines Registry:**
+- [x] **Phase 1.13 - Lung Cancer Screening Eligibility Engine & Clinical Guidelines Registry:**
   - **Screening Decision-Support Engine:** Modular, explainable, and clinically governed engine evaluating whether an individual satisfies criteria for Low-Dose Computed Tomography (LDCT) lung cancer screening under approved clinical guidelines.
-  - **Mandatory Clinical Governance Safety Gate:** Non-negotiable safety gate reviewing clinical deployment authorizations. In `clinical_production` mode, unapproved guidelines for Bangladesh safely pause determination (`guideline_not_approved`, `executionStatus: 'guideline_not_approved'`) and produce an explicit governance notice—*never* fabricating an unapproved clinical screening recommendation or imaging order.
+  - **Mandatory Clinical Governance Safety Gate:** Non-negotiable safety gate reviewing clinical deployment authorizations. In `clinical_production` mode, unapproved guidelines for Bangladesh safely pause determination (`guideline_not_approved`, `executionStatus: 'guideline_not_approved'`) and produce an explicit governance notice-*never* fabricating an unapproved clinical screening recommendation or imaging order.
   - **Screening Guideline Registry & Lifecycle Management:** Dynamic catalog managing authoritative international and regional guidelines:
-    - *USPSTF 2021 (JAMA 2021)*: Age 50–80, $\ge 20$ pack-years, currently smoke or quit within past 15 years, asymptomatic.
-    - *ACS 2023 (CA Cancer J Clin 2023)*: Age 50–80, $\ge 20$ pack-years, current smoker or former smoker (eliminated the 15-year quit restriction based on CISNET modeling).
-    - *NIDCH Bangladesh Consensus Pilot (Draft 2026)*: Age 50–75, $\ge 20$ pack-years or $\ge 20$y indoor biomass exposure with severe airflow limitation, tertiary center multidisciplinary team review.
+    - *USPSTF 2021 (JAMA 2021)*: Age 5 - 0, $\ge 20$ pack-years, currently smoke or quit within past 15 years, asymptomatic.
+    - *ACS 2023 (CA Cancer J Clin 2023)*: Age 5 - 0, $\ge 20$ pack-years, current smoker or former smoker (eliminated the 15-year quit restriction based on CISNET modeling).
+    - *NIDCH Bangladesh Consensus Pilot (Draft 2026)*: Age 5 - 5, $\ge 20$ pack-years or $\ge 20$y indoor biomass exposure with severe airflow limitation, tertiary center multidisciplinary team review.
     - *Formal Lifecycle States*: `research_only`, `under_validation`, `awaiting_clinical_approval`, `approved_for_clinical_use`, `suspended`, `deprecated`.
   - **Critical Clinical Distinction: Screening Eligibility $\neq$ Risk Estimation:**
     - Screening eligibility evaluates qualification for a specific diagnostic imaging modality (LDCT) based on clinical trial inclusion criteria (NLST, NELSON).
@@ -590,7 +590,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.14 — Symptom-Based Clinical Triage Engine & Protocol Registry:**
+- [x] **Phase 1.14 - Symptom-Based Clinical Triage Engine & Protocol Registry:**
   - **Symptom Clinical Decision-Support Triage Engine:** Modular, explainable, and clinically governed server-side triage engine evaluating reported respiratory, constitutional, and physical examination signs to identify clinical urgency and escalation pathways.
   - **Mandatory Clinical Governance Safety Gate:** In `clinical_production` mode, protocols not formally gazetted for autonomous triage in Bangladesh (`approvedForBangladesh: false`) halt operational execution (`protocol_not_approved`, `executionStatus: 'protocol_not_approved'`), displaying an official governance refusal notice (`PROTOCOL_NOT_APPROVED_FOR_BANGLADESH`). The platform *never* fabricates unapproved operational triage recommendations.
   - **Protocol Registry & Specification Lifecycle:**
@@ -625,7 +625,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.15 — Environmental and Geographic Intelligence Foundation:**
+- [x] **Phase 1.15 - Environmental and Geographic Intelligence Foundation:**
   - **Modular Geographic Intelligence Foundation:** Built an extensible administrative hierarchy system supporting Bangladesh (Country $\to$ Division $\to$ District $\to$ Upazila $\to$ Union/Municipality $\to$ Ward) with stable identifiers and bilingual (English & Bangla) naming, with international multi-country extensibility (e.g. US State $\to$ County $\to$ City).
   - **Patient Residential Location History (`patient_geographic_histories`):** Privacy-conscious longitudinal residential movement tracking across administrative zones without collecting or storing unnecessary high-precision coordinates. Supports verification statuses (`verified`, `patient_reported`, `worker_entered`, `estimated`) and duration tracking.
   - **Environmental Intelligence Architecture (`environmental_data_sources`, `environmental_readings`):** Ingestion and representation of key ambient atmospheric parameters (AQI US, PM2.5, PM10, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}$, $\text{O}_3$) with observation timestamps, retrieval timestamps, provider provenance, and reading statuses (`measured`, `estimated`, `forecast`, `derived`, `unavailable`).
@@ -648,12 +648,12 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.16 — Open-Meteo Air Quality API Integration & Dual Standards Interpretation:**
+- [x] **Phase 1.16 - Open-Meteo Air Quality API Integration & Dual Standards Interpretation:**
   - **Provider-Independent Air Quality Integration:** Implemented `OpenMeteoAirQualityProvider` satisfying `IEnvironmentalDataProvider` from Phase 1.15, connecting live ambient atmospheric telemetry and hourly reanalysis/forecast data from the Open-Meteo Air Quality API (`https://air-quality-api.open-meteo.com/v1/air-quality`).
   - **Centroid Coordinate Directory & Privacy Preservation:** Built `src/modules/environmental/coordinates.ts` with comprehensive WGS84 geographic centroids for all 8 divisions and 64 districts across Bangladesh, plus international fallbacks (US, UK). Patient location resolution is performed strictly at the district/division administrative level without collecting, transmitting, or persisting exact residential GPS coordinates.
-  - **Authoritative AQI Standards Separation:** Built `src/modules/environmental/aqi-standards.ts` strictly differentiating US EPA Air Quality Index (0–500 scale, 40 CFR Part 58) from European Common Air Quality Index (CAQI 0–100+ scale, EU Directive 2008/50/EC). The architecture strictly prohibits blending or conflating the two scales into an unexplained aggregate.
+  - **Authoritative AQI Standards Separation:** Built `src/modules/environmental/aqi-standards.ts` strictly differentiating US EPA Air Quality Index ( - 00 scale, 40 CFR Part 58) from European Common Air Quality Index (CAQI  - 00+ scale, EU Directive 2008/50/EC). The architecture strictly prohibits blending or conflating the two scales into an unexplained aggregate.
   - **Resilient Caching, Deduplication, & Offline Fallback:** Implemented `EnvironmentalCacheManager` with a 45-minute in-memory cache TTL, concurrent request deduplication, stale-while-revalidate fallback, and graceful automated offline failover to Phase 1.15's Department of Environment CAMS benchmark data when the external API is unreachable or times out (4-second abort controller).
-  - **Hourly Observations & 24–48h Forecast Timeline:** Retrieves hourly PM2.5, PM10, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}$, $\text{O}_3$, and AQI indices for the preceding 24 hours, current hour, and subsequent 24 hours, tagged with distinct timeline badges (`Current`, `Forecast`, `Past Observation`).
+  - **Hourly Observations & 2 - 8h Forecast Timeline:** Retrieves hourly PM2.5, PM10, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}$, $\text{O}_3$, and AQI indices for the preceding 24 hours, current hour, and subsequent 24 hours, tagged with distinct timeline badges (`Current`, `Forecast`, `Past Observation`).
   - **Prominent Clinical Safety Non-Risk Principle:** Current AQI is a short-term atmospheric measurement, **NOT** an individual lifetime cancer risk score or biological dose. Explicit clinical alerts and disclaimers are enforced across all dashboard components and server-side boundaries to prevent downstream risk engines from treating acute AQI as a validated clinical predictor.
   - **Interactive Bilingual Dashboard UI (`OpenMeteoDashboard`):**
     - Dual US/European AQI cards with color-coded severity badges and authoritative standard citations.
@@ -671,10 +671,10 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.17 — Geographical Intelligence and Spatial Analysis:**
+- [x] **Phase 1.17 - Geographical Intelligence and Spatial Analysis:**
   - **Interactive Spatial Mapping Engine:** Built a provider-independent vector map renderer ([`InteractiveSpatialMap`](file:///Users/kazi/Projects/Lungent/src/modules/spatial/components/interactive-spatial-map.tsx)) with zoom, pan, division boundary path navigation, facility pin markers, layer toggles, and coordinate context.
   - **Authoritative Administrative Boundaries & Geometry:** Built [`boundaries-data.ts`](file:///Users/kazi/Projects/Lungent/src/modules/spatial/boundaries-data.ts) featuring normalized SVG boundary paths and WGS84 centroids for all 8 divisions of Bangladesh (Dhaka, Chattogram, Khulna, Rajshahi, Rangpur, Sylhet, Barishal, Mymensingh) aligned with Bangladesh Bureau of Statistics (BBS) 2022 Census data.
-  - **Geodesic Distance & Bounding Box Validation:** Implemented [`distance.ts`](file:///Users/kazi/Projects/Lungent/src/modules/spatial/distance.ts) with spherical Haversine distance calculation ($R = 6371.0088\text{ km}$), bounding box checks ($20.5^\circ\text{–}26.7^\circ\text{N}$, $88.0^\circ\text{–}92.7^\circ\text{E}$), and mandatory distance disclaimers (*straight-line distance does not reflect road transit times, ferry timetables, or traffic*).
+  - **Geodesic Distance & Bounding Box Validation:** Implemented [`distance.ts`](file:///Users/kazi/Projects/Lungent/src/modules/spatial/distance.ts) with spherical Haversine distance calculation ($R = 6371.0088\text{ km}$), bounding box checks ($20.5^\circ\text{-}26.7^\circ\text{N}$, $88.0^\circ\text{-}92.7^\circ\text{E}$), and mandatory distance disclaimers (*straight-line distance does not reflect road transit times, ferry timetables, or traffic*).
   - **Multi-Layer Geographic Intelligence:**
     - *Facilities Layer*: Registered facilities color-coded by type with active capability badges (Low-Dose CT, GeneXpert TB, Standard CT, Spirometry, Thoracic Surgery).
     - *Ambient AQI Layer*: Division-level environmental heat nodes with live/cached US EPA AQI and European CAQI telemetry from Phase 1.16.
@@ -693,7 +693,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.18 — Healthcare Referral and Follow-up Management:**
+- [x] **Phase 1.18 - Healthcare Referral and Follow-up Management:**
   - **Centralized Referral Engine:** Built [`ReferralService`](file:///Users/kazi/Projects/Lungent/src/modules/referrals/service.ts) and [`FollowUpService`](file:///Users/kazi/Projects/Lungent/src/modules/referrals/service.ts) enabling authorized clinicians and community healthcare workers to create, assign, schedule, track, and manage specialist care referrals and longitudinal follow-ups.
   - **Canonical Referral Identifier Generation:** Built [`generateCanonicalReferralId()`](file:///Users/kazi/Projects/Lungent/src/modules/referrals/referral-id.ts) generating enterprise canonical IDs (`REF-YYYY-XXXXXX`) using Crockford Base32 characters excluding ambiguous glyphs (`0`, `O`, `1`, `I`), verified with regex validators.
   - **Full Lifecycle Governance & Immutable Audit History:** Implemented complete 9-stage referral status progression (`draft`, `submitted`, `accepted`, `scheduled`, `in_progress`, `completed`, `rejected`, `cancelled`, `closed`) with mandatory justification reasons enforced by Zod on rejections and cancellations. Every transition logs an immutable record with actor identity and timestamp.
@@ -719,7 +719,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.19 — Notification and Communication System:**
+- [x] **Phase 1.19 - Notification and Communication System:**
   - **Centralized Notification Engine:** Built [`NotificationService`](file:///Users/kazi/Projects/Lungent/src/modules/notifications/service.ts) delivering multi-channel notifications across In-App notifications, SMS, Email, and role-aware workspace notification interfaces.
   - **Multi-Channel Provider Architecture:** Implemented provider-independent interfaces [`ISmsProvider`](file:///Users/kazi/Projects/Lungent/src/modules/notifications/providers/sms-provider.ts) and [`IEmailProvider`](file:///Users/kazi/Projects/Lungent/src/modules/notifications/providers/email-provider.ts) with `MockSmsProvider` (simulating Bangladesh E.164 verification), `MockEmailProvider` (simulating transactional email delivery), and configurable HTTP gateway adapters for production SMS and email APIs.
   - **Comprehensive Event Taxonomy (34 Event Types):** Full lifecycle coverage spanning account security (`account_registered`, `password_reset`), assessment results (`assessment_submitted`, `assessment_results_available`), clinical reviews (`assessment_awaiting_review`, `clinical_alert_generated`), referrals (`referral_scheduled`, `referral_status_changed`), follow-up reminders (`followup_reminder`, `followup_overdue`), healthcare worker tasks (`worker_new_assignment`), and urgent triage alerts (`urgent_clinical_escalation`, `urgent_red_flag_alert`).
@@ -746,7 +746,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.20 — Bangla and English Localization:**
+- [x] **Phase 1.20 - Bangla and English Localization:**
   - **Comprehensive Bilingual Architecture (`en` & `bn`):** Standardized bilingual infrastructure across public pages, patient portal, clinical workspace, healthcare worker workspace, admin governance portal, notifications, and document exports with 100% dictionary key parity verified by automated structural comparison.
   - **Typography & Layout Support for Bangla Script:** Integrated Google Font `Hind_Siliguri` (`--font-bangla`) with dynamic `[lang="bn"]` CSS rules enforcing 1.7 line-height for vowel diacritics (কার/হ্রস্ব/দীর্ঘ চিহ্ন) and complex conjuncts (যুক্তাক্ষর), preventing clipped ascenders/descenders, and ensuring responsive typography without wrapping truncation.
   - **Locale-Aware Clinical Formatters:** Implemented robust formatting utilities in [`src/i18n/formatters.ts`](file:///Users/kazi/Projects/Lungent/src/i18n/formatters.ts) for numbers, Bengali digits (`০-৯`), dates (`bn-BD` format with Gregorian calendar), times, relative durations, percentages, currencies (BDT `৳`), pack-years (`প্যাক-বছর`), and clinical measurements (`মিমি`, `কিমি`, `µg/m³`).
@@ -764,7 +764,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.21 — Limited Offline Functionality:**
+- [x] **Phase 1.21 - Limited Offline Functionality:**
   - **Encrypted Local Draft Storage (`src/modules/offline/`):** Implemented client-side draft preservation using IndexedDB (`lungent_offline_db`) with AES-GCM-256 envelope encryption via Web Crypto API. CryptoKey instances are stored non-extractably in a dedicated `lungent_keystore` IndexedDB database using the browser's Structured Clone Algorithm, ensuring encryption and decryption persist seamlessly across page reloads.
   - **Supported Assessment Workflows:** Integrated automatic saving and local draft restoration for:
     - Anonymous basic self-check assessment (`/self-check`)
@@ -788,14 +788,14 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.22 — Reporting System:**
+- [x] **Phase 1.22 - Reporting System:**
   - **Centralized Structured Reporting Engine (`src/modules/reporting/`):** Built [`ReportingService`](file:///Users/kazi/Projects/Lungent/src/modules/reporting/service.ts) and [`ReportingDataRetriever`](file:///Users/kazi/Projects/Lungent/src/modules/reporting/data-retriever.ts) unifying patient records, longitudinal assessments, clinical scores, referrals, and follow-ups into structured, auditable clinical documents.
   - **Immutable Data Provenance & Clinical Non-Recalculation Guarantee:** Strictly enforced the clinical governance boundary: the reporting layer *never* recalculates risk scores, modifies screening outcomes, or runs triage models. It strictly consumes verified source records, preserving original algorithm versions (e.g. `PLCOm2012`), screening guideline versions (e.g. `USPSTF 2021`), triage protocols (`NICE NG12`), calculation timestamps, input snapshot hashes, and clinician overrides.
   - **Comprehensive Report Taxonomy (6 Specialized Report Types):**
     - `patient_assessment`: Patient-friendly summary with transparent distinction between patient-reported symptoms and clinician-verified records, clear non-diagnostic guidance, and next steps.
     - `clinical_assessment`: Comprehensive clinician-facing document synthesizing clinical observations, PLCOm2012 risk probabilities, USPSTF screening eligibility, NICE NG12 triage tiers, referral details, clinician overrides, and signature line.
     - `risk_estimation`: In-depth risk report detailing PLCOm2012 6-year absolute risk percentage, numerical risk tier, clinical benchmark thresholds, and factor contributions.
-    - `screening_eligibility`: Detailed screening evaluation with 4-criterion USPSTF 2021 breakdown (Age 50–80, pack-years ≥ 20, quit within 15 years, asymptomatic), annual LDCT interval, and contraindication screening.
+    - `screening_eligibility`: Detailed screening evaluation with 4-criterion USPSTF 2021 breakdown (Age 5 - 0, pack-years ≥ 20, quit within 15 years, asymptomatic), annual LDCT interval, and contraindication screening.
     - `symptom_triage`: Structured symptom report documenting reported symptoms, duration, severity, red-flag status, and NICE NG12 escalation recommendations.
     - `referral_followup`: Formal clinical referral letter with clinical indications, urgent two-week-wait (2WW) prioritization, destination hospital specifications, and scheduled follow-ups.
     - `consolidated_history`: Longitudinal chronological timeline synthesizing all prior assessments, triage events, and referrals for a patient.
@@ -817,7 +817,7 @@ The project is pre-configured for deployment on the Vercel platform:
 
 ---
 
-- [x] **Phase 1.23 — Operational Analytics:**
+- [x] **Phase 1.23 - Operational Analytics:**
   - **Centralized Operational Analytics Architecture (`src/modules/analytics/`):** Built [`OperationalAnalyticsService`](file:///Users/kazi/Projects/Lungent/src/modules/analytics/service.ts) and [`OperationalDataAggregator`](file:///Users/kazi/Projects/Lungent/src/modules/analytics/data-aggregator.ts) compiling measurable operational insights across patients, assessments, review workflows, facilities, healthcare workers, referrals, geographic activity, environmental coverage, data quality, and technical performance.
   - **Documented Authoritative Metric Dictionary:** Established [`METRIC_DICTIONARY`](file:///Users/kazi/Projects/Lungent/src/modules/analytics/metric-dictionary.ts) cataloging each metric with mathematical formulas, authoritative source tables, inclusion/exclusion rules, refresh frequencies, and known data limitations in English and Bangla. Interactive dialog [`AnalyticsMetricDictionaryModal`](file:///Users/kazi/Projects/Lungent/src/modules/analytics/components/analytics-metric-dictionary-modal.tsx) allows search and drill-down into formulas.
   - **Authoritative Data Ground Truth & Lifecycle Separation:**
@@ -1074,10 +1074,10 @@ The project is pre-configured for deployment on the Vercel platform:
     - 0 ESLint warnings (`pnpm lint`).
 
 - **Phase 2.7: Advanced Environmental Intelligence**
-  - **Multi-Provider Environmental Architecture (`src/modules/environmental/providers/`):** Integrated 4 authoritative environmental data providers: Open-Meteo (CAMS/NOAA models), U.S. Embassy Dhaka Reference Ground Station (direct BAM-1020 beta attenuation monitor, Gold Standard US EPA FEM), Copernicus Atmosphere Reanalysis (ERA5/EAC4 satellite reanalysis, multi-year historical depth 2021–2026), and Bangladesh DoE CASE network (continuous monitoring municipal stations).
+  - **Multi-Provider Environmental Architecture (`src/modules/environmental/providers/`):** Integrated 4 authoritative environmental data providers: Open-Meteo (CAMS/NOAA models), U.S. Embassy Dhaka Reference Ground Station (direct BAM-1020 beta attenuation monitor, Gold Standard US EPA FEM), Copernicus Atmosphere Reanalysis (ERA5/EAC4 satellite reanalysis, multi-year historical depth 202 - 026), and Bangladesh DoE CASE network (continuous monitoring municipal stations).
   - **Failover Routing & Discordance Detection:** Implemented resilient failover chaining and automated inter-provider discordance detection ($>2.5\times$ ratio and $>40\,\mu\text{g/m}^3$ variance), routing discordant readings to the Phase 2.5 Environmental Anomaly Detector.
   - **Historical Exposure Analysis & Seasonal Decomposition (`src/modules/environmental/analytics/`):** Developed multi-temporal historical analytics across daily, monthly, seasonal, and annual rollups. Faithfully modeled Bangladesh's climatic seasons (winter dry thermal inversion peak $1.85\times$ vs southwest monsoon washout $0.38\times$), with $96.5\%$ 5-year observation coverage while strictly blocking zero-pollution assumptions for missing data.
-  - **Long-Term Trend Modeling:** Calculated 5-year longitudinal trends (2021–2026) using Ordinary Least Squares and Theil-Sen regression with seasonal decomposition and amplitude tracking.
+  - **Long-Term Trend Modeling:** Calculated 5-year longitudinal trends (202 - 026) using Ordinary Least Squares and Theil-Sen regression with seasonal decomposition and amplitude tracking.
   - **Geographic Modeling & Spatial Interpolation (`src/modules/environmental/spatial/`):** Implemented Inverse Distance Weighting (IDW, $p=2.0$) with dynamic distance-based uncertainty quantification ($\pm 10\,\mu\text{g/m}^3 + 0.15\,\mu\text{g/m}^3/\text{km}$ beyond 20km). Curated national environmental hotspots across Bangladesh divisions (Dhaka, Narayanganj, Gazipur, Chattogram, Rajshahi, Khulna, Sylhet).
   - **IARC-Grounded Risk Factor Profiling (`src/modules/environmental/risk-factor-service.ts`):** Structured environmental factors (PM2.5, traditional chula biomass cooking smoke, diesel exhaust/TRAP, brick kilns, occupational silica/asbestos) with mechanistic biological plausibility and formal IARC monograph citations.
   - **Patient Residential History Linkage:** Integrated patient residential timelines to estimate cumulative ambient PM2.5-years proxy exposures with mandatory non-diagnostic clinical disclaimers.
@@ -1107,8 +1107,8 @@ The project is pre-configured for deployment on the Vercel platform:
   - **HL7 v2.5.1 Clinical Message Parser (`src/modules/integrations/standards/hl7-v2-parser.ts`):** High-throughput pipe-and-hat parser for `ORU^R01` unsolicited observation reports and `ADT^A08` patient updates from regional laboratory information systems (NICRH LIS), extracting observation values, reference ranges, and abnormal flags (`H`, `L`, `A`).
   - **DICOM Part 10 CT Imaging Bridge (`src/modules/integrations/standards/dicom-bridge.ts`):** Ingests thoracic CT metadata from DGHS PACS/RIS archives, extracts radiation dose indices ($CTDI_{\text{vol}}$ and DLP), and enforces the Low-Dose CT (LDCT) threshold ($CTDI_{\text{vol}} \le 3.0\,\text{mGy}$) per ACR/NLST guidelines.
   - **Healthcare Adapter Registry & Circuit Breakers (`src/modules/integrations/adapters/registry.ts`):** Manages connectivity to 6 Bangladesh national and regional health systems (`dhis2-dghs-bd`, `openemr-smart-fhir`, `nicrh-lab-exchange`, `dghs-pacs-bridge`, `dghs-facility-registry`, `dghs-shr-identity`) with circuit breakers tripping after 5 consecutive failures.
-  - **Master Patient Index (MPI) Matching Engine (`src/modules/integrations/reconciliation/patient-identity-matcher.ts`):** Deterministic matching on National ID hash and external MRN, combined with probabilistic scoring (Levenshtein name similarity, DOB, gender, district). Enforces strict identifier isolation—external IDs reside in `patient_external_identifiers` and never overwrite Lungent internal UUIDs.
-  - **Diagnostic Record Staging & Sovereign Clinician Reconciliation (`src/modules/integrations/reconciliation/record-reconciliation-service.ts`):** Enforces the **Non-Diagnostic Safety Invariant**—unreviewed external diagnostic records are quarantined in `pending_review` with $0.0\%$ autonomous capability to alter risk scores or clinical rules. Clinicians execute sovereign decisions (`accept_imported`, `retain_authoritative`, `reject_imported`) backed by mandatory documented justifications.
+  - **Master Patient Index (MPI) Matching Engine (`src/modules/integrations/reconciliation/patient-identity-matcher.ts`):** Deterministic matching on National ID hash and external MRN, combined with probabilistic scoring (Levenshtein name similarity, DOB, gender, district). Enforces strict identifier isolatio - xternal IDs reside in `patient_external_identifiers` and never overwrite Lungent internal UUIDs.
+  - **Diagnostic Record Staging & Sovereign Clinician Reconciliation (`src/modules/integrations/reconciliation/record-reconciliation-service.ts`):** Enforces the **Non-Diagnostic Safety Invariant**-unreviewed external diagnostic records are quarantined in `pending_review` with $0.0\%$ autonomous capability to alter risk scores or clinical rules. Clinicians execute sovereign decisions (`accept_imported`, `retain_authoritative`, `reject_imported`) backed by mandatory documented justifications.
   - **Consent Gate Guardrail (`src/modules/integrations/service.ts`):** Enforces mandatory patient consent (`CONSENT-DATA-EXCHANGE-2026`). Unconsented transactions are blocked immediately (`blocked_no_consent`) with $0\%$ unauthorized data leakage and SHA-256 cryptographic audit tracking.
   - **Interactive Dashboard (`src/modules/integrations/components/healthcare-integration-dashboard.tsx`):** Built interactive dashboard with live connection pings, staged diagnostic review queue, reconciliation modal, transaction ledger, and bilingual (English/Bangla) Clinical Governance notices.
   - **Quality Gates & Verification:**
@@ -1121,7 +1121,7 @@ The project is pre-configured for deployment on the Vercel platform:
   - **Database Infrastructure (`supabase/migrations/20261105000025_advanced_reporting_and_operational_intelligence.sql`):** Added 4 operational intelligence tables (`institutional_operational_reports`, `facility_performance_benchmarks`, `operational_forecasting_records`, `custom_report_templates`) with strict Row Level Security policies and indexing.
   - **Tier-Normalized Facility Benchmarking (`src/modules/operational-intelligence/services/facility-benchmarking-service.ts`):** Established peer benchmarking across 5 structural tiers (`national_specialized`, `tertiary_medical_college`, `district_hospital`, `upazila_health_complex`, `community_clinic`), eliminating volume-based bias ($|r| = 0.089$) through normalized composite scoring (assessment completion 30%, turnaround efficiency 20%, referral completion 25%, data completeness 25%).
   - **Predictive Operational Analytics & Bottleneck Early Warning (`src/modules/operational-intelligence/services/predictive-forecasting-service.ts`):** Developed Double Exponential Smoothing (Holt's linear trend) time-series forecasting across 7-day, 14-day, and 30-day horizons with in-sample error statistics (MAE $2.02$, MAPE $2.7\%$) and 95% prediction intervals ($92.9\%$ empirical coverage). Automatically flags capacity bottlenecks when projected volumes exceed facility limits by $> 15\%$.
-  - **Advanced Clinical Provenance Reporting (`src/modules/operational-intelligence/services/clinical-reporting-service.ts`):** Enforces the **Clinical Non-Diagnostic Invariant**—distinguishing automated risk scores and triage recommendations from formal clinician diagnoses. Employs granular field-level provenance tracking (`patient_reported`, `measured`, `estimated_model`, `imported_external`) and automated conflicting-input detection.
+  - **Advanced Clinical Provenance Reporting (`src/modules/operational-intelligence/services/clinical-reporting-service.ts`):** Enforces the **Clinical Non-Diagnostic Invariant**-distinguishing automated risk scores and triage recommendations from formal clinician diagnoses. Employs granular field-level provenance tracking (`patient_reported`, `measured`, `estimated_model`, `imported_external`) and automated conflicting-input detection.
   - **Geographic Intelligence & Privacy Controls (`src/modules/operational-intelligence/services/institutional-reporting-service.ts`):** Regional reporting across all 8 Bangladesh administrative divisions overlaying ambient PM2.5 particulate exposures, assessment density, and screening eligibility with strict $k \ge 5$ statistical disclosure control (0 re-identification leakage).
   - **Custom Report Generator & Exporter (`src/modules/operational-intelligence/services/custom-report-exporter.ts`):** Multi-format export engine generating CSV datasets and print-ready HTML/PDF documents with cryptographic SHA-256 integrity digests and governance disclaimers.
   - **Interactive Dashboard (`src/modules/operational-intelligence/components/operational-intelligence-dashboard.tsx`):** Multi-tab operational dashboard supporting live tier benchmarking, forecast horizon adjustments, geographic breakdowns, CSV exports, and bilingual English/Bangla notices.
@@ -1148,7 +1148,7 @@ The project is pre-configured for deployment on the Vercel platform:
 - **Phase 2.12: International Expansion**
   - **Database Migration (`supabase/migrations/20261105000027_international_expansion.sql`):** Created 6 tables (`international_countries`, `country_clinical_guidelines`, `country_regulatory_privacy_profiles`, `country_geographic_administrative_nodes`, `country_onboarding_readiness_profiles`, `cross_border_access_audit_logs`) with Row-Level Security policies and performance indexing.
   - **Centralized Multi-Country Configuration Engine (`src/modules/international/services/country-configuration-service.ts`):** Supports ISO 3166-1 standard codes (alpha-2, alpha-3, numeric), localized formatting (currencies `৳`, `RM`, `$`; measurement units metric km/kg vs imperial miles/lbs), and country lifecycle management with zero disruption to Bangladesh operations.
-  - **Clinical Practice Guideline Governance (`src/modules/international/services/country-clinical-guideline-service.ts`):** Enforces strict Clinical Advisory Board (CAB) gating—automated screening eligibility, triage, and risk estimation pathways remain disabled unless local guidelines are formally ratified.
+  - **Clinical Practice Guideline Governance (`src/modules/international/services/country-clinical-guideline-service.ts`):** Enforces strict Clinical Advisory Board (CAB) gatin - utomated screening eligibility, triage, and risk estimation pathways remain disabled unless local guidelines are formally ratified.
   - **Sovereign Privacy & Cross-Border Guardrails (`src/modules/international/services/country-regulatory-privacy-service.ts`):** Enforces jurisdiction-specific data protection acts, consent models, retention schedules, and cross-border transfer controls with append-only immutable audit logging.
   - **Generalized Geographic Hierarchy (`src/modules/international/services/international-geographic-service.ts`):** Supports arbitrary multi-tier administrative structures (Level 1: Division/State, Level 2: District, Level 3: Upazila/Municipality).
   - **Multi-Provider Environmental Normalization (`src/modules/international/services/international-environmental-provider-service.ts`):** Dynamic provider resolution (Open-Meteo, Copernicus CAMS, EPA AirNow), US EPA AQI break-point normalization, and provenance classification (measured vs satellite-derived).
@@ -1163,4 +1163,4 @@ The project is pre-configured for deployment on the Vercel platform:
 ---
 
 ### Roadmap Completion Status
-**All 39 milestones of the Lungent Development Roadmap (Phase 1.1–1.27 & Phase 2.1–2.12) have been fully completed, verified, and documented.**
+**All 39 milestones of the Lungent Development Roadmap (Phase 1. - .27 & Phase 2. - .12) have been fully completed, verified, and documented.**

@@ -175,7 +175,7 @@ export function PatientScreeningClient({
           Screening is for Asymptomatic Individuals Only
         </AlertTitle>
         <AlertDescription className="text-sm mt-1 text-foreground/90 leading-relaxed">
-          Screening guidelines apply to individuals without current lung cancer symptoms. If you have active red flag symptoms—such as <strong>coughing up blood</strong>, <strong>persistent hoarseness</strong>, or <strong>unexplained severe weight loss</strong>—do not wait for screening. Consult a doctor immediately for diagnostic investigation.
+          Screening guidelines apply to individuals without current lung cancer symptoms. If you have active red flag symptom - uch as <strong>coughing up blood</strong>, <strong>persistent hoarseness</strong>, or <strong>unexplained severe weight loss</strong>-do not wait for screening. Consult a doctor immediately for diagnostic investigation.
         </AlertDescription>
       </Alert>
     </div>

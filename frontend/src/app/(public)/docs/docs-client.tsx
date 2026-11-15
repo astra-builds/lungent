@@ -592,7 +592,7 @@ export function DocsClient() {
                         Evidence-Based Clinical Guidelines
                       </h3>
                       <p className="text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed max-w-3xl">
-                        Lungent benchmarks each patient evaluation against recognized clinical screening guidelines—including the USPSTF 2021 recommendations, NCCN screening guidelines, and validated predictive risk models (such as PLCOm2012).
+                        Lungent benchmarks each patient evaluation against recognized clinical screening guideline - ncluding the USPSTF 2021 recommendations, NCCN screening guidelines, and validated predictive risk models (such as PLCOm2012).
                       </p>
                     </div>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 self-start sm:self-auto shrink-0">
@@ -611,7 +611,7 @@ export function DocsClient() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-lg font-bold text-foreground flex items-center gap-2">
                           <span className="size-2 rounded-full bg-emerald-500" />
-                          Rule-Out Protocol — Low Risk Cohort
+                          Rule-Out Protocol - Low Risk Cohort
                         </h4>
                         <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
                           Routine Annual Follow-up
@@ -630,14 +630,14 @@ export function DocsClient() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-lg font-bold text-foreground flex items-center gap-2">
                           <span className="size-2 rounded-full bg-amber-500" />
-                          Review Protocol — Moderate / Borderline Cohort
+                          Review Protocol - Moderate / Borderline Cohort
                         </h4>
                         <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">
                           Shared Decision-Making
                         </span>
                       </div>
                       <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Patients presenting with intermediate risk or substantial cumulative exposure (e.g. 15–20 pack-years combined with high PM2.5 occupational exposure). Protocol triggers a formal clinician review, shared decision-making consultation, spirometry assessment, and 6-month interval re-evaluation.
+                        Patients presenting with intermediate risk or substantial cumulative exposure (e.g. 1 - 0 pack-years combined with high PM2.5 occupational exposure). Protocol triggers a formal clinician review, shared decision-making consultation, spirometry assessment, and 6-month interval re-evaluation.
                       </p>
                     </motion.div>
 
@@ -649,7 +649,7 @@ export function DocsClient() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-lg font-bold text-foreground flex items-center gap-2">
                           <span className="size-2 rounded-full bg-rose-500" />
-                          Refer Protocol — High Risk LDCT Workup
+                          Refer Protocol - High Risk LDCT Workup
                         </h4>
                         <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200">
                           Priority Imaging (LDCT)

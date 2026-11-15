@@ -62,7 +62,7 @@ export function normalizePhoneNumber(phone?: string | null): string | null {
  * Example: 01712345678 -> 017••••5678
  */
 export function maskPhoneNumber(phone?: string | null): string {
-  if (!phone) return '—'
+  if (!phone) return '-'
   const normalized = normalizePhoneNumber(phone)
   if (!normalized || normalized.length < 7) return phone
 
@@ -76,7 +76,7 @@ export function maskPhoneNumber(phone?: string | null): string {
  * Example: 19852691234567890 -> •••• •••• •••• 7890
  */
 export function maskNationalId(nid?: string | null): string {
-  if (!nid) return '—'
+  if (!nid) return '-'
   const cleaned = nid.trim()
   if (cleaned.length <= 4) return '••••'
 

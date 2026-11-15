@@ -178,7 +178,7 @@ export function PatientDashboardClient({ summary }: PatientDashboardClientProps)
                 <Scale className="size-3.5 text-blue-500" />
               </div>
               <p className="text-lg font-black text-foreground">
-                {summary.healthSummaryPreview.bmi ? `${summary.healthSummaryPreview.bmi} kg/m²` : '—'}
+                {summary.healthSummaryPreview.bmi ? `${summary.healthSummaryPreview.bmi} kg/m²` : '-'}
               </p>
               <p className="text-[10px] text-muted-foreground">
                 {summary.healthSummaryPreview.bmi ? 'Calculated metric' : 'Height/Weight required'}

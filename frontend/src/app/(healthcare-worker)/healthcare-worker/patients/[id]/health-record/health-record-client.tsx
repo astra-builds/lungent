@@ -802,8 +802,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/30 font-bold">
                 {patient.patientId}
               </span>
-              <span className="text-sm font-semibold text-muted-foreground">
-                — {patient.fullName}
+              <span className="text-sm font-semibold text-muted-foreground"> - {patient.fullName}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground">
@@ -891,7 +890,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
                 ? `${record.smokingHistory.calculatedPackYears}`
                 : record.smokingHistory?.smokingStatus === 'never'
                 ? '0.0'
-                : '—'}
+                : '-'}
             </p>
             <p className="text-[10px] text-muted-foreground truncate">
               {record.smokingHistory?.smokingStatus
@@ -907,7 +906,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
               <Scale className="size-3.5 text-blue-500" />
             </div>
             <p className="text-lg font-black text-foreground">
-              {latestBmi ? `${latestBmi.numericValue} kg/m²` : liveBmiResult.bmi ? `${liveBmiResult.bmi} kg/m²` : '—'}
+              {latestBmi ? `${latestBmi.numericValue} kg/m²` : liveBmiResult.bmi ? `${liveBmiResult.bmi} kg/m²` : '-'}
             </p>
             <p className="text-[10px] text-muted-foreground capitalize">
               {liveBmiResult.category || (latestBmi ? 'Recorded' : 'Requires Ht/Wt')}
@@ -923,7 +922,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
             <p className="text-lg font-black text-foreground truncate">
               {latestBp
                 ? `${latestBp.numericValue}${latestBp.secondaryValue ? `/${latestBp.secondaryValue}` : ''} ${latestBp.unit}`
-                : '—'}
+                : '-'}
             </p>
             <p className="text-[10px] text-muted-foreground">
               {latestBp?.measuredAt
@@ -1052,7 +1051,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
                       </div>
                       <div className="flex justify-between py-1 border-b border-border/50">
                         <span className="text-muted-foreground">{t.sections.smoking.yearsSmoked}:</span>
-                        <span className="font-semibold">{record.smokingHistory.yearsSmoked ?? '—'} years</span>
+                        <span className="font-semibold">{record.smokingHistory.yearsSmoked ?? '-'} years</span>
                       </div>
                       <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 space-y-1">
                         <div className="flex items-center justify-between">
@@ -1265,7 +1264,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
                       </div>
                       <div>
                         <span className="font-semibold">{t.sections.conditions.onsetDate}: </span>
-                        <span>{item.onsetDate || (item.approximateOnsetAge ? `Age ${item.approximateOnsetAge}` : '—')}</span>
+                        <span>{item.onsetDate || (item.approximateOnsetAge ? `Age ${item.approximateOnsetAge}` : '-')}</span>
                       </div>
                       <div>
                         <span className="font-semibold">{t.sections.conditions.hospitalizations}: </span>
@@ -1491,7 +1490,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
                     </div>
                     <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                       <span className="text-muted-foreground">{t.sections.smoking.yearsSmoked}</span>
-                      <p className="font-bold text-foreground mt-0.5">{record.smokingHistory.yearsSmoked ?? '—'} years</p>
+                      <p className="font-bold text-foreground mt-0.5">{record.smokingHistory.yearsSmoked ?? '-'} years</p>
                     </div>
                     <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                       <span className="text-muted-foreground">{t.sections.smoking.cigsPerDay}</span>
@@ -1573,7 +1572,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-muted-foreground">
                       <div>
                         <span className="font-semibold text-foreground">{t.sections.exposures.duration}: </span>
-                        <span>{item.durationYears ? `${item.durationYears} years` : '—'}</span>
+                        <span>{item.durationYears ? `${item.durationYears} years` : '-'}</span>
                       </div>
                       {item.cookingFuelType && (
                         <div>
@@ -1830,7 +1829,7 @@ export function HealthRecordClient({ patient, initialRecord }: HealthRecordClien
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-muted-foreground">
                       <div>
                         <span className="font-semibold text-foreground">{t.sections.symptoms.duration}: </span>
-                        <span>{item.durationWeeks ? `${item.durationWeeks} weeks` : '—'}</span>
+                        <span>{item.durationWeeks ? `${item.durationWeeks} weeks` : '-'}</span>
                       </div>
                       <div>
                         <span className="font-semibold text-foreground">{t.sections.symptoms.onset}: </span>

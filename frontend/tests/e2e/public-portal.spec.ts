@@ -14,7 +14,7 @@ test.describe('Lungent Public Portal End-to-End Suite', () => {
     await expect(page.locator('text=Browse Health Library').first()).toBeVisible()
 
     // Mandatory Non-Diagnostic Clinical Safety Banner
-    await expect(page.locator('text=Clinical Decision Support — Not Medical Diagnosis')).toBeVisible()
+    await expect(page.locator('text=Clinical Decision Support - Not Medical Diagnosis')).toBeVisible()
 
     // 4 Stakeholder capability cards
     await expect(page.locator('text=Individuals & Patients')).toBeVisible()
@@ -23,7 +23,7 @@ test.describe('Lungent Public Portal End-to-End Suite', () => {
     await expect(page.locator('text=Governance & Administration')).toBeVisible()
 
     // Statistics section
-    await expect(page.locator('text=60–70%')).toBeVisible()
+    await expect(page.locator('text=6 - 0%')).toBeVisible()
     await expect(page.locator('text=5× Higher')).toBeVisible()
 
     // Emergency warning in footer

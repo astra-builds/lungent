@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Reporting System Workflows (Phase 1.22)', () => {
-  test('1. Patient Portal — view assessment reports, preview modal, and non-diagnostic disclaimers', async ({ page }) => {
+  test('1. Patient Portal - view assessment reports, preview modal, and non-diagnostic disclaimers', async ({ page }) => {
     await page.goto('/patient/documents')
     await page.waitForLoadState('networkidle')
 
@@ -39,7 +39,7 @@ test.describe('Reporting System Workflows (Phase 1.22)', () => {
     }
   })
 
-  test('2. Clinical Workspace — filter reports, generate on-demand report, and inspect audit', async ({ page }) => {
+  test('2. Clinical Workspace - filter reports, generate on-demand report, and inspect audit', async ({ page }) => {
     await page.goto('/clinical/reports')
     await page.waitForLoadState('networkidle')
 
@@ -75,7 +75,7 @@ test.describe('Reporting System Workflows (Phase 1.22)', () => {
     await expect(page.getByText(/Generate Clinical Report|নতুন ক্লিনিক্যাল প্রতিবেদন তৈরি করুন/i)).not.toBeVisible({ timeout: 5000 })
   })
 
-  test('3. Healthcare Worker Workspace — field reports and patient summaries', async ({ page }) => {
+  test('3. Healthcare Worker Workspace - field reports and patient summaries', async ({ page }) => {
     await page.goto('/healthcare-worker/reports')
     await page.waitForLoadState('networkidle')
 
@@ -88,7 +88,7 @@ test.describe('Reporting System Workflows (Phase 1.22)', () => {
     await expect(page.getByRole('button', { name: /Generate Summary|নতুন সারসংক্ষেপ/i })).toBeVisible()
   })
 
-  test('4. Bilingual Reporting — verify Bangla rendering and typography', async ({ page }) => {
+  test('4. Bilingual Reporting - verify Bangla rendering and typography', async ({ page }) => {
     await page.goto('/clinical/reports')
     await page.waitForLoadState('networkidle')
 
@@ -109,7 +109,7 @@ test.describe('Reporting System Workflows (Phase 1.22)', () => {
     expect(pageContent).toContain('লুনজেন্ট')
   })
 
-  test('5. Direct PDF Download API endpoint — returns valid PDF 1.4 stream', async ({ request }) => {
+  test('5. Direct PDF Download API endpoint - returns valid PDF 1.4 stream', async ({ request }) => {
     const response = await request.get('/api/reports/rpt-pat-001/download?format=pdf')
     expect(response.status()).toBe(200)
 

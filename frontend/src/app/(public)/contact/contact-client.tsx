@@ -99,7 +99,7 @@ export function ContactClient() {
     setIsSubmitting(true)
     const categoryName = categoryLabels[data.category] || data.category
 
-    const subject = encodeURIComponent(`[Lungent Inquiry] ${categoryName} — ${data.fullName}`)
+    const subject = encodeURIComponent(`[Lungent Inquiry] ${categoryName} - ${data.fullName}`)
     const body = encodeURIComponent(
       `Full Name: ${data.fullName}\n` +
       `Email: ${data.email}\n` +

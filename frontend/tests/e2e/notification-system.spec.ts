@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.19 — Notification and Communication System', () => {
+test.describe('Phase 1.19 - Notification and Communication System', () => {
   test('1. Patient Notification Center displays notifications and non-diagnostic reassurance', async ({
     page,
   }) => {

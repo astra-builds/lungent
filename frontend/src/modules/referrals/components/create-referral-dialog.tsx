@@ -396,7 +396,7 @@ export function CreateReferralDialog({
                       >
                         {PRESET_DESTINATIONS.map((dest, idx) => (
                           <option key={dest.id} value={idx}>
-                            {dest.name} ({dest.location}) — Verified
+                            {dest.name} ({dest.location}) - Verified
                           </option>
                         ))}
                       </select>

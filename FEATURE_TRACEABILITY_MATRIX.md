@@ -1,4 +1,4 @@
-# LUNGENT V2.0 — FEATURE TRACEABILITY MATRIX
+# LUNGENT V2.0 - FEATURE TRACEABILITY MATRIX
 **Standard:** Full Verification & Traceability from Legacy Research (`LungCancer.NET`) to `Lungent V2.0`  
 **Audit Date:** November 7, 2026  
 **Status:** 100% Core Clinical Features Transferred & Operational

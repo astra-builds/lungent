@@ -81,7 +81,7 @@ export function generateAssessmentReportHtml(props: ClinicalReportDocumentProps)
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} — ${preserveCanonicalIdentifier(props.patientId)}</title>
+  <title>${title} - ${preserveCanonicalIdentifier(props.patientId)}</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
     body {
@@ -112,7 +112,7 @@ export function generateAssessmentReportHtml(props: ClinicalReportDocumentProps)
 </head>
 <body>
   <div class="header">
-    <div class="brand">Lungent — Intelligent Lung Health Assessment</div>
+    <div class="brand">Lungent - Intelligent Lung Health Assessment</div>
     <div class="title">${title}</div>
     <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
       ${isBn ? 'রিপোর্ট কোড' : 'Report Reference'}: <strong>${preserveCanonicalIdentifier(props.reportId)}</strong> | 
@@ -190,7 +190,7 @@ export function generateReferralLetterHtml(props: ReferralLetterDocumentProps): 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} — ${preserveCanonicalIdentifier(props.referralId)}</title>
+  <title>${title} - ${preserveCanonicalIdentifier(props.referralId)}</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
     body {

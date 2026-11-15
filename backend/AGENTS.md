@@ -1,4 +1,4 @@
-# Lungent Hackathon Edition — Backend Architecture
+# Lungent Hackathon Edition - Backend Architecture
 
 > **Project:** Lungent_Hackathon_Edition  
 > **Event:** AI Builders Congress 2026  
@@ -105,7 +105,7 @@ Request for clinical summary
 |----------|---------|-------------|
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server URL |
 | `OLLAMA_MODEL` | `qwen2.5:3b` | Model to use with Ollama |
-| `GROQ_API_KEY` | _(empty)_ | Groq API key — enables cloud LLM fallback |
+| `GROQ_API_KEY` | _(empty)_ | Groq API key - enables cloud LLM fallback |
 | `GROQ_MODEL` | `llama3-8b-8192` | Groq model name |
 | `DISABLE_RAG` | `0` | Set to `1` to skip ChromaDB entirely |
 
@@ -139,10 +139,10 @@ Health check: http://localhost:8000/api/health
 
 | Tier | Meaning | Action |
 |------|---------|--------|
-| `Tier 1 — Routine` | Low risk | Annual wellness |
-| `Tier 2 — Elevated` | Moderate risk | 6-month follow-up |
-| `Tier 3 — High` | High risk | Refer for LDCT |
-| `Tier 4 — Critical` | Very high risk | Urgent specialist referral |
+| `Tier 1 - Routine` | Low risk | Annual wellness |
+| `Tier 2 - Elevated` | Moderate risk | 6-month follow-up |
+| `Tier 3 - High` | High risk | Refer for LDCT |
+| `Tier 4 - Critical` | Very high risk | Urgent specialist referral |
 
 ---
 

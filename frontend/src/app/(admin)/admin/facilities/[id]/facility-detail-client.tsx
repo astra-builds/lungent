@@ -424,7 +424,7 @@ export function FacilityDetailClient({
             </div>
             <div>
               <span className="text-muted-foreground block">{t.facilities.register.phoneLabel}</span>
-              <span className="font-medium text-foreground">{facility.contactPhone || '—'}</span>
+              <span className="font-medium text-foreground">{facility.contactPhone || '-'}</span>
             </div>
             <div>
               <span className="text-muted-foreground block">
@@ -572,12 +572,12 @@ export function FacilityDetailClient({
                 </div>
                 <div className="flex justify-between py-1 border-b border-border/50">
                   <span className="text-muted-foreground">{t.facilities.register.emailLabel}</span>
-                  <span className="font-medium text-foreground">{facility.contactEmail || '—'}</span>
+                  <span className="font-medium text-foreground">{facility.contactEmail || '-'}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-border/50">
                   <span className="text-muted-foreground">Contact Person</span>
                   <span className="font-medium text-foreground">
-                    {facility.contactPersonName || '—'}{' '}
+                    {facility.contactPersonName || '-'}{' '}
                     {facility.contactPersonRole && `(${facility.contactPersonRole})`}
                   </span>
                 </div>
@@ -593,7 +593,7 @@ export function FacilityDetailClient({
                       {facility.websiteUrl}
                     </a>
                   ) : (
-                    <span className="text-muted-foreground">—</span>
+                    <span className="text-muted-foreground">-</span>
                   )}
                 </div>
               </CardContent>
@@ -716,7 +716,7 @@ export function FacilityDetailClient({
                         )}
                       </TableCell>
                       <TableCell className="text-muted-foreground max-w-xs truncate">
-                        {srv.notes || '—'}
+                        {srv.notes || '-'}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -791,7 +791,7 @@ export function FacilityDetailClient({
                           </Badge>
                         </TableCell>
                         <TableCell className="text-muted-foreground">
-                          {m.department || '—'}
+                          {m.department || '-'}
                         </TableCell>
                         <TableCell>
                           <Badge

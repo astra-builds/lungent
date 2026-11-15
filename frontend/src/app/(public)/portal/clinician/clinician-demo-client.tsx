@@ -66,7 +66,7 @@ export function ClinicianDemoClient() {
         { name: 'BMI within Normal Bounds (22.4)', impact: '-0.05', type: 'protective' },
       ],
       clinicalGuidance:
-        'Intermediate score falling in REVIEW window. Rule-out active symptoms; schedule in-person clinical review in 3–6 months.',
+        'Intermediate score falling in REVIEW window. Rule-out active symptoms; schedule in-person clinical review in  -  months.',
     },
     {
       id: 'LGT-2026-1C7V9',

@@ -17,7 +17,7 @@ function initializeGuidelineRegistry() {
     name: 'USPSTF 2021 Lung Cancer Screening Recommendation',
     issuingOrganization: 'U.S. Preventive Services Task Force',
     officialSourceUrl: 'https://doi.org/10.1001/jama.2021.1117',
-    publicationReference: 'US Preventive Services Task Force. Screening for Lung Cancer: US Preventive Services Task Force Recommendation Statement. JAMA. 2021;325(10):962–970.',
+    publicationReference: 'US Preventive Services Task Force. Screening for Lung Cancer: US Preventive Services Task Force Recommendation Statement. JAMA. 2021;325(10):96 - 70.',
     jurisdiction: 'United States / International Reference',
     intendedPopulation: 'Asymptomatic adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years.',
     publicationDate: '2021-03-09',
@@ -55,7 +55,7 @@ function initializeGuidelineRegistry() {
       criteriaDefinitions: [
         {
           key: 'age_range',
-          label: 'Chronological Age (50–80 years)',
+          label: 'Chronological Age (5 - 0 years)',
           ruleDescription: 'Patient must be between 50 and 80 years of age inclusive.',
           requiredValueExpression: '50 <= age <= 80',
         },
@@ -136,7 +136,7 @@ function initializeGuidelineRegistry() {
       criteriaDefinitions: [
         {
           key: 'age_range',
-          label: 'Chronological Age (50–80 years)',
+          label: 'Chronological Age (5 - 0 years)',
           ruleDescription: 'Patient must be between 50 and 80 years of age inclusive.',
           requiredValueExpression: '50 <= age <= 80',
         },
@@ -211,7 +211,7 @@ function initializeGuidelineRegistry() {
       criteriaDefinitions: [
         {
           key: 'age_range',
-          label: 'Chronological Age (50–75 years)',
+          label: 'Chronological Age (5 - 5 years)',
           ruleDescription: 'Patient must be between 50 and 75 years of age inclusive.',
           requiredValueExpression: '50 <= age <= 75',
         },

@@ -8,7 +8,7 @@ pinned: false
 app_port: 7860
 ---
 
-# 🫁 Lungent V2.0 — Clinical AI Pre-Screening API
+# 🫁 Lungent V2.0 - Clinical AI Pre-Screening API
 
 Lungent is an evidence-based clinical AI pre-screening and risk stratification system built for the **AI Builders Congress 2026**. It stratifies population-level lung cancer risk using non-imaging biometric, demographic, clinical, and 5-year ambient particulate (AQI/PM2.5) exposure data.
 

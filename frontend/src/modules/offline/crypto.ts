@@ -1,6 +1,6 @@
 /**
  * Client-Side Storage Encryption Utility
- * Phase 1.21 — Limited Offline Functionality
+ * Phase 1.21 - Limited Offline Functionality
  *
  * Employs Web Crypto API AES-GCM 256-bit envelope encryption for structured draft storage.
  * Does not store keys alongside plaintext records or persist server credentials.

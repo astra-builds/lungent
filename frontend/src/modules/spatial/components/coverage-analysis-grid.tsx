@@ -184,7 +184,7 @@ export function CoverageAnalysisGrid({
                         </span>
                       </div>
                     ) : (
-                      <span className="text-muted-foreground text-[11px]">—</span>
+                      <span className="text-muted-foreground text-[11px]">-</span>
                     )}
                   </TableCell>
                   <TableCell className="text-xs">{renderTierBadge(item.coverageTier)}</TableCell>

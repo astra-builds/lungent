@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Phase 1.20 — Bangla and English Localization', () => {
+test.describe('Phase 1.20 - Bangla and English Localization', () => {
   test('1. Homepage dynamically toggles between English and Bangla with proper font class and lang attribute', async ({
     page,
   }) => {

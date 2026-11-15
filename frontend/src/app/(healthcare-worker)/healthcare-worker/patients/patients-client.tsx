@@ -275,8 +275,8 @@ export function PatientsClient() {
           <div className="space-y-0.5">
             <h3 className="text-xs sm:text-sm font-semibold text-foreground">
               {isBn
-                ? 'দ্বৈত রেকর্ড প্রতিরোধ নীতি — নিবন্ধনের পূর্বে অনুসন্ধান'
-                : 'Duplicate Prevention Protocol — Mandatory Search Verification'}
+                ? 'দ্বৈত রেকর্ড প্রতিরোধ নীতি - নিবন্ধনের পূর্বে অনুসন্ধান'
+                : 'Duplicate Prevention Protocol - Mandatory Search Verification'}
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {t.search.mandatorySearchNotice}
@@ -413,7 +413,7 @@ export function PatientsClient() {
 
                           {/* Demographics */}
                           <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
-                            {patient.approximateAge || (patient.dateOfBirth ? new Date().getFullYear() - new Date(patient.dateOfBirth).getFullYear() : '—')}{' '}
+                            {patient.approximateAge || (patient.dateOfBirth ? new Date().getFullYear() - new Date(patient.dateOfBirth).getFullYear() : '-')}{' '}
                             {isBn ? 'বছর' : 'yrs'} •{' '}
                             <span className="capitalize">{patient.gender}</span>
                           </TableCell>

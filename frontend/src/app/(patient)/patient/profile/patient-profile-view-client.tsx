@@ -199,7 +199,7 @@ export function PatientProfileViewClient({ initialPatient }: PatientProfileViewC
               <div className="flex justify-between py-1.5 border-b border-border/50">
                 <span className="text-muted-foreground">{t.approxAge}:</span>
                 <span className="font-semibold text-foreground">
-                  {patient.approximateAge ? `${patient.approximateAge} years` : '—'}
+                  {patient.approximateAge ? `${patient.approximateAge} years` : '-'}
                 </span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-border/50">
@@ -236,7 +236,7 @@ export function PatientProfileViewClient({ initialPatient }: PatientProfileViewC
               </div>
               <div className="flex justify-between py-1.5">
                 <span className="text-muted-foreground">Emergency Phone:</span>
-                <span className="font-semibold text-foreground">{patient.emergencyContactPhone || '—'}</span>
+                <span className="font-semibold text-foreground">{patient.emergencyContactPhone || '-'}</span>
               </div>
             </CardContent>
           </Card>

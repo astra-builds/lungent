@@ -272,7 +272,7 @@ export function PatientHealthViewClient({ patient, initialRecord }: PatientHealt
                     </div>
                     <div className="p-2.5 rounded-lg bg-muted/30 border border-border/50">
                       <span className="text-muted-foreground">Duration</span>
-                      <p className="font-bold text-foreground mt-0.5">{record.smokingHistory.yearsSmoked ?? '—'} years</p>
+                      <p className="font-bold text-foreground mt-0.5">{record.smokingHistory.yearsSmoked ?? '-'} years</p>
                     </div>
                     <div className="p-2.5 rounded-lg bg-muted/30 border border-border/50">
                       <span className="text-muted-foreground">Daily Sticks</span>
@@ -303,7 +303,7 @@ export function PatientHealthViewClient({ patient, initialRecord }: PatientHealt
                       <span className="font-bold text-sm text-foreground">{item.exposureType}</span>
                       <Badge variant="outline" className="text-[10px] capitalize">Intensity: {item.intensity}</Badge>
                     </div>
-                    <p className="text-muted-foreground">Duration: {item.durationYears ? `${item.durationYears} years` : '—'}</p>
+                    <p className="text-muted-foreground">Duration: {item.durationYears ? `${item.durationYears} years` : '-'}</p>
                     {item.contextDetails && <p className="text-muted-foreground italic">{item.contextDetails}</p>}
                   </div>
                 ))

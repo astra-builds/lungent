@@ -1,6 +1,6 @@
 /**
  * Lungent Offline Capability Types
- * Phase 1.21 — Limited Offline Functionality
+ * Phase 1.21 - Limited Offline Functionality
  */
 
 export type OfflineSyncStatus =

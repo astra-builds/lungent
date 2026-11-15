@@ -421,7 +421,7 @@ function DesignSystemContent() {
                 <Alert variant="info">
                   <AlertTitle>Clinical Information</AlertTitle>
                   <AlertDescription>
-                    Screening eligibility models are calibrated for individuals aged 50–80 with a 20+ pack-year history.
+                    Screening eligibility models are calibrated for individuals aged 5 - 0 with a 20+ pack-year history.
                   </AlertDescription>
                 </Alert>
                 <Alert variant="success">

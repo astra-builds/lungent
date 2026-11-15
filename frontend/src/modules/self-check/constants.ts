@@ -1,6 +1,6 @@
 export const SELF_CHECK_METHODOLOGY = {
   version: '1.0.0-pilot',
-  approvalStatus: 'Educational Pilot Implementation — Pending Formal Clinical Prospective Trial',
+  approvalStatus: 'Educational Pilot Implementation - Pending Formal Clinical Prospective Trial',
   primaryGuidelines: [
     'U.S. Preventive Services Task Force (USPSTF 2021) Screening for Lung Cancer: Recommended annual screening with low-dose CT in adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years.',
     'PLCOm2012 Model Variables Adaptation: Incorporates age, smoking intensity/duration, family history, chronic lung disease, and regional biomass fuel combustion exposure.',

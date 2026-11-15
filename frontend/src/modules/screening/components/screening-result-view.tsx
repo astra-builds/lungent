@@ -373,7 +373,7 @@ export function ScreeningResultView({
                   <span className="text-muted-foreground block">{t.provenance.cessation}</span>
                   <span className="font-semibold text-foreground">
                     {record.inputSnapshot.derived.isFormerSmoker
-                      ? `${record.inputSnapshot.derived.yearsSinceQuit || '—'} ${isBn ? 'বছর পূর্বে' : 'yrs ago'}`
+                      ? `${record.inputSnapshot.derived.yearsSinceQuit || '-'} ${isBn ? 'বছর পূর্বে' : 'yrs ago'}`
                       : record.inputSnapshot.derived.isCurrentSmoker
                       ? isBn ? 'সক্রিয় ধূমপায়ী' : 'Active smoker'
                       : isBn ? 'অধূমপায়ী' : 'Never smoked'}

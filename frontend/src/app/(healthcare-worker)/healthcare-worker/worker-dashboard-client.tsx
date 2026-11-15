@@ -110,8 +110,8 @@ export function WorkerDashboardClient({ initialData }: WorkerDashboardClientProp
           title={isBn ? 'ফিল্ড অপারেশনাল ড্যাশবোর্ড' : 'Field Operational Dashboard'}
           description={
             isBn
-              ? `বর্তমান কেন্দ্র: ${activeFacilityObj.nameBn || activeFacilityObj.name} (${activeFacilityObj.facilityId}) — রোগী নিবন্ধন, তথ্য সম্পূর্ণকরণ ও ক্লিনিকাল মূল্যায়ন তদারকি।`
-              : `Current Facility: ${activeFacilityObj.name} (${activeFacilityObj.facilityId}) — Manage patient intake, completion queues, and clinical assessments.`
+              ? `বর্তমান কেন্দ্র: ${activeFacilityObj.nameBn || activeFacilityObj.name} (${activeFacilityObj.facilityId}) - রোগী নিবন্ধন, তথ্য সম্পূর্ণকরণ ও ক্লিনিকাল মূল্যায়ন তদারকি।`
+              : `Current Facility: ${activeFacilityObj.name} (${activeFacilityObj.facilityId}) - Manage patient intake, completion queues, and clinical assessments.`
           }
           actions={
             <div className="flex flex-wrap items-center gap-2.5">

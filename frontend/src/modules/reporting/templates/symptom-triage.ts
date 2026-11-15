@@ -131,7 +131,7 @@ export function renderSymptomTriageReport(data: SymptomTriageTemplateData): stri
           : 'The patient exhibits clinical alarm symptoms requiring immediate specialist attention. A low risk estimation or screening ineligibility NEVER overrides or suppresses these red-flag findings.'}
       </div>
       <ul style="margin: 6px 0 0 16px; padding: 0;">
-        ${redFlags.map(rf => `<li><strong>${rf.name}</strong> ${rf.notes ? `— ${rf.notes}` : ''}</li>`).join('')}
+        ${redFlags.map(rf => `<li><strong>${rf.name}</strong> ${rf.notes ? `- ${rf.notes}` : ''}</li>`).join('')}
       </ul>
     </div>` : ''}
 
