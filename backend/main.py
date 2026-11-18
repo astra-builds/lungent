@@ -1,14 +1,14 @@
 """
-main.py — Lungent V2.0 Clinical AI Pre-Screening Backend.
+main.py - Lungent V2.0 Clinical AI Pre-Screening Backend.
 
 Built for AI Builders Congress 2026.
 Key features:
-  - /api/predict, /api/analyze, /api/report  → public evaluation endpoints
-  - /api/analyze/public                      → alias for quick intake
-  - /api/health                              → detailed health-check
-  - _generate_clinical_summary()            → Groq fallback when Ollama is down
-  - REPORT_CONFIG                           → references Lungent V2.0 Clinical Lab
-  - CORS                                    → allow_origins=["*"]
+  - /api/predict, /api/analyze, /api/report -> public evaluation endpoints with rate limiting
+  - /api/analyze/public                     -> alias for quick intake
+  - /api/health                             -> detailed health check
+  - _generate_clinical_summary()           -> Groq fallback when Ollama is down
+  - REPORT_CONFIG                          -> references Lungent V2.0 Clinical Lab
+  - CORS                                   -> locked to verified production and local origins
 
 Run:
     uvicorn main:app --reload --host 0.0.0.0 --port 8000
@@ -18,19 +18,22 @@ Swagger docs:
 """
 import logging
 import os
+import re
+import threading
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
+import numpy as np
 import requests
-from fastapi import Depends, FastAPI, HTTPException, Response, status
+from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.encoders import ENCODERS_BY_TYPE
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
-
-import numpy as np
 
 # Global safeguard: Ensure all NumPy scalar & array types serialize cleanly in FastAPI responses
 ENCODERS_BY_TYPE[np.float32] = float
@@ -64,7 +67,7 @@ STATIC_GUIDELINES = [
 
 
 def search_guidelines(query, k=3):
-    """Lazy wrapper — loads rag.py only when explicitly enabled and falls back to static clinical guidelines."""
+    """Lazy wrapper - loads rag.py only when explicitly enabled and falls back to static clinical guidelines."""
     if _DISABLE_RAG:
         return STATIC_GUIDELINES[:max(1, min(k, 10))]
     try:
@@ -88,10 +91,10 @@ from auth import (
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("lungent.api")
 
-# ── Version ───────────────────────────────────────────────────────
+# Version
 VERSION = "2.0.0-hackathon"
 
-# ── Config ────────────────────────────────────────────────────────
+# Config
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
@@ -104,7 +107,7 @@ WATERMARK_PATH = str(ASSETS_DIR / "watermark.png")
 
 REPORT_CONFIG = {
     "team_name": "Team Lungent",
-    "institution": "Lungent Clinical AI Lab — AI Builders Congress 2026",
+    "institution": "Lungent Clinical AI Lab - AI Builders Congress 2026",
     "department": "Preventive Pulmonology & Population Screening",
     "address": "AI Builders Congress 2026 Showcase",
     "contact": "research@lungent.org",
@@ -116,7 +119,61 @@ _aqi_cache: dict = {"states": {}, "errors": {}}
 _model_loaded: bool = False
 
 
-# ── Lifespan ──────────────────────────────────────────────────────
+# Rate Limiting & DoS Protection (Render 512MB RAM Safeguard)
+class SlidingWindowRateLimiter:
+    """Thread-safe in-memory sliding window rate limiter."""
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._hits = defaultdict(deque)
+
+    def is_allowed(self, client_ip: str, endpoint: str, limit: int, window_seconds: int = 60) -> bool:
+        now = time.time()
+        key = f"{client_ip}:{endpoint}"
+        with self._lock:
+            q = self._hits[key]
+            cutoff = now - window_seconds
+            while q and q[0] <= cutoff:
+                q.popleft()
+            if len(q) >= limit:
+                return False
+            q.append(now)
+            return True
+
+    def cleanup(self):
+        now = time.time()
+        with self._lock:
+            stale_keys = []
+            cutoff = now - 120
+            for key, q in self._hits.items():
+                while q and q[0] <= cutoff:
+                    q.popleft()
+                if not q:
+                    stale_keys.append(key)
+            for k in stale_keys:
+                del self._hits[k]
+
+
+_rate_limiter = SlidingWindowRateLimiter()
+
+
+def enforce_rate_limit(request: Request, limit: int = 60, window_seconds: int = 60):
+    """Enforces request limits per client IP to mitigate denial-of-service attacks."""
+    client_ip = request.client.host if request.client else "unknown"
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        client_ip = forwarded.split(",")[0].strip()
+
+    endpoint = request.url.path
+    if not _rate_limiter.is_allowed(client_ip, endpoint, limit, window_seconds):
+        logger.warning(f"Rate limit exceeded for IP {client_ip} on {endpoint}")
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Rate limit exceeded. Please wait before submitting another request.",
+            headers={"Retry-After": str(window_seconds)},
+        )
+
+
+# Lifespan
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _aqi_cache, _model_loaded
@@ -134,7 +191,7 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"User seed failed: {e}")
 
-    # Global Model Loading (Task 1): Preload ML models & meta-model once globally into memory
+    # Global Model Loading: Preload ML models & meta-model once globally into memory
     try:
         from predictor import load_all_models
         load_all_models()
@@ -152,42 +209,69 @@ async def lifespan(app: FastAPI):
     yield
 
 
-# ── App ───────────────────────────────────────────────────────────
+# App
 app = FastAPI(
     title="Lungent V2.0 Clinical API",
     version=VERSION,
     description=(
-        "Clinical pre-screening API — Lungent V2.0, "
+        "Clinical pre-screening API - Lungent V2.0, "
         "AI Builders Congress 2026. All prediction endpoints are public for evaluation."
     ),
     lifespan=lifespan,
 )
 
+# Strict CORS origin whitelist
+ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "http://localhost:7860",
+    "http://127.0.0.1:7860",
+    "https://lungent.vercel.app",
+    "https://lungent-webapp.vercel.app",
+    "https://lungcancernetaicongrerss.vercel.app",
+]
+
+env_cors = os.environ.get("CORS_ORIGINS", "")
+if env_cors and env_cors != "*":
+    for origin in env_cors.split(","):
+        cleaned = origin.strip()
+        if cleaned and cleaned not in ALLOWED_ORIGINS:
+            ALLOWED_ORIGINS.append(cleaned)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3001",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
-        "http://localhost:7860",
-        "http://127.0.0.1:7860",
-        "https://lungent.vercel.app",
-        "https://lungent-webapp.vercel.app",
-        "https://hf.space",
-    ],
-    allow_origin_regex=r"https?://.*",
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def limit_payload_size(request: Request, call_next):
+    """Enforces maximum payload size limit of 1MB to prevent memory exhaustion."""
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            if int(content_length) > 1_048_576:  # 1MB
+                return Response(
+                    content='{"detail": "Payload too large. Maximum permitted request body is 1MB."}',
+                    status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                    media_type="application/json",
+                )
+        except ValueError:
+            pass
+    return await call_next(request)
+
 
 security = HTTPBearer(auto_error=False)
 
 
-# ── Pydantic models ───────────────────────────────────────────────
+# Pydantic models
 class PatientInput(BaseModel):
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 
@@ -198,10 +282,10 @@ class PatientInput(BaseModel):
     chronic_burden: bool = False
     low_access: bool = False
     sex: int = Field(1, ge=1, le=2)
-    state: str = ""
-    patient_id: str = ""
-    packs_per_day: float = 0.0
-    years_smoked: float = 0.0
+    state: str = Field("", max_length=50)
+    patient_id: str = Field("", max_length=100)
+    packs_per_day: float = Field(0.0, ge=0.0, le=20.0)
+    years_smoked: float = Field(0.0, ge=0.0, le=100.0)
     asthma: bool = False
     copd: bool = False
     chronic_bronchitis: bool = False
@@ -211,8 +295,17 @@ class PatientInput(BaseModel):
     angina: bool = False
     stroke: bool = False
     diabetes: bool = False
-    height_weight: str = ""
+    height_weight: str = Field("", max_length=50)
     include_summary: bool = True
+
+    @field_validator("state", "patient_id", "height_weight", mode="before")
+    @classmethod
+    def sanitize_strings(cls, v):
+        if not v:
+            return ""
+        s = str(v).strip()
+        s = re.sub(r"[<>]", "", s)
+        return s[:100]
 
     @field_validator("age", mode="before")
     @classmethod
@@ -232,12 +325,30 @@ class PatientInput(BaseModel):
         except (ValueError, TypeError):
             return 25.0
 
-    @field_validator("pack_years", "packs_per_day", "years_smoked", mode="before")
+    @field_validator("pack_years", mode="before")
     @classmethod
-    def sanitize_floats(cls, v):
+    def sanitize_pack_years(cls, v):
         try:
             val = float(v)
             return max(0.0, min(val, 300.0))
+        except (ValueError, TypeError):
+            return 0.0
+
+    @field_validator("packs_per_day", mode="before")
+    @classmethod
+    def sanitize_packs_per_day(cls, v):
+        try:
+            val = float(v)
+            return max(0.0, min(val, 20.0))
+        except (ValueError, TypeError):
+            return 0.0
+
+    @field_validator("years_smoked", mode="before")
+    @classmethod
+    def sanitize_years_smoked(cls, v):
+        try:
+            val = float(v)
+            return max(0.0, min(val, 100.0))
         except (ValueError, TypeError):
             return 0.0
 
@@ -264,29 +375,47 @@ class LoginInput(BaseModel):
 
 
 class GuidelineQuery(BaseModel):
-    query: str = Field(..., min_length=1)
+    query: str = Field(..., min_length=1, max_length=200)
     k: int = Field(3, ge=1, le=10)
 
+    @field_validator("query", mode="before")
+    @classmethod
+    def sanitize_query(cls, v):
+        if not v:
+            return ""
+        s = str(v).strip()
+        s = re.sub(r"[<>]", "", s)
+        return s[:200]
 
-# ── Auth dependencies ─────────────────────────────────────────────
+
+# Auth dependencies
 def require_auth(creds: HTTPAuthorizationCredentials = Depends(security)) -> dict:
     if creds is None:
-        raise HTTPException(401, "Missing Authorization header",
-                            headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Missing Authorization header",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     payload = decode_token(creds.credentials)
     if payload is None:
-        raise HTTPException(401, "Invalid or expired token",
-                            headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return payload
 
 
 def require_clinician(payload: dict = Depends(require_auth)) -> dict:
     if payload.get("role") != "clinician":
-        raise HTTPException(403, "Clinician role required")
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Clinician role required",
+        )
     return payload
 
 
-# ── Helpers ───────────────────────────────────────────────────────
+# Helpers
 def _build_patient_dict(p: PatientInput) -> dict:
     is_copd = bool(p.copd or p.chronic_bronchitis or p.emphysema)
     is_resp = bool(p.resp_burden or p.asthma or is_copd)
@@ -295,9 +424,13 @@ def _build_patient_dict(p: PatientInput) -> dict:
 
     return {
         "patient_id": p.patient_id or f"P-{int(datetime.now().timestamp()) % 100000:05d}",
-        "age": p.age, "sex": p.sex, "state": p.state, "bmi": p.bmi,
+        "age": p.age,
+        "sex": p.sex,
+        "state": p.state,
+        "bmi": p.bmi,
         "height_weight": p.height_weight,
-        "packs_per_day": p.packs_per_day, "years_smoked": p.years_smoked,
+        "packs_per_day": p.packs_per_day,
+        "years_smoked": p.years_smoked,
         "pack_years": p.pack_years,
         "asthma": p.asthma,
         "copd": is_copd,
@@ -418,17 +551,17 @@ def _generate_clinical_summary(
 
 Write an objective, factual clinical assessment without bullet points."""
 
-    # 1️⃣ Try Ollama
+    # 1. Try Ollama
     result = _ollama_summary(prompt)
     if result:
         return result
 
-    # 2️⃣ Groq fallback
+    # 2. Groq fallback
     result = _groq_summary(prompt)
     if result:
         return result
 
-    # 3️⃣ Static fallback
+    # 3. Static fallback
     return fallback
 
 
@@ -455,7 +588,7 @@ def _check_rag_available() -> bool:
         return False
 
 
-# ── Health endpoints ──────────────────────────────────────────────
+# Health endpoints
 @app.get("/health")
 def health_simple():
     """Quick liveness probe returning {'status': 'ok'} immediately."""
@@ -469,14 +602,14 @@ def health_simple():
 
 @app.get("/api/health")
 def health_detailed():
-    """Detailed health check for the hackathon demo dashboard."""
+    """Detailed health check for the demo dashboard."""
     ollama_status = _check_ollama_status()
     rag_ok = _check_rag_available()
 
     return {
         "status": "ok",
         "version": VERSION,
-        "project": "Lungent_Hackathon_Edition — AI Builders Congress 2026",
+        "project": "Lungent_Hackathon_Edition - AI Builders Congress 2026",
         "timestamp": datetime.now().isoformat(),
         "model_loaded": _model_loaded,
         "aqi_states_count": len(_aqi_cache.get("states", {})),
@@ -491,17 +624,23 @@ def health_detailed():
             "configured": bool(GROQ_API_KEY),
             "model": GROQ_MODEL,
         },
-        "cors": "open (allow_origins=[*])",
+        "cors": f"configured (allowed_origins={len(ALLOWED_ORIGINS)})",
     }
 
 
-# ── Auth endpoints ────────────────────────────────────────────────
+# Auth endpoints
 @app.post("/auth/signup")
 def signup(body: SignupInput):
     if body.role not in ("clinician", "auditor"):
-        raise HTTPException(400, "role must be 'clinician' or 'auditor'")
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="role must be 'clinician' or 'auditor'",
+        )
     if get_user_by_email(body.email):
-        raise HTTPException(409, "Email already registered")
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email already registered",
+        )
     user_id = create_user(body.name, body.email, body.password, body.role)
     token = create_token(user_id, body.email.lower(), body.role)
     return {
@@ -514,7 +653,10 @@ def signup(body: SignupInput):
 def login(body: LoginInput):
     user = get_user_by_email(body.email)
     if not user or not verify_password(body.password, user["password_hash"]):
-        raise HTTPException(401, "Invalid email or password")
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password",
+        )
     update_last_login(user["id"])
     token = create_token(user["id"], user["email"], user["role"])
     return {
@@ -527,11 +669,14 @@ def login(body: LoginInput):
 def me(payload: dict = Depends(require_auth)):
     user = get_user_by_id(int(payload["sub"]))
     if not user:
-        raise HTTPException(404, "User not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found",
+        )
     return {"id": user["id"], "name": user["name"], "email": user["email"], "role": user["role"]}
 
 
-# ── Data endpoints ────────────────────────────────────────────────
+# Data endpoints
 @app.get("/api/states")
 def get_states():
     out = []
@@ -550,16 +695,22 @@ def get_states():
 
 @app.get("/api/aqi/{state}")
 def get_aqi(state: str):
-    aqi, pm25, cat = _get_aqi_for_state(state)
+    # Sanitize state parameter
+    clean_state = re.sub(r"[^a-zA-Z\s_-]", "", state).strip()[:50]
+    aqi, pm25, cat = _get_aqi_for_state(clean_state)
     if aqi is None:
-        raise HTTPException(404, f"No AQI data for state: {state}")
-    return {"state": state, "aqi_5yr": aqi, "pm25_5yr": pm25, "aqi_category": cat}
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No AQI data found for requested state: {clean_state}",
+        )
+    return {"state": clean_state, "aqi_5yr": aqi, "pm25_5yr": pm25, "aqi_category": cat}
 
 
-# ── Clinical endpoints (PUBLIC for hackathon demo) ─────────────────
+# Clinical endpoints (Public evaluation with rate limiting)
 @app.post("/api/predict")
-def predict(patient: PatientInput):
-    """Predict lung cancer risk — PUBLIC endpoint (no auth required for demo)."""
+def predict(patient: PatientInput, request: Request):
+    """Predict lung cancer risk. Public evaluation endpoint with rate limiting."""
+    enforce_rate_limit(request, limit=60, window_seconds=60)
     patient_dict = _build_patient_dict(patient)
     aqi, pm25, cat = _get_aqi_for_state(patient.state)
     patient_dict["aqi_5yr"] = aqi
@@ -569,8 +720,11 @@ def predict(patient: PatientInput):
         if "risk_score" in result and isinstance(result["risk_score"], (int, float)):
             result["risk_score"] = round(float(result["risk_score"]), 4)
     except Exception as e:
-        logger.exception("Prediction failed")
-        raise HTTPException(500, f"Prediction failed: {e}")
+        logger.exception("Prediction calculation error: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Prediction service encountered an internal error. Please try again.",
+        )
     return {
         "prediction": result,
         "aqi": {"aqi_5yr": aqi, "pm25_5yr": pm25, "aqi_category": cat},
@@ -578,18 +732,23 @@ def predict(patient: PatientInput):
 
 
 @app.post("/api/guidelines")
-def guidelines(body: GuidelineQuery, payload: dict = Depends(require_auth)):
-    """RAG-powered guideline search (auth required)."""
+def guidelines(body: GuidelineQuery, request: Request, payload: dict = Depends(require_auth)):
+    """RAG-powered guideline search (auth required with rate limiting)."""
+    enforce_rate_limit(request, limit=60, window_seconds=60)
     try:
         results = search_guidelines(body.query, k=body.k)
     except Exception as e:
-        logger.exception("RAG failed")
-        raise HTTPException(500, f"RAG failed: {e}")
+        logger.exception("RAG guideline search error: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Guideline search encountered an internal error.",
+        )
     return {"guidelines": results}
 
 
-def _run_analyze(patient: PatientInput, include_summary: Optional[bool] = None) -> dict:
+def _run_analyze(patient: PatientInput, request: Request, include_summary: Optional[bool] = None) -> dict:
     """Shared analysis logic used by /api/analyze and /api/analyze/public."""
+    enforce_rate_limit(request, limit=60, window_seconds=60)
     if include_summary is None:
         include_summary = patient.include_summary
     patient_dict = _build_patient_dict(patient)
@@ -602,8 +761,11 @@ def _run_analyze(patient: PatientInput, include_summary: Optional[bool] = None) 
         if "risk_score" in prediction and isinstance(prediction["risk_score"], (int, float)):
             prediction["risk_score"] = round(float(prediction["risk_score"]), 4)
     except Exception as e:
-        logger.exception("Prediction failed")
-        raise HTTPException(500, f"Prediction failed: {e}")
+        logger.exception("Analysis prediction calculation error: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Clinical analysis service encountered an internal error. Please try again.",
+        )
 
     tier = prediction["tier"]
     recommendation = prediction["recommendation"]
@@ -629,20 +791,21 @@ def _run_analyze(patient: PatientInput, include_summary: Optional[bool] = None) 
 
 
 @app.post("/api/analyze")
-def analyze(patient: PatientInput, include_summary: bool = True):
-    """One-shot: predict + guidelines + summary — PUBLIC for hackathon demo."""
-    return _run_analyze(patient, include_summary)
+def analyze(patient: PatientInput, request: Request, include_summary: bool = True):
+    """One-shot: predict + guidelines + summary. Rate limited."""
+    return _run_analyze(patient, request, include_summary)
 
 
 @app.post("/api/analyze/public")
-def analyze_public(patient: PatientInput, include_summary: bool = True):
-    """Explicit public alias for /api/analyze — no auth required."""
-    return _run_analyze(patient, include_summary)
+def analyze_public(patient: PatientInput, request: Request, include_summary: bool = True):
+    """Explicit public alias for /api/analyze. Rate limited."""
+    return _run_analyze(patient, request, include_summary)
 
 
 @app.post("/api/report")
-def report(patient: PatientInput):
-    """Generate PDF clinical report — PUBLIC for hackathon demo."""
+def report(patient: PatientInput, request: Request):
+    """Generate PDF clinical report. Strictly rate limited (20 req/min)."""
+    enforce_rate_limit(request, limit=20, window_seconds=60)
     patient_dict = _build_patient_dict(patient)
     aqi, pm25, cat = _get_aqi_for_state(patient.state)
     patient_dict["aqi_5yr"] = aqi
@@ -653,8 +816,11 @@ def report(patient: PatientInput):
         if "risk_score" in prediction and isinstance(prediction["risk_score"], (int, float)):
             prediction["risk_score"] = round(float(prediction["risk_score"]), 4)
     except Exception as e:
-        logger.exception("Prediction failed")
-        raise HTTPException(500, f"Prediction failed: {e}")
+        logger.exception("Prediction error in report: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Clinical prediction calculation encountered an error.",
+        )
 
     query = f"lung cancer screening age {patient.age} pack-years {patient.pack_years:.1f} tier {prediction['tier']}"
     try:
@@ -685,10 +851,14 @@ def report(patient: PatientInput):
             watermark_path=WATERMARK_PATH if os.path.exists(WATERMARK_PATH) else None,
         )
     except Exception as e:
-        logger.exception("PDF generation failed")
-        raise HTTPException(500, f"PDF generation failed: {e}")
+        logger.exception("PDF generation error: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="PDF generation encountered an internal error.",
+        )
 
-    filename = f"Lungent_{patient_dict['patient_id']}_{datetime.now():%Y%m%d_%H%M}.pdf"
+    clean_patient_id = re.sub(r"[^a-zA-Z0-9_-]", "", patient_dict["patient_id"])[:30]
+    filename = f"Lungent_{clean_patient_id}_{datetime.now():%Y%m%d_%H%M}.pdf"
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",

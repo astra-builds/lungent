@@ -23,18 +23,22 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const isSupabaseConfigured = Boolean(
+    supabaseUrl &&
+    supabaseAnonKey &&
+    supabaseUrl.trim() !== '' &&
+    supabaseAnonKey.trim() !== '' &&
+    !supabaseUrl.includes('placeholder')
+  )
 
-  const hasDemoAuth = request.cookies.get('lungent_auth_demo')?.value === 'true'
-  const roleCookie = request.cookies.get('lungent_role')?.value
-
-  let isAuthenticated = hasDemoAuth
-  let userRole: AppRole | null = roleCookie ? normalizeAppRole(roleCookie) : (hasDemoAuth ? 'General User' : null)
+  let isAuthenticated = false
+  let userRole: AppRole | null = null
 
   // If Supabase environment is configured, verify actual auth session
-  if (supabaseUrl && supabaseAnonKey) {
+  if (isSupabaseConfigured) {
     const supabase = createServerClient<Database>(
-      supabaseUrl,
-      supabaseAnonKey,
+      supabaseUrl!,
+      supabaseAnonKey!,
       {
         cookies: {
           getAll() {
@@ -54,13 +58,31 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     )
 
     try {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
+      const { data: { user }, error } = await supabase.auth.getUser()
+      if (user && !error) {
         isAuthenticated = true
-        userRole = normalizeAppRole(user.user_metadata?.role || roleCookie)
+        // Authoritative role comes from verified server-side JWT metadata
+        // Client cookies cannot elevate privileges to Admin or AI Builders Congress
+        const metadataRole = user.app_metadata?.role || user.user_metadata?.role
+        userRole = normalizeAppRole(metadataRole || 'General User')
+      } else {
+        // If Supabase is configured and getUser returns no session, the request is unauthenticated
+        isAuthenticated = false
+        userRole = null
       }
     } catch {
-      // In case of transient Supabase connection error, rely on cookies if present
+      // Supabase connection error - deny privileged access defensively
+      isAuthenticated = false
+      userRole = null
+    }
+  } else {
+    // Development or offline mock fallback when Supabase keys are not configured
+    const hasDemoAuth = request.cookies.get('lungent_auth_demo')?.value === 'true'
+    const roleCookie = request.cookies.get('lungent_role')?.value
+
+    if (hasDemoAuth) {
+      isAuthenticated = true
+      userRole = normalizeAppRole(roleCookie || 'General User')
     }
   }
 
