@@ -28,7 +28,7 @@ from fastapi import Depends, FastAPI, HTTPException, Response, status
 from fastapi.encoders import ENCODERS_BY_TYPE
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 import numpy as np
 
@@ -189,6 +189,8 @@ security = HTTPBearer(auto_error=False)
 
 # ── Pydantic models ───────────────────────────────────────────────
 class PatientInput(BaseModel):
+    model_config = ConfigDict(extra="ignore", populate_by_name=True)
+
     age: int = Field(55, ge=18, le=120)
     bmi: float = Field(25.0, ge=8.0, le=100.0)
     pack_years: float = Field(0.0, ge=0.0, le=300.0)
@@ -202,8 +204,11 @@ class PatientInput(BaseModel):
     years_smoked: float = 0.0
     asthma: bool = False
     copd: bool = False
+    chronic_bronchitis: bool = False
+    emphysema: bool = False
     heart_attack: bool = False
     chd: bool = False
+    angina: bool = False
     stroke: bool = False
     diabetes: bool = False
     height_weight: str = ""
@@ -283,15 +288,28 @@ def require_clinician(payload: dict = Depends(require_auth)) -> dict:
 
 # ── Helpers ───────────────────────────────────────────────────────
 def _build_patient_dict(p: PatientInput) -> dict:
+    is_copd = bool(p.copd or p.chronic_bronchitis or p.emphysema)
+    is_resp = bool(p.resp_burden or p.asthma or is_copd)
+    is_chd = bool(p.chd or p.angina)
+    is_chronic = bool(p.chronic_burden or p.heart_attack or is_chd or p.stroke or p.diabetes)
+
     return {
         "patient_id": p.patient_id or f"P-{int(datetime.now().timestamp()) % 100000:05d}",
         "age": p.age, "sex": p.sex, "state": p.state, "bmi": p.bmi,
         "height_weight": p.height_weight,
         "packs_per_day": p.packs_per_day, "years_smoked": p.years_smoked,
         "pack_years": p.pack_years,
-        "asthma": p.asthma, "copd": p.copd, "resp_burden": int(p.resp_burden),
-        "heart_attack": p.heart_attack, "chd": p.chd, "stroke": p.stroke,
-        "diabetes": p.diabetes, "chronic_burden": int(p.chronic_burden),
+        "asthma": p.asthma,
+        "copd": is_copd,
+        "chronic_bronchitis": p.chronic_bronchitis,
+        "emphysema": p.emphysema,
+        "resp_burden": int(is_resp),
+        "heart_attack": p.heart_attack,
+        "chd": is_chd,
+        "angina": p.angina,
+        "stroke": p.stroke,
+        "diabetes": p.diabetes,
+        "chronic_burden": int(is_chronic),
         "low_access": p.low_access,
     }
 
@@ -302,7 +320,9 @@ def _get_aqi_for_state(state: str):
     data = get_state_aqi(_aqi_cache, state)
     if not data:
         return None, None, None
-    aqi, pm25 = data.get("aqi_5yr"), data.get("pm25_5yr")
+    raw_aqi, raw_pm25 = data.get("aqi_5yr"), data.get("pm25_5yr")
+    aqi = round(raw_aqi, 1) if raw_aqi is not None else None
+    pm25 = round(raw_pm25, 2) if raw_pm25 is not None else None
     cat = None
     if aqi is not None:
         cat = 0 if aqi < 50 else 1 if aqi < 100 else 2 if aqi < 150 else 3 if aqi < 200 else 4
@@ -546,6 +566,8 @@ def predict(patient: PatientInput):
     patient_dict["pm25_5yr"] = pm25
     try:
         result = get_prediction(patient_dict)
+        if "risk_score" in result and isinstance(result["risk_score"], (int, float)):
+            result["risk_score"] = round(float(result["risk_score"]), 4)
     except Exception as e:
         logger.exception("Prediction failed")
         raise HTTPException(500, f"Prediction failed: {e}")
@@ -577,6 +599,8 @@ def _run_analyze(patient: PatientInput, include_summary: Optional[bool] = None) 
 
     try:
         prediction = get_prediction(patient_dict)
+        if "risk_score" in prediction and isinstance(prediction["risk_score"], (int, float)):
+            prediction["risk_score"] = round(float(prediction["risk_score"]), 4)
     except Exception as e:
         logger.exception("Prediction failed")
         raise HTTPException(500, f"Prediction failed: {e}")
@@ -626,6 +650,8 @@ def report(patient: PatientInput):
 
     try:
         prediction = get_prediction(patient_dict)
+        if "risk_score" in prediction and isinstance(prediction["risk_score"], (int, float)):
+            prediction["risk_score"] = round(float(prediction["risk_score"]), 4)
     except Exception as e:
         logger.exception("Prediction failed")
         raise HTTPException(500, f"Prediction failed: {e}")

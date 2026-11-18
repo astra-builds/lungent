@@ -99,9 +99,19 @@ export const FAQS_DATA: FAQItem[] = [
     questionEn: 'How does Lungent prioritize patient safety regarding False Negatives?',
     questionBn: 'ফলস নেগেটিভ (False Negative) ঝুঁকি এড়াতে লানজেন্ট কীভাবে কাজ করে?',
     answerEn:
-      'In early cancer screening, a false negative (failing to identify an individual who actually has disease) has severe clinical consequences. Lungent is specifically calibrated and engineered to minimize false negatives, maintaining a high sensitivity (0.850) and 94.43% case capture so that high-risk individuals are never missed during initial triage.',
+      'In early cancer screening, a false negative (failing to identify an individual who actually has disease) has severe clinical consequences. Lungent is specifically calibrated and engineered to minimize false negatives, maintaining high discrimination (ROC-AUC 0.85) and 94.4% sensitivity in external validation so that high-risk individuals are never missed during initial triage.',
     answerBn:
       'প্রাথমিক ট্রায়াজে ফলস নেগেটিভের (রোগী থাকা সত্ত্বেও শনাক্ত না হওয়া) ঝুঁকি সবচেয়ে বিপজ্জনক। লানজেন্ট এমনভাবে ক্যালিব্রেট করা হয়েছে যাতে ফলস নেগেটিভ সর্বনিম্ন পর্যায়ে থাকে এবং উচ্চ ঝুঁকিপূর্ণ রোগীদের প্রাথমিক স্তরেই বিশেষজ্ঞের নজরে আনা যায়।',
+  },
+  {
+    id: 'research-origin-and-bangladesh-roadmap',
+    category: 'clinical',
+    questionEn: 'What research is the AI model based on, and can it be adapted for Bangladesh?',
+    questionBn: 'এআই মডেলটির গবেষণা উৎস কী এবং এটি কি বাংলাদেশের জন্য উপযোগী করা সম্ভব?',
+    answerEn:
+      'The CancerDePulmo model is derived from the cancerdepulmo.NET research paper. The current model is trained on the CDC BRFSS dataset (USA), which is why environmental exposure references USA AQI history. However, Lungent uses an interpretable, non-imaging framework designed for geographic transferability. As soon as localized datasets for Bangladesh become available, the model can be retrained with Bangladeshi air quality and demographic data without modifying the core platform architecture.',
+    answerBn:
+      'মডেলটি cancerdepulmo.NET গবেষণা গবেষণাপত্রের ওপর ভিত্তি করে নির্মিত। বর্তমান সংস্করণটি ইউএসএ সিডিসি বিআরএফএসএস ডেটাসেটে প্রশিক্ষিত। তবে এর ইন্টারপ্রেটেবল ফ্রেমওয়ার্ক যেকোনো দেশের তথ্যের সাথে মানানসই। বাংলাদেশে স্থানীয় ডেটাসেট উপলব্ধ হওয়ার সাথে সাথেই মডেলটি বাংলাদেশের বায়ুমান ও ভৌগোলিক তথ্যে পুনরায় প্রশিক্ষিত করা যাবে।',
   },
   {
     id: 'phase-3-roadmap-false-positives',

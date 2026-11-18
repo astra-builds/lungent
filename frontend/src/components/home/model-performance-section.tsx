@@ -69,7 +69,7 @@ export function ModelPerformanceSection() {
   }, [])
 
   return (
-    <section className="relative pt-12 sm:pt-16 pb-12 sm:pb-16 overflow-hidden bg-gradient-to-b from-background via-teal-500/[0.015] to-background">
+    <section className="relative pt-10 sm:pt-14 pb-4 sm:pb-6 overflow-hidden bg-gradient-to-b from-background via-teal-500/[0.015] to-background">
       {/* Pulmonary Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-teal-500/5 dark:bg-teal-400/5 blur-3xl rounded-full pointer-events-none -z-10" />
 
@@ -425,6 +425,53 @@ export function ModelPerformanceSection() {
                     Loading Metric Comparisons...
                   </div>
                 )}
+              </div>
+            </div>
+
+            {/* Visualizer 3: Clinical Confusion Matrix (CDC LLCP2023 External Cohort) */}
+            <div className="lg:col-span-2 rounded-2xl border border-border/70 bg-background/60 dark:bg-slate-950/40 p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
+                <div>
+                  <h4 className="font-bold text-foreground text-sm sm:text-base">
+                    External Validation Confusion Matrix (CDC LLCP2023 Cohort, n = 433,323)
+                  </h4>
+                  <p className="text-xs text-muted-foreground">
+                    Actual vs. Model Predicted Triage Outcome for Confirmed Cancer Cohort
+                  </p>
+                </div>
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 self-start sm:self-auto">
+                  94.4% True Positive Capture
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-emerald-800 dark:text-emerald-200 uppercase tracking-wider">
+                      True Positives (Caught)
+                    </span>
+                    <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
+                      373
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    High-risk patients correctly captured and referred for low-dose CT evaluation.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-amber-800 dark:text-amber-200 uppercase tracking-wider">
+                      False Negatives (Missed)
+                    </span>
+                    <span className="text-2xl font-black text-amber-600 dark:text-amber-400 font-mono">
+                      22
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Minimized to only 5.6% of cases, demonstrating stringent safety boundaries.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

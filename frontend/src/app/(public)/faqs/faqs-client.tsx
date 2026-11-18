@@ -50,11 +50,11 @@ export function FAQsClient() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background selection:bg-primary/20">
-      {/* Ambient Respiration & Floating Glow (Pulmonary AI Aesthetic) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[680px] pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
+      {/* Ambient Respiration Glow - Calm Clinical Teal */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden -z-10 opacity-40">
+        <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-600/10 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
         <div
-          className="absolute top-28 right-1/4 w-80 h-80 rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-3xl animate-lung-breathe"
+          className="absolute top-28 right-1/4 w-80 h-80 rounded-full bg-slate-300/20 dark:bg-slate-700/15 blur-3xl animate-lung-breathe"
           style={{ animationDelay: '3.5s' }}
         />
       </div>
@@ -82,7 +82,7 @@ export function FAQsClient() {
               className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground font-sans leading-[1.12]"
             >
               <span>Frequently Asked</span>{' '}
-              <span className="bg-gradient-to-r from-primary via-teal-600 to-sky-600 bg-clip-text text-transparent inline-block">
+              <span className="text-primary inline-block">
                 Questions
               </span>
             </motion.h1>

@@ -396,11 +396,11 @@ export function HomeClient() {
           </SectionContainer>
         </section>
 
-        {/* 4. NEW: CancerDePulmo Model Performance Section */}
+        {/* 4. CancerDePulmo Model Performance Section */}
         <ModelPerformanceSection />
 
         {/* 5. Ecosystem Architecture (Upcoming Mega Update · Coming Soon Roadmap) */}
-        <section className="pt-10 sm:pt-12 pb-16 sm:pb-20 border-t border-border/80 dark:border-slate-800/80 bg-muted/20 dark:bg-slate-950/40">
+        <section className="pt-6 sm:pt-8 pb-16 sm:pb-20 border-t border-border/80 dark:border-slate-800/80 bg-muted/20 dark:bg-slate-950/40">
           <SectionContainer size="lg">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
