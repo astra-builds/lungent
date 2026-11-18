@@ -1043,7 +1043,7 @@ export function AIAssessmentClient() {
                 {loading ? (
                   <>
                     <Loader2 className="size-6 animate-spin" />
-                    <span>Running AI Stratification Models...</span>
+                    <span>Running AI Assessment...</span>
                   </>
                 ) : (
                   <>

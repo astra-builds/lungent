@@ -18,32 +18,32 @@ import {
 const STEPS = [
   {
     id: 1,
-    title: 'Validating clinical inputs and biometric ranges...',
-    desc: 'Verifying age, pack-years, BMI cachexia bounds, and respiratory comorbidities.',
+    title: 'Reviewing your health information...',
+    desc: 'Making sure all your details are entered correctly.',
     icon: Database,
   },
   {
     id: 2,
-    title: 'Computing SHAP feature attributions...',
-    desc: 'Extracting marginal local game-theoretic risk & protective factor weights.',
+    title: 'Analyzing your risk factors...',
+    desc: 'Looking closely at your smoking history and environmental exposure.',
     icon: Cpu,
   },
   {
     id: 3,
-    title: 'Running 9-model ensemble stratification (XGBoost, LightGBM, CatBoost)...',
-    desc: 'Querying Case (SPW=60), Balanced (SPW=30), and Control (SPW=1) specialist variants.',
+    title: 'Running our AI assessment...',
+    desc: 'Our AI models are calculating your preliminary risk score.',
     icon: Layers,
   },
   {
     id: 4,
-    title: 'Cross-referencing USPSTF 2021 screening guidelines...',
-    desc: 'Querying ChromaDB vector embeddings for evidence-based clinical recommendations.',
+    title: 'Checking medical guidelines...',
+    desc: 'Comparing your results with standard clinical recommendations.',
     icon: Activity,
   },
   {
     id: 5,
-    title: 'Applying equity floor safeguards and finalizing triage tier...',
-    desc: 'Enforcing 85% subgroup sensitivity floor and Platt-calibrated decision boundary.',
+    title: 'Finalizing your recommendation...',
+    desc: 'Preparing clear next steps for you to discuss with your doctor.',
     icon: ShieldCheck,
   },
 ]
@@ -56,17 +56,17 @@ const FACTS = [
   },
   {
     id: 2,
-    fact: 'Lungent uses non-imaging data (CDC BRFSS) to make screening accessible to rural populations.',
+    fact: 'Lungent uses non-imaging data to make early risk estimation accessible to community and rural populations.',
     tag: 'Healthcare Equity',
   },
   {
     id: 3,
-    fact: 'Our model uses an 85% sensitivity equity floor to ensure marginalized groups are not missed.',
-    tag: 'Algorithmic Fairness',
+    fact: 'Our assessment enforces safety safeguards to ensure under-represented and vulnerable groups are not missed.',
+    tag: 'Clinical Safety',
   },
   {
     id: 4,
-    fact: 'A 5-year history of ambient PM2.5 air quality is integrated into every risk calculation.',
+    fact: 'Longitudinal environmental air quality data is integrated to give a complete picture of respiratory health.',
     tag: 'Environmental Risk',
   },
 ]
@@ -77,15 +77,15 @@ export function AILoadingSequence() {
   const [progress, setProgress] = useState(12)
   const [secondsElapsed, setSecondsElapsed] = useState(0)
 
-  // Step advancement timer (every 5 seconds advances step until step 5)
+  // Step advancement timer (advances step until step 5)
   useEffect(() => {
     const stepInterval = setInterval(() => {
       setCurrentStepIndex((prev) => (prev < STEPS.length - 1 ? prev + 1 : prev))
-    }, 5200)
+    }, 4800)
     return () => clearInterval(stepInterval)
   }, [])
 
-  // Did You Know? facts rotator (every 6 seconds)
+  // Did You Know? facts rotator
   useEffect(() => {
     const factInterval = setInterval(() => {
       setCurrentFactIndex((prev) => (prev + 1) % FACTS.length)
@@ -93,7 +93,7 @@ export function AILoadingSequence() {
     return () => clearInterval(factInterval)
   }, [])
 
-  // Non-linear progress bar timer: creeps to 90% over ~40s, then stalls at 99%
+  // Non-linear progress bar animation
   useEffect(() => {
     const timer = setInterval(() => {
       setSecondsElapsed((prev) => prev + 1)
@@ -125,12 +125,12 @@ export function AILoadingSequence() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Inference Engine Active
+                AI Assessment in Progress
               </span>
               <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
             </div>
             <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground font-sans">
-              Running AI Stratification Models
+              Evaluating Your Health Profile
             </h3>
           </div>
         </div>
@@ -146,7 +146,6 @@ export function AILoadingSequence() {
         {STEPS.map((step, idx) => {
           const isDone = idx < currentStepIndex
           const isCurrent = idx === currentStepIndex
-          const Icon = step.icon
 
           return (
             <motion.div
@@ -213,7 +212,7 @@ export function AILoadingSequence() {
           <span className="flex items-center gap-1.5">
             <Sparkles className="size-3 text-primary animate-pulse" />
             <span className="font-sans font-semibold text-foreground text-[11px] sm:text-xs">
-              {progress < 90 ? 'Ensemble Ingestion' : 'Calibrating Meta-Learner Decision Boundary'}
+              {progress < 90 ? 'Analyzing health information...' : 'Preparing recommendations...'}
             </span>
           </span>
           <span className="font-bold text-primary">{Math.round(progress)}%</span>
@@ -221,7 +220,7 @@ export function AILoadingSequence() {
 
         <div className="h-2.5 w-full bg-muted dark:bg-slate-800 rounded-full overflow-hidden p-0.5 border border-border/40">
           <motion.div
-            className="h-full bg-gradient-to-r from-primary via-teal-500 to-sky-500 rounded-full relative"
+            className="h-full bg-gradient-to-r from-primary to-teal-500 rounded-full relative"
             style={{ width: `${progress}%` }}
             transition={{ ease: 'easeOut', duration: 0.4 }}
           >
@@ -230,7 +229,7 @@ export function AILoadingSequence() {
         </div>
       </div>
 
-      {/* Did You Know? Rotating Clinical Distraction Banner */}
+      {/* Did You Know? Section */}
       <div className="mt-5 p-4 rounded-2xl bg-primary/5 dark:bg-slate-800/50 border border-primary/15 relative overflow-hidden">
         <div className="flex items-start gap-3">
           <div className="size-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -263,11 +262,10 @@ export function AILoadingSequence() {
         </div>
       </div>
 
-      {/* Render Cold-Start Reassurance Footer */}
+      {/* Backend Reassurance Footer */}
       <p className="text-center text-[11px] sm:text-xs text-muted-foreground/80 mt-4 leading-relaxed">
-        <span className="font-semibold text-primary/90">Note:</span> Free tier backend instances enter sleep when idle and may take 3 - 0s to boot on initial request. Please keep this tab open.
+        <span className="font-semibold text-primary/90">Note:</span> Free tier backend instances enter sleep when idle and may take 30-50 seconds to boot on initial request. Please keep this tab open.
       </p>
     </div>
   )
 }
-
