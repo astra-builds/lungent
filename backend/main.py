@@ -222,6 +222,10 @@ app = FastAPI(
 
 # Strict CORS origin whitelist
 ALLOWED_ORIGINS = [
+    "https://lungcancernetaicongrerss.vercel.app",
+    "https://lungcancernetaicongress.vercel.app",
+    "https://lungent.vercel.app",
+    "https://lungent-webapp.vercel.app",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:3001",
@@ -230,9 +234,6 @@ ALLOWED_ORIGINS = [
     "http://127.0.0.1:8000",
     "http://localhost:7860",
     "http://127.0.0.1:7860",
-    "https://lungent.vercel.app",
-    "https://lungent-webapp.vercel.app",
-    "https://lungcancernetaicongrerss.vercel.app",
 ]
 
 env_cors = os.environ.get("CORS_ORIGINS", "")
@@ -245,8 +246,9 @@ if env_cors and env_cors != "*":
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"^https://.*\.vercel\.app$",
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
