@@ -197,3 +197,4 @@ CREATE POLICY "System can append security audit logs"
   ON public.security_audit_logs
   FOR INSERT
   WITH CHECK (auth.role() = 'authenticated' OR auth.role() = 'service_role');
+
