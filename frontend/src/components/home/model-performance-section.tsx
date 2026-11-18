@@ -45,19 +45,17 @@ const rocData = [
   { fpr: 1.0, internalTPR: 1.0, externalTPR: 1.0, baseline: 1.0 },
 ]
 
-// Comparison Metrics for Bar Chart
-const metricComparisonData = [
+// Sensitivity Comparison Data for Bar Chart
+const sensitivityComparisonData = [
   {
-    name: 'ROC-AUC Score',
-    internal: 0.89,
-    external: 0.85,
-    unit: '',
+    name: 'Internal Validation (2024)',
+    sensitivity: 92.5,
+    fill: '#0d9488',
   },
   {
-    name: 'Sensitivity (%)',
-    internal: 92.5,
-    external: 94.4,
-    unit: '%',
+    name: 'External Cohort (2023)',
+    sensitivity: 94.4,
+    fill: '#10b981',
   },
 ]
 
@@ -387,12 +385,12 @@ export function ModelPerformanceSection() {
               </div>
             </div>
 
-            {/* Chart 2: Comparative Metric Bar Chart */}
+            {/* Chart 2: Sensitivity Bar Chart */}
             <div className="rounded-2xl border border-border/70 bg-background/60 dark:bg-slate-950/40 p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-foreground text-sm sm:text-base">
-                    Comparative Validation Metrics
+                    Sensitivity (True Positive Capture Rate)
                   </h4>
                   <p className="text-xs text-muted-foreground">Internal (2024 Data) vs. External (2023 Data)</p>
                 </div>
@@ -404,25 +402,27 @@ export function ModelPerformanceSection() {
               <div className="h-64 w-full">
                 {isMounted ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={metricComparisonData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                    <BarChart data={sensitivityComparisonData} margin={{ top: 15, right: 15, left: -10, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.6} />
                       <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                      <YAxis tick={{ fontSize: 11 }} />
+                      <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
                       <Tooltip
                         formatter={(val: unknown) => [
-                          typeof val === 'number' ? (val > 1 ? `${val}%` : val.toFixed(2)) : String(val),
-                          '',
+                          typeof val === 'number' ? `${val}%` : String(val),
+                          'Sensitivity',
                         ]}
                         contentStyle={{ backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '12px' }}
                       />
-                      <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-                      <Bar dataKey="internal" name="Internal Validation" fill="#0d9488" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="external" name="External Cohort (2023)" fill="#10b981" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="sensitivity" name="Sensitivity (%)" radius={[8, 8, 0, 0]} maxBarSize={90}>
+                        {sensitivityComparisonData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.fill} />
+                        ))}
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
                   <div className="h-full w-full rounded-xl bg-muted/20 animate-pulse flex items-center justify-center text-xs text-muted-foreground">
-                    Loading Metric Comparisons...
+                    Loading Sensitivity Chart...
                   </div>
                 )}
               </div>
@@ -519,7 +519,7 @@ export function ModelPerformanceSection() {
                 <span>Primary Research Core</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                The CancerDePulmo model is derived from the <strong>cancerdepulmo.NET</strong> research paper, establishing a validated non-imaging tabular risk stratification pipeline.
+                The core fundamentals and architecture of Lungent were built during the extensive research work for the CancerDePulmo project. This established a validated, non-imaging tabular risk stratification pipeline.
               </p>
             </div>
 

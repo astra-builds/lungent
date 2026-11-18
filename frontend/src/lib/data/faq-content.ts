@@ -109,9 +109,9 @@ export const FAQS_DATA: FAQItem[] = [
     questionEn: 'What research is the AI model based on, and can it be adapted for Bangladesh?',
     questionBn: 'এআই মডেলটির গবেষণা উৎস কী এবং এটি কি বাংলাদেশের জন্য উপযোগী করা সম্ভব?',
     answerEn:
-      'The CancerDePulmo model is derived from the cancerdepulmo.NET research paper. The current model is trained on the CDC BRFSS dataset (USA), which is why environmental exposure references USA AQI history. However, Lungent uses an interpretable, non-imaging framework designed for geographic transferability. As soon as localized datasets for Bangladesh become available, the model can be retrained with Bangladeshi air quality and demographic data without modifying the core platform architecture.',
+      'The core fundamentals and architecture of Lungent were built during the extensive research work for the CancerDePulmo project. The current model is trained on the CDC BRFSS dataset (USA), which is why environmental exposure references USA AQI history. However, Lungent uses an interpretable, non-imaging framework designed for geographic transferability. As soon as localized datasets for Bangladesh become available, the model can be retrained with Bangladeshi air quality and demographic data without modifying the core platform architecture.',
     answerBn:
-      'মডেলটি cancerdepulmo.NET গবেষণা গবেষণাপত্রের ওপর ভিত্তি করে নির্মিত। বর্তমান সংস্করণটি ইউএসএ সিডিসি বিআরএফএসএস ডেটাসেটে প্রশিক্ষিত। তবে এর ইন্টারপ্রেটেবল ফ্রেমওয়ার্ক যেকোনো দেশের তথ্যের সাথে মানানসই। বাংলাদেশে স্থানীয় ডেটাসেট উপলব্ধ হওয়ার সাথে সাথেই মডেলটি বাংলাদেশের বায়ুমান ও ভৌগোলিক তথ্যে পুনরায় প্রশিক্ষিত করা যাবে।',
+      'লানজেন্টের মূল ভিত্তি ও আর্কিটেকচার CancerDePulmo গবেষণা প্রকল্পের কাজের সময় গড়ে ওঠে। বর্তমান সংস্করণটি ইউএসএ সিডিসি বিআরএফএসএস ডেটাসেটে প্রশিক্ষিত। তবে এর ইন্টারপ্রেটেবল ফ্রেমওয়ার্ক যেকোনো দেশের তথ্যের সাথে মানানসই। বাংলাদেশে স্থানীয় ডেটাসেট উপলব্ধ হওয়ার সাথে সাথেই মডেলটি বাংলাদেশের বায়ুমান ও ভৌগোলিক তথ্যে পুনরায় প্রশিক্ষিত করা যাবে।',
   },
   {
     id: 'phase-3-roadmap-false-positives',
