@@ -13,6 +13,7 @@ import {
   Download,
   FileText,
   HeartPulse,
+  HelpCircle,
   Info,
   Loader2,
   MapPin,
@@ -31,7 +32,7 @@ import { SectionContainer } from '@/components/layouts/section-container'
 import { AILoadingSequence } from '@/components/ai-assessment/ai-loading-sequence'
 import { InteractiveUserGuide } from '@/components/shared/interactive-user-guide'
 
-// ── Types ────────────────────────────────────────────────────────────
+// Types
 interface FormData {
   age: number
   sex: number
@@ -44,9 +45,12 @@ interface FormData {
   respBurden: boolean
   asthma: boolean
   copd: boolean
+  chronicBronchitis: boolean
+  emphysema: boolean
   chronicBurden: boolean
   heartAttack: boolean
   chd: boolean
+  angina: boolean
   stroke: boolean
   diabetes: boolean
   lowAccess: boolean
@@ -64,33 +68,37 @@ const US_STATES = [
   'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'
 ]
 
+// Plain-English Tiers for Patients & Non-technical Users
 const TIER_CONFIG = {
   'REFER': {
-    label: 'HIGH RISK - REFER',
-    sublabel: 'Immediate LDCT evaluation recommended',
-    color: 'text-rose-800 dark:text-rose-300',
-    bg: 'bg-rose-50/70 dark:bg-rose-950/30',
-    border: 'border-rose-200 dark:border-rose-800/60',
+    label: 'High Risk',
+    sublabel: 'See a lung specialist (Pulmonologist) as soon as possible.',
+    color: 'text-rose-700 dark:text-rose-400',
+    bg: 'bg-rose-50/80 dark:bg-rose-950/30',
+    border: 'border-rose-200 dark:border-rose-900/60',
     icon: ShieldAlert,
-    barColor: 'bg-rose-700 dark:bg-rose-600',
+    barColor: 'bg-rose-600 dark:bg-rose-500',
+    badgeText: 'High Risk',
   },
   'REVIEW': {
-    label: 'MODERATE RISK - REVIEW',
-    sublabel: 'Clinical shared decision-making advised',
+    label: 'Moderate Risk',
+    sublabel: 'Discuss these results with your primary care doctor.',
     color: 'text-amber-800 dark:text-amber-300',
-    bg: 'bg-amber-50/70 dark:bg-amber-950/30',
-    border: 'border-amber-200 dark:border-amber-800/60',
+    bg: 'bg-amber-50/80 dark:bg-amber-950/30',
+    border: 'border-amber-200 dark:border-amber-900/60',
     icon: AlertTriangle,
-    barColor: 'bg-amber-600 dark:bg-amber-500',
+    barColor: 'bg-amber-500 dark:bg-amber-400',
+    badgeText: 'Moderate Risk',
   },
   'RULE-OUT': {
-    label: 'LOW RISK - RULE-OUT',
-    sublabel: 'Routine primary care monitoring',
+    label: 'Low Risk',
+    sublabel: 'No immediate action needed. Continue routine checkups.',
     color: 'text-teal-800 dark:text-teal-300',
-    bg: 'bg-teal-50/70 dark:bg-teal-950/30',
-    border: 'border-teal-200 dark:border-teal-800/60',
+    bg: 'bg-teal-50/80 dark:bg-teal-950/30',
+    border: 'border-teal-200 dark:border-teal-900/60',
     icon: CheckCircle2,
-    barColor: 'bg-teal-700 dark:bg-teal-600',
+    barColor: 'bg-teal-600 dark:bg-teal-500',
+    badgeText: 'Low Risk',
   },
 }
 
@@ -100,8 +108,8 @@ function RiskGauge({ score, tier }: { score: number; tier: string }) {
   return (
     <div className="space-y-2">
       <div className="flex justify-between text-xs text-muted-foreground">
-        <span>Risk Score</span>
-        <span className={`font-bold text-sm ${cfg.color}`}>{(score * 100).toFixed(2)}%</span>
+        <span>Estimated Pulmonary Risk Score</span>
+        <span className={`font-bold text-sm ${cfg.color}`}>{(score * 100).toFixed(1)}%</span>
       </div>
       <div className="h-3 w-full rounded-full bg-muted overflow-hidden">
         <div
@@ -109,9 +117,10 @@ function RiskGauge({ score, tier }: { score: number; tier: string }) {
           style={{ width: `${pct}%` }}
         />
       </div>
-      <div className="flex justify-between text-[10px] text-muted-foreground">
-        <span>Lower Risk</span>
-        <span>Higher Risk</span>
+      <div className="flex justify-between text-[11px] text-muted-foreground font-medium">
+        <span>Low Risk</span>
+        <span>Moderate Risk</span>
+        <span>High Risk</span>
       </div>
     </div>
   )
@@ -123,31 +132,28 @@ function ShapChart({ items }: { items: Array<{ feature: string; label: string; v
     typeof i.value === 'number' ? i.value : typeof i.shap_value === 'number' ? i.shap_value : (i.impact ?? 0)
   const max = Math.max(...items.map(i => Math.abs(getItemVal(i))), 0.001)
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       {items.slice(0, 7).map((item, i) => {
         const val = getItemVal(item)
         const pct = (Math.abs(val) / max) * 100
         const isIncrease = item.direction === 'increases' || item.direction === 'risk' || val > 0
         return (
           <div key={i} className="flex items-center gap-2 text-xs">
-            <span className="w-32 truncate text-muted-foreground shrink-0 text-right">{item.label || item.feature}</span>
+            <span className="w-36 truncate text-muted-foreground shrink-0 text-right font-medium">{item.label || item.feature}</span>
             <div className="flex-1 relative h-5 flex items-center">
               <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
                 <div
-                  className={`h-full rounded-full ${isIncrease ? 'bg-rose-600 dark:bg-rose-500' : 'bg-teal-700 dark:bg-teal-600'}`}
+                  className={`h-full rounded-full ${isIncrease ? 'bg-rose-600 dark:bg-rose-500' : 'bg-teal-600 dark:bg-teal-500'}`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
             </div>
-            <span className={`w-12 text-right font-semibold shrink-0 ${isIncrease ? 'text-rose-700 dark:text-rose-300' : 'text-teal-800 dark:text-teal-300'}`}>
+            <span className={`w-14 text-right font-bold shrink-0 ${isIncrease ? 'text-rose-700 dark:text-rose-400' : 'text-teal-700 dark:text-teal-400'}`}>
               {isIncrease ? '+' : '-'}{(Math.abs(val) * 100).toFixed(1)}%
             </span>
           </div>
         )
       })}
-      <p className="text-[11px] text-muted-foreground pt-1.5 font-medium">
-        Red indicates factors that increased risk, green indicates factors that lowered risk.
-      </p>
     </div>
   )
 }
@@ -157,11 +163,14 @@ export function AIAssessmentClient() {
   const [weightUnit, setWeightUnit] = useState<'kg' | 'lbs'>('kg')
   const [heightUnit, setHeightUnit] = useState<'cm' | 'ft'>('cm')
 
-  // Controlled input states for real-time conversion & direct typing
+  // Controlled input states for real-time conversion
   const [weightInput, setWeightInput] = useState<number | string>(75)
   const [heightCmInput, setHeightCmInput] = useState<number | string>(172)
   const [heightFeetInput, setHeightFeetInput] = useState<number | string>(5)
   const [heightInchesInput, setHeightInchesInput] = useState<number | string>(8)
+
+  // Tooltip state for Comorbidities helper guide
+  const [showHelpGuide, setShowHelpGuide] = useState(false)
 
   const [form, setForm] = useState<FormData>({
     age: 55,
@@ -175,9 +184,12 @@ export function AIAssessmentClient() {
     respBurden: false,
     asthma: false,
     copd: false,
+    chronicBronchitis: false,
+    emphysema: false,
     chronicBurden: false,
     heartAttack: false,
     chd: false,
+    angina: false,
     stroke: false,
     diabetes: false,
     lowAccess: false,
@@ -200,7 +212,7 @@ export function AIAssessmentClient() {
     }
   }, [result])
 
-  // 1. Dynamic Metric Conversions for Weight & Height
+  // Real-Time Metric Conversions for Weight & Height
   const currentWeightKg = useMemo(() => {
     const raw = typeof weightInput === 'number' ? weightInput : parseFloat(String(weightInput))
     const val = isNaN(raw) ? 0 : raw
@@ -224,14 +236,14 @@ export function AIAssessmentClient() {
     return cm / 100
   }, [heightCmInput, heightFeetInput, heightInchesInput, heightUnit])
 
-  // 2. Real-Time Dynamic BMI: BMI = Weight (kg) / (Height (m))^2
+  // Real-Time Dynamic BMI: BMI = Weight (kg) / (Height (m))^2
   const calculatedBmi = useMemo(() => {
     if (currentWeightKg <= 0 || currentHeightM <= 0) return 25.0
     const rawBmi = currentWeightKg / (currentHeightM * currentHeightM)
     return Math.round(rawBmi * 10) / 10
   }, [currentWeightKg, currentHeightM])
 
-  // 3. Real-Time Dynamic Pack-Years: Pack-Years = Packs per day * Years smoked
+  // Real-Time Dynamic Pack-Years: Pack-Years = Packs per day * Years smoked
   const calculatedPackYears = useMemo(() => {
     const ppd = Math.max(0, form.packsPerDay || 0)
     const yrs = Math.max(0, form.yearsSmoked || 0)
@@ -295,47 +307,47 @@ export function AIAssessmentClient() {
     setHeightUnit(newUnit)
   }
 
-  // BMI Category & Visual Positioning (15 to 40 Scale)
+  // BMI Category & Visual Positioning
   const bmiCategory = useMemo(() => {
     if (calculatedBmi < 18.5) {
       return {
         label: 'Underweight',
         range: '< 18.5',
-        color: 'text-sky-600 dark:text-sky-400',
-        badgeBg: 'bg-sky-50 dark:bg-sky-950/50 border-sky-300 dark:border-sky-800 text-sky-700 dark:text-sky-300',
-        dotColor: 'bg-sky-500 ring-sky-300',
+        color: 'text-slate-600 dark:text-slate-400',
+        badgeBg: 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300',
+        dotColor: 'bg-slate-500 ring-slate-300',
       }
     }
     if (calculatedBmi <= 24.9) {
       return {
         label: 'Normal Weight',
         range: '18.5 - 24.9',
-        color: 'text-teal-600 dark:text-teal-400',
-        badgeBg: 'bg-teal-50 dark:bg-teal-950/50 border-teal-300 dark:border-teal-800 text-teal-700 dark:text-teal-300',
-        dotColor: 'bg-teal-500 ring-teal-300',
+        color: 'text-teal-700 dark:text-teal-400',
+        badgeBg: 'bg-teal-50 dark:bg-teal-950/50 border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300',
+        dotColor: 'bg-teal-600 ring-teal-300',
       }
     }
     if (calculatedBmi <= 29.9) {
       return {
         label: 'Overweight',
         range: '25.0 - 29.9',
-        color: 'text-amber-600 dark:text-amber-400',
-        badgeBg: 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300',
+        color: 'text-amber-700 dark:text-amber-400',
+        badgeBg: 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300',
         dotColor: 'bg-amber-500 ring-amber-300',
       }
     }
     return {
       label: 'Obese',
       range: '≥ 30.0',
-      color: 'text-rose-600 dark:text-rose-400',
-      badgeBg: 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300',
-      dotColor: 'bg-rose-500 ring-rose-300',
+      color: 'text-rose-700 dark:text-rose-400',
+      badgeBg: 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300',
+      dotColor: 'bg-rose-600 ring-rose-300',
     }
   }, [calculatedBmi])
 
   const bmiPercent = Math.min(Math.max(((calculatedBmi - 15) / (40 - 15)) * 100, 0), 100)
 
-  // Pack-Years Category & Visual Positioning (0 to 60 Scale)
+  // Pack-Years Category & Visual Positioning
   const isHighRiskSmoker = calculatedPackYears >= 20
   const packYearsPercent = Math.min(Math.max((calculatedPackYears / 60) * 100, 0), 100)
 
@@ -348,13 +360,12 @@ export function AIAssessmentClient() {
     setError(null)
     setResult(null)
 
-    // Smooth scroll down to loading sequence so the user sees live progress
     setTimeout(() => {
       resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 120)
 
     const targetUrl = getBackendUrl()
-    console.log('[Lungent Assessment] Target Backend API URL (process.env.NEXT_PUBLIC_API_URL):', targetUrl)
+    console.log('[Lungent Assessment] Target Backend API URL:', targetUrl)
 
     const input: PatientInput = {
       age: form.age,
@@ -363,12 +374,12 @@ export function AIAssessmentClient() {
       pack_years: form.packYears,
       packs_per_day: form.packsPerDay,
       years_smoked: form.yearsSmoked,
-      resp_burden: form.respBurden || form.asthma || form.copd,
+      resp_burden: form.respBurden || form.asthma || form.copd || form.chronicBronchitis || form.emphysema,
       asthma: form.asthma,
-      copd: form.copd,
-      chronic_burden: form.chronicBurden || form.heartAttack || form.chd || form.stroke || form.diabetes,
+      copd: form.copd || form.chronicBronchitis || form.emphysema,
+      chronic_burden: form.chronicBurden || form.heartAttack || form.chd || form.angina || form.stroke || form.diabetes,
       heart_attack: form.heartAttack,
-      chd: form.chd,
+      chd: form.chd || form.angina,
       stroke: form.stroke,
       diabetes: form.diabetes,
       low_access: form.lowAccess,
@@ -377,19 +388,16 @@ export function AIAssessmentClient() {
 
     try {
       console.log('[Lungent Assessment] Initiating AI stratification request with input:', input)
-      console.log('[Lungent Assessment] Exact JSON payload being sent:', JSON.stringify(input, null, 2))
       const res = await analyzePatient(input)
       setResult(res)
     } catch (e: unknown) {
       console.error('AI API Error Details:', e)
-      console.error('[Lungent Assessment Failed Payload]:', input)
       const errorMessage =
         e instanceof Error
           ? e.message
           : 'Failed to connect to the AI model. Please verify the backend service is running and reachable.'
       setError(errorMessage)
     } finally {
-      // Guaranteed termination of loading animation
       setLoading(false)
     }
   }
@@ -405,18 +413,17 @@ export function AIAssessmentClient() {
         pack_years: form.packYears,
         packs_per_day: form.packsPerDay,
         years_smoked: form.yearsSmoked,
-        resp_burden: form.respBurden || form.asthma || form.copd,
+        resp_burden: form.respBurden || form.asthma || form.copd || form.chronicBronchitis || form.emphysema,
         asthma: form.asthma,
-        copd: form.copd,
-        chronic_burden: form.chronicBurden || form.heartAttack || form.chd || form.stroke || form.diabetes,
+        copd: form.copd || form.chronicBronchitis || form.emphysema,
+        chronic_burden: form.chronicBurden || form.heartAttack || form.chd || form.angina || form.stroke || form.diabetes,
         heart_attack: form.heartAttack,
-        chd: form.chd,
+        chd: form.chd || form.angina,
         stroke: form.stroke,
         diabetes: form.diabetes,
         low_access: form.lowAccess,
         state: form.state,
       }
-      console.log('[Lungent Report] Requesting clinical PDF for patient:', input)
       const blob = await downloadReport(input)
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -432,22 +439,28 @@ export function AIAssessmentClient() {
     }
   }
 
+  // Sanitized clinical summary with decimal overflow protection
+  const cleanClinicalSummary = useMemo(() => {
+    if (!result?.summary) return ''
+    return result.summary.replace(/(\d+\.\d{2,})/g, (m) => Number(m).toFixed(1))
+  }, [result?.summary])
+
   const tierCfg = result ? (TIER_CONFIG[result.prediction.tier as keyof typeof TIER_CONFIG] ?? TIER_CONFIG['REVIEW']) : null
   const TierIcon = tierCfg?.icon ?? Shield
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background selection:bg-primary/20">
-      {/* Ambient Respiration & Floating Glow (Pulmonary AI Aesthetic) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[680px] pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
+      {/* Calm Clinical Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden -z-10 opacity-40">
+        <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-600/10 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
         <div
-          className="absolute top-28 right-1/4 w-80 h-80 rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-3xl animate-lung-breathe"
+          className="absolute top-28 right-1/4 w-80 h-80 rounded-full bg-slate-300/20 dark:bg-slate-700/15 blur-3xl animate-lung-breathe"
           style={{ animationDelay: '3.5s' }}
         />
       </div>
 
       <Header />
-      <main className="flex-1 py-12 sm:py-16">
+      <main className="flex-1 py-10 sm:py-14">
         <SectionContainer size="lg">
 
           {/* Page Header */}
@@ -489,7 +502,7 @@ export function AIAssessmentClient() {
                   transition={{ duration: 0.5, delay: 0.08 }}
                   className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground font-sans leading-[1.12]"
                 >
-                  AI Risk <span className="bg-gradient-to-r from-primary via-teal-600 to-sky-600 bg-clip-text text-transparent">Assessment</span>
+                  AI Risk <span className="text-primary">Assessment</span>
                 </motion.h1>
 
                 <motion.p
@@ -504,7 +517,7 @@ export function AIAssessmentClient() {
             </div>
           </div>
 
-          {/* Warning Banner (Yellow) - Positioned directly after Header */}
+          {/* Warning Banner */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -533,8 +546,10 @@ export function AIAssessmentClient() {
                   <User className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground">Patient Demographics</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">Age, biological sex, height, weight, and baseline body mass metrics.</p>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Basic Information</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
+                    Age, biological sex, height, weight, and BMI.
+                  </p>
                 </div>
               </div>
 
@@ -670,7 +685,7 @@ export function AIAssessmentClient() {
                   )}
                 </div>
 
-                {/* Computed BMI Display - PURELY READ-ONLY VISUALIZER */}
+                {/* Computed BMI Display */}
                 <div className="sm:col-span-2 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -691,22 +706,16 @@ export function AIAssessmentClient() {
                     </div>
                   </div>
 
-                  {/* Read-Only Visual Indicator Bar (Non-interactive) */}
                   <div className="space-y-2 pointer-events-none select-none" aria-hidden="true">
                     <div className="relative w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                       <div className="absolute inset-0 flex w-full h-full">
-                        {/* Underweight: 15 to 18.5 -> 14% */}
                         <div style={{ width: '14%' }} className="bg-slate-400/80" />
-                        {/* Normal: 18.5 to 25 -> 26% */}
                         <div style={{ width: '26%' }} className="bg-teal-600/85" />
-                        {/* Overweight: 25 to 30 -> 20% */}
                         <div style={{ width: '20%' }} className="bg-amber-500/85" />
-                        {/* Obese: 30 to 40+ -> 40% */}
                         <div style={{ width: '40%' }} className="bg-rose-600/85" />
                       </div>
                     </div>
 
-                    {/* Indicator Dot */}
                     <div className="relative w-full h-5">
                       <div
                         className="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-300 ease-out"
@@ -716,7 +725,6 @@ export function AIAssessmentClient() {
                       </div>
                     </div>
 
-                    {/* Scale Legend */}
                     <div className="grid grid-cols-4 text-center text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 pt-0.5">
                       <span className={calculatedBmi < 18.5 ? 'font-bold text-slate-700 dark:text-slate-300' : ''}>Underweight (&lt;18.5)</span>
                       <span className={calculatedBmi >= 18.5 && calculatedBmi <= 24.9 ? 'font-bold text-teal-700 dark:text-teal-300' : ''}>Normal (18.5-24.9)</span>
@@ -741,13 +749,14 @@ export function AIAssessmentClient() {
                   <Wind className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground">Smoking History</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">Cumulative tobacco inhalation, packs per day, and smoking duration.</p>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Smoking History</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
+                    Cumulative tobacco inhalation, packs per day, and smoking duration.
+                  </p>
                 </div>
               </div>
 
               <div className="space-y-6">
-                {/* Packs per day & Years smoked inputs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
                     <label className="text-sm font-semibold text-foreground">Packs per day</label>
@@ -775,7 +784,7 @@ export function AIAssessmentClient() {
                   </div>
                 </div>
 
-                {/* Computed Pack-Years Display - PURELY READ-ONLY VISUALIZER */}
+                {/* Computed Pack-Years Display */}
                 <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -800,22 +809,18 @@ export function AIAssessmentClient() {
                     </div>
                   </div>
 
-                  {/* Read-Only Visual Indicator Bar (Non-interactive) */}
                   <div className="space-y-2 pointer-events-none select-none" aria-hidden="true">
                     <div className="relative w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                      {/* Sub-threshold & High-Risk Zones */}
                       <div className="absolute inset-0 flex w-full h-full">
                         <div style={{ width: '33.33%' }} className="bg-teal-700/20 dark:bg-teal-900/30" />
                         <div style={{ width: '66.67%' }} className="bg-rose-700/20 dark:bg-rose-900/30" />
                       </div>
-                      {/* Active Progress Fill */}
                       <div
                         className={`h-full transition-all duration-300 ease-out ${isHighRiskSmoker ? 'bg-rose-700 dark:bg-rose-600' : 'bg-teal-700 dark:bg-teal-600'}`}
                         style={{ width: `${packYearsPercent}%` }}
                       />
                     </div>
 
-                    {/* Indicator Dot & 20 py Threshold Tick */}
                     <div className="relative w-full h-5">
                       <div className="absolute top-0 -translate-x-1/2 flex flex-col items-center" style={{ left: '33.33%' }}>
                         <div className="w-0.5 h-3 bg-slate-400 dark:bg-slate-500" />
@@ -829,7 +834,6 @@ export function AIAssessmentClient() {
                       </div>
                     </div>
 
-                    {/* Legend */}
                     <div className="flex justify-between text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 pt-0.5">
                       <span>0 py (Never Smoked)</span>
                       <span className="font-semibold text-amber-700 dark:text-amber-400">20 py (USPSTF Screening Threshold)</span>
@@ -838,7 +842,6 @@ export function AIAssessmentClient() {
                     </div>
                   </div>
 
-                  {/* Dynamic USPSTF Status Banner */}
                   <div className={`rounded-xl border p-4 text-sm font-medium ${isHighRiskSmoker ? 'border-amber-300 bg-amber-50/80 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200' : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-300'}`}>
                     {isHighRiskSmoker
                       ? '⚠️ USPSTF High-Risk Screening Threshold Met (≥ 20 pack-years) - Clinical LDCT evaluation recommended.'
@@ -848,7 +851,7 @@ export function AIAssessmentClient() {
               </div>
             </motion.div>
 
-            {/* SECTION 3: Comorbidities */}
+            {/* SECTION 3: Comorbidities & Clinical History (Separated Individual Checkboxes + Help Guide) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -856,38 +859,73 @@ export function AIAssessmentClient() {
               transition={{ duration: 0.45 }}
               className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs"
             >
-              <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                  <HeartPulse className="size-5" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-foreground">Comorbidities &amp; Clinical History</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">Respiratory, cardiovascular, metabolic conditions, and health equity access.</p>
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
+                    <HeartPulse className="size-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Other Health Conditions</h2>
+                      {/* Help Guide Tooltip '?' */}
+                      <div className="relative inline-block">
+                        <button
+                          type="button"
+                          onClick={() => setShowHelpGuide(!showHelpGuide)}
+                          onMouseEnter={() => setShowHelpGuide(true)}
+                          onMouseLeave={() => setShowHelpGuide(false)}
+                          aria-label="How to fill this section"
+                          className="size-6 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary/15 text-slate-600 dark:text-slate-300 hover:text-primary flex items-center justify-center text-xs font-bold transition-colors cursor-pointer border border-slate-200 dark:border-slate-700"
+                        >
+                          <HelpCircle className="size-3.5" />
+                        </button>
+                        {showHelpGuide && (
+                          <div className="absolute left-0 sm:left-auto sm:right-0 top-8 z-30 w-72 sm:w-80 p-3.5 rounded-2xl bg-popover border border-border shadow-xl text-xs sm:text-sm text-foreground leading-relaxed animate-in fade-in zoom-in-95 duration-150">
+                            <p className="font-semibold text-primary mb-1">How to fill this section:</p>
+                            <p className="text-muted-foreground">
+                              Check the boxes for any conditions a doctor has officially diagnosed you with. If you aren&apos;t sure, leave them unchecked.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
+                      Respiratory, cardiovascular, metabolic conditions, and health equity access.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-3.5">
-                <p className="text-sm font-semibold text-foreground">Select all clinical diagnoses that apply:</p>
+              <div className="space-y-3">
+                <p className="text-xs sm:text-sm font-semibold text-foreground">
+                  Select all conditions officially diagnosed by a physician:
+                </p>
                 {[
-                  { key: 'asthma', label: 'Asthma (Diagnosed by a physician)' },
-                  { key: 'copd', label: 'COPD / Chronic Bronchitis / Emphysema' },
-                  { key: 'heartAttack', label: 'Heart Attack (Myocardial Infarction)' },
-                  { key: 'chd', label: 'Coronary Heart Disease (CHD) / Angina' },
-                  { key: 'stroke', label: 'Cerebrovascular Accident (Stroke)' },
-                  { key: 'diabetes', label: 'Diabetes Mellitus (Type 1 or Type 2)' },
-                  { key: 'lowAccess', label: 'Limited healthcare access / rural geographic health desert' },
-                ].map(({ key, label }) => (
+                  { key: 'asthma', title: 'Asthma', medName: 'Physician-diagnosed asthma' },
+                  { key: 'copd', title: 'COPD', medName: 'Chronic Obstructive Pulmonary Disease' },
+                  { key: 'chronicBronchitis', title: 'Chronic Bronchitis', medName: 'Long-term ongoing cough and mucus' },
+                  { key: 'emphysema', title: 'Emphysema', medName: 'Alveolar lung damage' },
+                  { key: 'heartAttack', title: 'Heart Attack', medName: 'Myocardial Infarction' },
+                  { key: 'chd', title: 'Coronary Heart Disease (CHD)', medName: 'Artery narrowing supplying heart muscle' },
+                  { key: 'angina', title: 'Angina', medName: 'Chest discomfort caused by reduced blood flow' },
+                  { key: 'stroke', title: 'Stroke', medName: 'Cerebrovascular Accident' },
+                  { key: 'diabetes', title: 'Diabetes', medName: 'Type 1 or Type 2 Diabetes Mellitus' },
+                  { key: 'lowAccess', title: 'Limited Healthcare Access', medName: 'Living in a rural or medically underserved area' },
+                ].map(({ key, title, medName }) => (
                   <label
                     key={key}
-                    className="flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all"
+                    className="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all"
                   >
                     <input
                       type="checkbox"
-                      checked={form[key as keyof FormData] as boolean}
+                      checked={Boolean(form[key as keyof FormData])}
                       onChange={e => update(key as keyof FormData, e.target.checked as FormData[keyof FormData])}
-                      className="rounded-md accent-primary size-5"
+                      className="rounded-md accent-primary size-5 mt-0.5 shrink-0"
                     />
-                    <span className="text-sm sm:text-base font-medium text-foreground">{label}</span>
+                    <div className="space-y-0.5">
+                      <span className="text-sm sm:text-base font-semibold text-foreground block">{title}</span>
+                      <span className="text-xs text-muted-foreground block">{medName}</span>
+                    </div>
                   </label>
                 ))}
               </div>
@@ -906,8 +944,10 @@ export function AIAssessmentClient() {
                   <MapPin className="size-5" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground">Location &amp; Environmental Exposure</h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">State-level longitudinal ambient air quality (AQI) and PM2.5 exposure.</p>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">Where You Live</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground font-normal mt-0.5">
+                    5-year ambient air quality and PM2.5 exposure data.
+                  </p>
                 </div>
               </div>
 
@@ -922,7 +962,7 @@ export function AIAssessmentClient() {
                     {US_STATES.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                   <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 pt-1">
-                    <Wind className="size-4 text-sky-500" />
+                    <Wind className="size-4 text-primary" />
                     <span>5-year ambient AQI and PM2.5 data integrated from EPA / Open-Meteo cache</span>
                   </p>
                 </div>
@@ -932,7 +972,7 @@ export function AIAssessmentClient() {
                     <Info className="size-4" /> About the Pre-Screening Assessment Engine
                   </p>
                   <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
-                    <li>• Calibrated 9-model gradient-boosted decision ensemble (XGBoost, LightGBM, CatBoost)</li>
+                    <li>• Calibrated gradient-boosted decision ensemble (XGBoost, LightGBM, CatBoost)</li>
                     <li>• Game-theoretic feature attribution (Tree-SHAP) for transparent clinical explainability</li>
                     <li>• Multi-factor clinical risk scoring beyond rigid smoking-only criteria</li>
                     <li>• Aligned with USPSTF 2021 and NCCN preventive screening guidelines</li>
@@ -986,7 +1026,7 @@ export function AIAssessmentClient() {
               </motion.div>
             )}
 
-            {/* FINAL FULL-WIDTH "RUN AI ASSESSMENT" BUTTON */}
+            {/* RUN AI ASSESSMENT BUTTON */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1014,7 +1054,7 @@ export function AIAssessmentClient() {
               </button>
             </motion.div>
 
-            {/* RESULT SECTION (Appears below the button after running assessment) */}
+            {/* RESULTS SECTION (OVERHAULED PER TASK 4) */}
             <div ref={resultRef} className="pt-2">
               <AnimatePresence mode="wait">
                 {loading && (
@@ -1039,98 +1079,152 @@ export function AIAssessmentClient() {
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                     className="space-y-6 pt-4"
                   >
-                    {/* Triage Badge Card */}
-                    <div className={`rounded-3xl border ${tierCfg.border} ${tierCfg.bg} p-7 sm:p-8 shadow-sm`}>
+                    {/* TOP GROUP: Tier, Risk Score & AI Summary */}
+                    <div className={`rounded-3xl border ${tierCfg.border} ${tierCfg.bg} p-7 sm:p-9 shadow-sm space-y-6`}>
                       <div className="flex items-start gap-5">
                         <div className={`size-14 rounded-2xl flex items-center justify-center ${tierCfg.bg} border ${tierCfg.border} shrink-0`}>
                           <TierIcon className={`size-8 ${tierCfg.color}`} />
                         </div>
-                        <div className="flex-1 space-y-2">
-                          <div className={`text-2xl sm:text-3xl font-black tracking-tight ${tierCfg.color}`}>
-                            {result.prediction.tier}
-                          </div>
-                          <p className="text-base sm:text-lg font-bold text-foreground">{tierCfg.sublabel}</p>
-                          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">{result.prediction.recommendation}</p>
+                        <div className="flex-1 space-y-1.5">
+                          <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${tierCfg.border} bg-background/80 ${tierCfg.color}`}>
+                            {tierCfg.badgeText}
+                          </span>
+                          <h2 className={`text-3xl sm:text-4xl font-black tracking-tight ${tierCfg.color}`}>
+                            {tierCfg.label}
+                          </h2>
+                          <p className="text-base sm:text-lg font-bold text-foreground">
+                            {tierCfg.sublabel}
+                          </p>
                         </div>
                       </div>
-                      <div className="mt-6">
+
+                      {/* Risk Gauge Bar */}
+                      <div className="p-4 rounded-2xl bg-background/80 dark:bg-slate-900/60 border border-border/80">
                         <RiskGauge score={result.prediction.risk_score} tier={result.prediction.tier} />
                       </div>
+
+                      {/* Prominent Classification & Final Recommendation */}
+                      <div className="p-4 sm:p-5 rounded-2xl bg-background/90 dark:bg-slate-900/80 border border-border/80 space-y-2">
+                        <p className="text-base font-bold text-foreground">
+                          <strong>Key Takeaway:</strong> Lungent has classified your estimated pulmonary risk as{' '}
+                          <span className={`font-black ${tierCfg.color}`}>{tierCfg.label.toUpperCase()}</span>.
+                        </p>
+                        <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+                          <strong>Action Recommendation: </strong>
+                          {result.prediction.recommendation}
+                        </p>
+                      </div>
+
+                      {/* AI Clinical Summary (Integrated at top) */}
+                      {cleanClinicalSummary && (
+                        <div className="p-4 sm:p-5 rounded-2xl bg-background/80 dark:bg-slate-900/60 border border-border/80 space-y-2">
+                          <div className="flex items-center gap-2 text-primary font-bold text-sm">
+                            <Stethoscope className="size-4.5" />
+                            <span>AI Clinical Summary</span>
+                          </div>
+                          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                            {cleanClinicalSummary}
+                          </p>
+                          <p className="text-[11px] text-muted-foreground pt-1">
+                            Generated by calibrated clinical decision support engine
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Uncertainty & Equity Flags */}
                       {result.prediction.uncertainty_flag && (
-                        <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 font-medium">
+                        <div className="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 font-medium">
                           ⚠️ High inter-model uncertainty detected - clinical review strongly recommended
                         </div>
                       )}
                       {result.prediction.equity_override && (
-                        <div className="mt-3 rounded-xl border border-slate-300 bg-slate-50 dark:bg-slate-900/40 px-4 py-3 text-sm text-slate-800 dark:text-slate-200 font-medium">
+                        <div className="rounded-xl border border-slate-300 bg-slate-50 dark:bg-slate-900/40 px-4 py-3 text-sm text-slate-800 dark:text-slate-200 font-medium">
                           🛡️ Equity override applied - sensitivity floor constraint enforced for this demographic
                         </div>
                       )}
                     </div>
 
-                    {/* Two-column: SHAP + AQI */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      {/* SHAP Feature Attribution */}
-                      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-3.5 hover:shadow-md transition-shadow">
-                        <div className="flex items-center gap-2.5">
+                    {/* TWO-COLUMN GRID BELOW TOP GROUP: SHAP + Environmental Data */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Column 1: SHAP Feature Attribution */}
+                      <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-4">
+                        <div className="flex items-center gap-2.5 border-b border-border/60 pb-3.5">
                           <Brain className="size-5 text-primary" />
                           <div>
-                            <h3 className="text-base sm:text-lg font-bold">Why did the AI give this result?</h3>
+                            <h3 className="text-base sm:text-lg font-bold text-foreground">Why did the AI give this result?</h3>
                             <p className="text-xs text-muted-foreground">Key health and lifestyle factors analyzed</p>
                           </div>
                         </div>
+
+                        {/* Plain English SHAP Explanation Paragraph */}
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed p-3.5 rounded-xl bg-muted/40 border border-border/60">
+                          This chart shows exactly how the AI reached its decision. Red bars mean that factor increased your risk. Green bars mean it decreased your risk.
+                        </p>
+
                         <ShapChart items={result.prediction.shap_items ?? []} />
+
                         {(!result.prediction.shap_items?.length) && (
                           <p className="text-sm text-muted-foreground">Health factor breakdown analyzed by the risk assessment model.</p>
                         )}
                       </div>
 
-                      {/* AQI Card */}
-                      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-3.5 hover:shadow-md transition-shadow">
-                        <div className="flex items-center gap-2.5">
-                          <Wind className="size-5 text-sky-500" />
-                          <h3 className="text-base sm:text-lg font-bold">Environmental Exposure ({form.state})</h3>
+                      {/* Column 2: Environmental Exposure Data */}
+                      <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-4">
+                        <div className="flex items-center gap-2.5 border-b border-border/60 pb-3.5">
+                          <Wind className="size-5 text-primary" />
+                          <div>
+                            <h3 className="text-base sm:text-lg font-bold text-foreground">Where You Live</h3>
+                            <p className="text-xs text-muted-foreground">5-year environmental air exposure ({form.state})</p>
+                          </div>
                         </div>
+
                         {result.aqi.aqi_5yr !== null ? (
-                          <div className="space-y-3.5">
-                            <div className="rounded-xl border border-border bg-muted/50 p-4 flex justify-between items-center">
-                              <span className="text-sm font-semibold text-muted-foreground">5-Year Avg AQI</span>
-                              <span className="text-2xl font-black text-foreground">{result.aqi.aqi_5yr?.toFixed(1)}</span>
+                          <div className="space-y-3.5 pt-1">
+                            <div className="rounded-2xl border border-border/80 bg-muted/30 p-4 flex justify-between items-center">
+                              <div>
+                                <span className="text-xs sm:text-sm font-semibold text-muted-foreground block">5-Year Average AQI</span>
+                                <span className="text-[11px] text-slate-500">Longitudinal Air Quality Index</span>
+                              </div>
+                              <span className="text-2xl sm:text-3xl font-black text-foreground">
+                                {result.aqi.aqi_5yr?.toFixed(1)}
+                              </span>
                             </div>
-                            <div className="rounded-xl border border-border bg-muted/50 p-4 flex justify-between items-center">
-                              <span className="text-sm font-semibold text-muted-foreground">5-Year PM2.5 (μg/m³)</span>
-                              <span className="text-2xl font-black text-foreground">{result.aqi.pm25_5yr?.toFixed(2)}</span>
+
+                            <div className="rounded-2xl border border-border/80 bg-muted/30 p-4 flex justify-between items-center">
+                              <div>
+                                <span className="text-xs sm:text-sm font-semibold text-muted-foreground block">5-Year PM2.5 Exposure</span>
+                                <span className="text-[11px] text-slate-500">Fine Particulate Matter (μg/m³)</span>
+                              </div>
+                              <span className="text-2xl sm:text-3xl font-black text-foreground">
+                                {result.aqi.pm25_5yr?.toFixed(2)}
+                              </span>
                             </div>
-                            <p className="text-xs text-muted-foreground">Source: Historical Air Quality Observation API</p>
+
+                            <div className="p-3.5 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-500/20 text-xs text-muted-foreground">
+                              <span>Source: Historical EPA and Open-Meteo ambient observation cache</span>
+                            </div>
                           </div>
                         ) : (
-                          <p className="text-sm text-muted-foreground">AQI data not available for this region.</p>
+                          <p className="text-sm text-muted-foreground">Environmental AQI data not available for this state.</p>
                         )}
                       </div>
                     </div>
 
-                    {/* Clinical Summary */}
-                    {result.summary && (
-                      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-3 hover:shadow-md transition-shadow">
-                        <div className="flex items-center gap-2.5">
-                          <Stethoscope className="size-5 text-primary" />
-                          <h3 className="text-base sm:text-lg font-bold">AI Clinical Summary</h3>
-                        </div>
-                        <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-normal">{result.summary}</p>
-                        <p className="text-xs text-muted-foreground pt-1">Generated by clinical decision support engine</p>
-                      </div>
-                    )}
-
-                    {/* Guidelines */}
+                    {/* USPSTF GUIDELINES (LARGER FONT & INTRO TEXT) */}
                     {result.guidelines?.length > 0 && (
-                      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-3.5 hover:shadow-md transition-shadow">
-                        <div className="flex items-center gap-2.5">
+                      <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs space-y-4">
+                        <div className="flex items-center gap-2.5 border-b border-border/60 pb-3.5">
                           <FileText className="size-5 text-primary" />
-                          <h3 className="text-base sm:text-lg font-bold">Relevant USPSTF Guidelines</h3>
+                          <h3 className="text-lg sm:text-xl font-bold text-foreground">Relevant Medical Guidelines (USPSTF)</h3>
                         </div>
-                        <div className="space-y-2.5">
+
+                        <p className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">
+                          Here are the official medical guidelines from the US Preventive Services Task Force (USPSTF) related to your result:
+                        </p>
+
+                        <div className="space-y-3 pt-1">
                           {result.guidelines.map((g, i) => (
-                            <div key={i} className="rounded-xl border border-border bg-muted/40 p-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            <div key={i} className="rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                               <span className="font-bold text-foreground">p.{g.page}: </span>{g.text}
                             </div>
                           ))}
@@ -1181,9 +1275,12 @@ export function AIAssessmentClient() {
                             respBurden: false,
                             asthma: false,
                             copd: false,
+                            chronicBronchitis: false,
+                            emphysema: false,
                             chronicBurden: false,
                             heartAttack: false,
                             chd: false,
+                            angina: false,
                             stroke: false,
                             diabetes: false,
                             lowAccess: false,

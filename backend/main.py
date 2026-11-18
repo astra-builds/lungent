@@ -377,7 +377,7 @@ def _generate_clinical_summary(
     pkyrs = patient.get("pack_years", 0.0)
     resp = "Present" if patient.get("resp_burden") else "Absent"
     chronic = "Present" if patient.get("chronic_burden") else "Absent"
-    aqi_val = aqi_5yr if aqi_5yr is not None else "unknown"
+    aqi_val = f"{aqi_5yr:.1f}" if aqi_5yr is not None else "unknown"
     state = patient.get("state", "Unknown")
 
     fallback = (

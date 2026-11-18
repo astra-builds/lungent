@@ -47,9 +47,9 @@ WHITE      = colors.white
 BORDER     = HexColor("#CBD5E1")
 
 TIER_CONFIG = {
-    "REFER":    (RED,   "HIGH RISK — FAST-TRACK REFERRAL", "Immediate Low-Dose CT (LDCT) Order Recommended"),
-    "REVIEW":   (AMBER, "INTERMEDIATE RISK — HUMAN REVIEW", "Clinical Shared Decision-Making & Symptom Monitoring"),
-    "RULE-OUT": (GREEN, "LOW RISK — SAFE TO CLEAR",        "Safe for Community Monitoring / Routine Annual Care"),
+    "REFER":    (RED,   "HIGH RISK - FAST-TRACK REFERRAL", "Immediate Low-Dose CT (LDCT) Order Recommended"),
+    "REVIEW":   (AMBER, "INTERMEDIATE RISK - HUMAN REVIEW", "Clinical Shared Decision-Making & Symptom Monitoring"),
+    "RULE-OUT": (GREEN, "LOW RISK - SAFE TO CLEAR",        "Safe for Community Monitoring / Routine Annual Care"),
 }
 
 
