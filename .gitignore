@@ -96,3 +96,10 @@ yarn-error.log*
 # Supabase Local
 supabase/.temp/
 frontend/supabase/.temp/
+
+# Private research / prediction assets. Supplied separately at integration time; never commit.
+frontend/research/
+backend/artifacts/base_fold_models/
+backend/artifacts/*.pkl
+backend/artifacts/*_selected_features.txt
+backend/artifacts/meta_metrics.json
