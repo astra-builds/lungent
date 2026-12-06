@@ -72,3 +72,4 @@ research/**/models/*.pkl
 
 __pycache__/
 *.pyc
+.env*
