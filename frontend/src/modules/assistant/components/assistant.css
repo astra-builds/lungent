@@ -1,0 +1,382 @@
+/* Assistant-only surfaces: the living orb and the few motion details the chat
+   needs. Everything else stays on the shared design tokens. */
+
+.ai-orb {
+  --orb-size: 320px;
+  position: relative;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  flex: none;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+/* A wide, soft room of light around the core. */
+.ai-orb-halo {
+  position: absolute;
+  inset: -19%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 48% 44%, rgb(157 228 255 / 0.55), rgb(157 228 255 / 0.12) 44%, transparent 70%),
+    radial-gradient(circle at 38% 32%, rgb(178 164 255 / 0.32), transparent 58%);
+  filter: blur(26px);
+  opacity: 0.9;
+  animation: aiOrbBreathe 7.5s ease-in-out infinite;
+}
+
+/* The sphere itself. Light theme is a luminous wash, never dark pigment. */
+.ai-orb-core {
+  position: absolute;
+  inset: 14%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 34% 27%,
+      #ffffff 0%,
+      #f0feff 9%,
+      #b7efff 20%,
+      #83c8ff 37%,
+      #6f8dff 57%,
+      rgb(111 111 245 / 0.48) 70%,
+      rgb(111 111 245 / 0) 82%);
+  box-shadow:
+    inset 0 0 26px rgb(255 255 255 / 0.86),
+    inset -16px -22px 44px rgb(63 82 201 / 0.22),
+    0 0 46px rgb(104 186 255 / 0.42),
+    0 0 118px rgb(140 215 255 / 0.28);
+  animation: aiOrbBreathe 7.5s ease-in-out -1.1s infinite;
+}
+
+/* A small specular highlight keeps it from reading as a flat gradient. */
+.ai-orb-sheen {
+  position: absolute;
+  inset: 24% 26% 52% 20%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgb(255 255 255 / 0.92), transparent 68%);
+  filter: blur(8px);
+  transform: rotate(-24deg);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.ai-orb-ring-a,
+.ai-orb-ring-b {
+  position: absolute;
+  inset: 1%;
+  border-radius: 999px;
+  border: 1px solid rgb(93 174 255 / 0.3);
+  box-shadow: 0 0 18px rgb(125 211 252 / 0.22);
+  transform: scaleY(0.32);
+  rotate: -17deg;
+  animation: aiOrbRing 34s linear infinite;
+}
+.ai-orb-ring-b {
+  inset: 8%;
+  border-color: rgb(145 138 255 / 0.26);
+  transform: scaleY(0.55);
+  rotate: 32deg;
+  animation-duration: 46s;
+  animation-direction: reverse;
+}
+
+/* Two rings of light that travel outward while the assistant thinks. */
+.ai-orb-ripple,
+.ai-orb-ripple-b {
+  position: absolute;
+  inset: 8%;
+  border-radius: 999px;
+  border: 1px solid rgb(112 199 255 / 0.55);
+  opacity: 0;
+}
+.ai-orb-ripple-b {
+  inset: 16%;
+  border-color: rgb(174 158 255 / 0.5);
+}
+
+.ai-orb-dots {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+
+.ai-orb-dot {
+  position: absolute;
+  left: calc(50% + var(--x) * 1%);
+  top: calc(50% + var(--y) * 1%);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 0 6px 1px rgb(105 199 255 / 0.78),
+    0 0 16px 3px rgb(125 211 252 / 0.34);
+  transform: translate(-50%, -50%);
+  animation: aiOrbDrift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+/* Thinking: a slower, stronger ripple through the core. */
+.ai-orb-thinking .ai-orb-core {
+  animation: aiOrbThink 2.1s ease-in-out infinite;
+}
+.ai-orb-thinking .ai-orb-halo {
+  animation: aiOrbThinkHalo 2.6s ease-in-out infinite;
+}
+.ai-orb-thinking .ai-orb-ring-a {
+  animation-duration: 9s;
+}
+.ai-orb-thinking .ai-orb-ring-b {
+  animation-duration: 12s;
+}
+.ai-orb-thinking .ai-orb-ripple {
+  animation: aiOrbRipple 2.4s ease-out infinite;
+}
+.ai-orb-thinking .ai-orb-ripple-b {
+  animation: aiOrbRipple 2.4s ease-out 0.8s infinite;
+}
+
+/* Speaking: a tight pulse that follows the streamed answer. */
+.ai-orb-speaking .ai-orb-core {
+  animation: aiOrbSpeak 1.05s ease-in-out infinite;
+}
+.ai-orb-speaking .ai-orb-halo {
+  animation: aiOrbSpeakHalo 1.45s ease-in-out infinite;
+}
+.ai-orb-speaking .ai-orb-ring-a {
+  animation-duration: 16s;
+}
+.ai-orb-speaking .ai-orb-ring-b {
+  animation-duration: 20s;
+}
+.ai-orb-speaking .ai-orb-dot {
+  background: #ffffff;
+}
+
+.ai-orb-compact {
+  --orb-size: 92px;
+}
+.ai-orb-compact .ai-orb-halo {
+  inset: -10%;
+  filter: blur(11px);
+}
+.ai-orb-compact .ai-orb-core {
+  inset: 12%;
+  box-shadow:
+    inset 0 0 12px rgb(255 255 255 / 0.86),
+    inset -6px -8px 18px rgb(63 82 201 / 0.22),
+    0 0 24px rgb(104 186 255 / 0.45),
+    0 0 52px rgb(140 215 255 / 0.26);
+}
+.ai-orb-compact .ai-orb-ring-a,
+.ai-orb-compact .ai-orb-ring-b {
+  display: none;
+}
+.ai-orb-compact .ai-orb-dot:nth-child(n + 9) {
+  display: none;
+}
+
+.ai-orb-avatar {
+  --orb-size: 30px;
+}
+.ai-orb-avatar .ai-orb-halo {
+  inset: -18%;
+  filter: blur(5px);
+  opacity: 0.85;
+}
+.ai-orb-avatar .ai-orb-core {
+  inset: 3%;
+  box-shadow:
+    inset 0 0 6px rgb(255 255 255 / 0.8),
+    0 0 10px rgb(104 186 255 / 0.45);
+}
+.ai-orb-avatar .ai-orb-ring-a,
+.ai-orb-avatar .ai-orb-ring-b,
+.ai-orb-avatar .ai-orb-ripple,
+.ai-orb-avatar .ai-orb-ripple-b,
+.ai-orb-avatar .ai-orb-dots,
+.ai-orb-avatar .ai-orb-sheen {
+  display: none;
+}
+
+/* Dark theme: a deeper room with a brighter cyan core. */
+.dark .ai-orb-halo {
+  background:
+    radial-gradient(circle at 48% 44%, rgb(54 189 248 / 0.44), rgb(54 189 248 / 0.1) 44%, transparent 70%),
+    radial-gradient(circle at 38% 32%, rgb(129 140 248 / 0.34), transparent 58%);
+  filter: blur(30px);
+}
+.dark .ai-orb-core {
+  background:
+    radial-gradient(circle at 34% 27%,
+      #ffffff 0%,
+      #d7fbff 7%,
+      #7ce6ff 18%,
+      #4e9bff 37%,
+      #6565ff 57%,
+      rgb(92 69 220 / 0.52) 70%,
+      rgb(76 29 149 / 0) 84%);
+  box-shadow:
+    inset 0 0 30px rgb(255 255 255 / 0.62),
+    inset -18px -24px 52px rgb(21 18 84 / 0.62),
+    0 0 64px rgb(56 189 248 / 0.5),
+    0 0 150px rgb(99 102 241 / 0.34);
+}
+.dark .ai-orb-ring-a {
+  border-color: rgb(125 211 252 / 0.38);
+  box-shadow: 0 0 22px rgb(56 189 248 / 0.3);
+}
+.dark .ai-orb-ring-b {
+  border-color: rgb(165 180 252 / 0.32);
+}
+.dark .ai-orb-dot {
+  box-shadow:
+    0 0 8px 1px rgb(186 240 255 / 0.9),
+    0 0 20px 4px rgb(56 189 248 / 0.42);
+}
+.dark .ai-orb-compact .ai-orb-core {
+  box-shadow:
+    inset 0 0 12px rgb(255 255 255 / 0.62),
+    inset -6px -8px 18px rgb(21 18 84 / 0.55),
+    0 0 24px rgb(56 189 248 / 0.48),
+    0 0 52px rgb(99 102 241 / 0.28);
+}
+.dark .ai-orb-avatar .ai-orb-core {
+  box-shadow:
+    inset 0 0 6px rgb(255 255 255 / 0.7),
+    0 0 10px rgb(56 189 248 / 0.48);
+}
+
+@keyframes aiOrbBreathe {
+  0%,
+  100% {
+    transform: scale(0.975);
+    opacity: 0.86;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes aiOrbThink {
+  0%,
+  100% {
+    transform: scale(0.98);
+    filter: saturate(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: saturate(1.18);
+  }
+}
+
+@keyframes aiOrbThinkHalo {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.66;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes aiOrbSpeak {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes aiOrbSpeakHalo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  45% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes aiOrbRipple {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+@keyframes aiOrbRing {
+  to {
+    rotate: 343deg;
+  }
+}
+
+@keyframes aiOrbDrift {
+  from {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate(-50%, calc(-50% - 3px)) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Chat panel entrance and message entrance. Fill is backwards-only so nothing
+   remains on the element after it arrives. */
+.ai-message {
+  animation: aiMessageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.ai-step-dot {
+  animation: aiStepPulse 1.25s ease-in-out infinite;
+}
+
+@keyframes aiMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes aiStepPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-orb-halo,
+  .ai-orb-core,
+  .ai-orb-sheen,
+  .ai-orb-ring-a,
+  .ai-orb-ring-b,
+  .ai-orb-ripple,
+  .ai-orb-ripple-b,
+  .ai-orb-dot,
+  .ai-message,
+  .ai-step-dot {
+    animation: none !important;
+  }
+  .ai-orb-thinking .ai-orb-ripple,
+  .ai-orb-thinking .ai-orb-ripple-b {
+    opacity: 0.25;
+    transform: scale(1.1);
+  }
+}

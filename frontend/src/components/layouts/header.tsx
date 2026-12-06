@@ -224,6 +224,7 @@ export function Header() {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/ai-assessment', label: 'AI Risk Assessment' },
+    { href: '/assistant', label: 'Assistant' },
     { href: '/how-it-works', label: 'How It Works' },
     { href: '/about', label: 'About' },
     ...(showDocs ? [{ href: '/docs', label: 'Docs' }] : []),

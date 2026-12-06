@@ -33,7 +33,7 @@ export interface Live {
 
 export type SceneKey =
   | 'hero' | 'descent' | 'check' | 'stats' | 'evidence' | 'care' | 'finale'
-  | 'assess' | 'auth' | 'notice' | 'how' | 'about' | 'faq' | 'contact' | 'reading' | 'portal' | 'workspace'
+  | 'assess' | 'auth' | 'notice' | 'how' | 'about' | 'faq' | 'contact' | 'reading' | 'portal' | 'workspace' | 'ask'
 
 export type Tier = 'RULE-OUT' | 'REVIEW' | 'REFER'
 
@@ -60,6 +60,9 @@ const PLACES: Record<SceneKey, Partial<Place>> = {
   reading: { scene: 2, fade: 0.28, gen: 15, glowX: 0.5, glowY: 0.9 },
   portal: { scene: 3, x: 0.78, y: 0.22, scale: 0.86, fade: 0.28, gen: 23, glowX: 0.8, glowY: 0.6 },
   workspace: { scene: 3, x: 0.84, y: -0.62, scale: 0.72, fade: 0.2, gen: 23, glowX: 0.95, glowY: 0.05 },
+  // The assistant draws its own orb in the layout, so the background only
+  // contributes the calm cyan room. Keeping fade at 0 avoids dark dots behind text.
+  ask: { scene: 1, x: 0.61, y: 0.02, scale: 0.55, fade: 0, gen: 13, glowX: 0.78, glowY: 0.48 },
 }
 
 const NARROW: Partial<Record<SceneKey, Partial<Place>>> = {
@@ -75,6 +78,7 @@ const NARROW: Partial<Record<SceneKey, Partial<Place>>> = {
   faq: { x: 0.3, y: 0.45, scale: 0.42, fade: 0.2 },
   portal: { x: 0.3, y: 0.45, scale: 0.5, fade: 0.18 },
   workspace: { fade: 0.1 },
+  ask: { x: 0, y: 0.4, scale: 0.22, fade: 0 },
 }
 
 const night: Colours = { top: '#0c1540', bottom: '#04061a', glow: '#34309a', deep: '#4d63ff', tissue: '#ff93b4', spark: '#d8f4ff' }
@@ -91,6 +95,7 @@ const NIGHT: Partial<Record<SceneKey, Partial<Colours>>> = {
   reading: { top: '#0b1234', bottom: '#05071a', glow: '#1d2a6a' },
   portal: { top: '#1c0f38', bottom: '#06051a', glow: '#5a1d55' },
   workspace: { top: '#080c26', bottom: '#050718', glow: '#3a1746' },
+  ask: { top: '#07253f', bottom: '#040b1e', glow: '#0e5278', deep: '#3a78ff', spark: '#bdf1ff' },
 }
 // The finale is an arterial red room in either theme.
 const ARTERIAL: Colours = { top: '#ea2f45', bottom: '#9c0c34', glow: '#ff8a70', deep: '#ffc2d0', tissue: '#fff0f2', spark: '#ffffff' }
@@ -103,6 +108,7 @@ const DAY: Partial<Record<SceneKey, Partial<Colours>>> = {
   about: { glow: '#f3d6ee' },
   faq: { glow: '#c8ecfb', deep: '#1f62c9' },
   portal: { glow: '#f0d8f2' },
+  ask: { glow: '#c8ecfb', deep: '#1f62c9' },
 }
 
 const TIERS: Record<Tier, { night: Partial<Colours>; day: Partial<Colours> }> = {
@@ -148,6 +154,7 @@ export function sceneForPath(path: string): SceneKey {
   if (path.startsWith('/how-it-works')) return 'how'
   if (path.startsWith('/about') || path.startsWith('/profile')) return 'about'
   if (path.startsWith('/faqs')) return 'faq'
+  if (path.startsWith('/assistant')) return 'ask'
   if (path.startsWith('/contact')) return 'contact'
   if (/^\/(library|docs|privacy|terms|design-system)/.test(path)) return 'reading'
   if (path.startsWith('/portal')) return 'portal'

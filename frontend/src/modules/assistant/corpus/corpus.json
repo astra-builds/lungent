@@ -1,0 +1,1723 @@
+{
+ "builtAt": "2026-12-06",
+ "sources": [
+  {
+   "id": "mp-lung-cancer",
+   "kind": "guideline",
+   "title": "Lung Cancer",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lungcancer.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-copd",
+   "kind": "guideline",
+   "title": "COPD",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/copd.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-asthma",
+   "kind": "guideline",
+   "title": "Asthma",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/asthma.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-tuberculosis",
+   "kind": "guideline",
+   "title": "Tuberculosis",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/tuberculosis.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-quitting-smoking",
+   "kind": "guideline",
+   "title": "Quitting Smoking",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/quittingsmoking.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-smoking",
+   "kind": "guideline",
+   "title": "Smoking",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/smoking.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-secondhand-smoke",
+   "kind": "guideline",
+   "title": "Secondhand Smoke",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/secondhandsmoke.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-radon",
+   "kind": "guideline",
+   "title": "Radon",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/radon.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-asbestos",
+   "kind": "guideline",
+   "title": "Asbestos",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/asbestos.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-pneumonia",
+   "kind": "guideline",
+   "title": "Pneumonia",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pneumonia.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-cough",
+   "kind": "guideline",
+   "title": "Cough",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cough.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-breathing-problems",
+   "kind": "guideline",
+   "title": "Breathing Problems",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/breathingproblems.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-pulmonary-rehabilitation",
+   "kind": "guideline",
+   "title": "Pulmonary Rehabilitation",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryrehabilitation.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-pulmonary-fibrosis",
+   "kind": "guideline",
+   "title": "Pulmonary Fibrosis",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryfibrosis.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-air-pollution",
+   "kind": "guideline",
+   "title": "Air Pollution",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/airpollution.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-indoor-air-pollution",
+   "kind": "guideline",
+   "title": "Indoor Air Pollution",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/indoorairpollution.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "mp-e-cigarettes",
+   "kind": "guideline",
+   "title": "E-Cigarettes",
+   "publisher": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/ecigarettes.html",
+   "licence": "Public domain (US National Library of Medicine health topic summary)",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nci-lung-cancer-screening",
+   "kind": "guideline",
+   "title": "Lung Cancer Screening",
+   "publisher": "National Cancer Institute",
+   "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+   "licence": "National Cancer Institute text, free to reuse with credit; adapted excerpts",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nci-lung-cancer-prevention",
+   "kind": "guideline",
+   "title": "Lung Cancer Prevention",
+   "publisher": "National Cancer Institute",
+   "url": "https://www.cancer.gov/types/lung/patient/lung-prevention-pdq",
+   "licence": "National Cancer Institute text, free to reuse with credit; adapted excerpts",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-symptoms-of-lung-cancer",
+   "kind": "guideline",
+   "title": "Symptoms of lung cancer",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/lung-cancer/symptoms/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-causes-of-lung-cancer",
+   "kind": "guideline",
+   "title": "Causes of lung cancer",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/lung-cancer/causes/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-coughing-up-blood",
+   "kind": "guideline",
+   "title": "Coughing up blood",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/coughing-up-blood/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-shortness-of-breath",
+   "kind": "guideline",
+   "title": "Shortness of breath",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-chest-pain",
+   "kind": "guideline",
+   "title": "Chest pain",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/symptoms/chest-pain/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-cough",
+   "kind": "guideline",
+   "title": "Cough",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/symptoms/cough/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-tuberculosis-tb",
+   "kind": "guideline",
+   "title": "Tuberculosis (TB)",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/tuberculosis-tb/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "kind": "guideline",
+   "title": "Chronic obstructive pulmonary disease (COPD)",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+   "licence": "Contains public sector information licensed under the Open Government Licence v3.0",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "uspstf-lung-cancer-screening-2021-recommendation",
+   "kind": "guideline",
+   "title": "Lung Cancer: Screening (2021 recommendation)",
+   "publisher": "US Preventive Services Task Force",
+   "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening",
+   "licence": "USPSTF recommendation, quoted with citation; no endorsement implied",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc9311401",
+   "kind": "review",
+   "title": "Low-dose computed tomography lung cancer screening: Clinical evidence and implementation research",
+   "publisher": "Journal of internal medicine, 2022",
+   "authors": "Lancaster HL, Heuvelmans MA, Oudkerk M",
+   "year": 2022,
+   "doi": "10.1111/joim.13480",
+   "url": "https://europepmc.org/article/PMC/PMC9311401",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc10486721",
+   "kind": "review",
+   "title": "Artificial Intelligence in Lung Cancer Screening: The Future Is Now",
+   "publisher": "Cancers, 2023",
+   "authors": "Cellina M, Cacioppa LM, Cè M, Chiarpenello V, Costa M, Vincenzo Z, Pais D, Bausano MV, Rossini N, Bruno A, Floridi C",
+   "year": 2023,
+   "doi": "10.3390/cancers15174344",
+   "url": "https://europepmc.org/article/PMC/PMC10486721",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc9448988",
+   "kind": "review",
+   "title": "Lung cancer in never smokers: Tumor immunology and challenges for immunotherapy",
+   "publisher": "Frontiers in immunology, 2022",
+   "authors": "de Alencar VTL, Figueiredo AB, Corassa M, Gollob KJ, Cordeiro de Lima VC",
+   "year": 2022,
+   "doi": "10.3389/fimmu.2022.984349",
+   "url": "https://europepmc.org/article/PMC/PMC9448988",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc9932279",
+   "kind": "review",
+   "title": "Genetic differences between smokers and never-smokers with lung cancer",
+   "publisher": "Frontiers in immunology, 2023",
+   "authors": "Kuśnierczyk P",
+   "year": 2023,
+   "doi": "10.3389/fimmu.2023.1063716",
+   "url": "https://europepmc.org/article/PMC/PMC9932279",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc12119916",
+   "kind": "review",
+   "title": "Particulate matter air pollution as a cause of lung cancer: epidemiological and experimental evidence",
+   "publisher": "British journal of cancer, 2025",
+   "authors": "Wang M, Kim RY, Kohonen-Corish MRJ, Chen H, Donovan C, Oliver BG",
+   "year": 2025,
+   "doi": "10.1038/s41416-025-02999-2",
+   "url": "https://europepmc.org/article/PMC/PMC12119916",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc7833364",
+   "kind": "review",
+   "title": "The Impact of Air Pollution Exposure on the MicroRNA Machinery and Lung Cancer Development",
+   "publisher": "Journal of personalized medicine, 2021",
+   "authors": "Sima M, Rossnerova A, Simova Z, Rossner P",
+   "year": 2021,
+   "doi": "10.3390/jpm11010060",
+   "url": "https://europepmc.org/article/PMC/PMC7833364",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc10239152",
+   "kind": "review",
+   "title": "Effectiveness of smoking cessation on the high-risk population of lung cancer with early screening: a systematic review and meta-analysis of randomized controlled trials until January 2022",
+   "publisher": "Archives of public health = Archives belges de sante publique, 2023",
+   "authors": "Huang S, Tang O, Zheng X, Li H, Wu Y, Yang L",
+   "year": 2023,
+   "doi": "10.1186/s13690-023-01111-5",
+   "url": "https://europepmc.org/article/PMC/PMC10239152",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc9264880",
+   "kind": "review",
+   "title": "Radon and Lung Cancer: Current Trends and Future Perspectives",
+   "publisher": "Cancers, 2022",
+   "authors": "Riudavets M, Garcia de Herreros M, Besse B, Mezquita L",
+   "year": 2022,
+   "doi": "10.3390/cancers14133142",
+   "url": "https://europepmc.org/article/PMC/PMC9264880",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc7139524",
+   "kind": "review",
+   "title": "Radon Biomonitoring and microRNA in Lung Cancer",
+   "publisher": "International journal of molecular sciences, 2020",
+   "authors": "Bersimbaev R, Pulliero A, Bulgakova O, Asia K, Aripova A, Izzotti A",
+   "year": 2020,
+   "doi": "10.3390/ijms21062154",
+   "url": "https://europepmc.org/article/PMC/PMC7139524",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc7564377",
+   "kind": "review",
+   "title": "Adverse health effects associated with household air pollution: a systematic review, meta-analysis, and burden estimation study",
+   "publisher": "The Lancet. Global health, 2020",
+   "authors": "Lee KK, Bing R, Kiang J, Bashir S, Spath N, Stelzle D, Mortimer K, Bularga A, Doudesis D, Joshi SS, Strachan F, Gumy S, Adair-Rohani H, Attia EF, Chung MH, Miller MR, Newby DE, Mills NL, McAllister DA, Shah ASV",
+   "year": 2020,
+   "doi": "10.1016/s2214-109x(20)30343-0",
+   "url": "https://europepmc.org/article/PMC/PMC7564377",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc6486605",
+   "kind": "review",
+   "title": "The health and social implications of household air pollution and respiratory diseases",
+   "publisher": "NPJ primary care respiratory medicine, 2019",
+   "authors": "Simkovich SM, Goodman D, Roa C, Crocker ME, Gianella GE, Kirenga BJ, Wise RA, Checkley W",
+   "year": 2019,
+   "doi": "10.1038/s41533-019-0126-x",
+   "url": "https://europepmc.org/article/PMC/PMC6486605",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc6627281",
+   "kind": "review",
+   "title": "Role of Diet in Chronic Obstructive Pulmonary Disease Prevention and Treatment",
+   "publisher": "Nutrients, 2019",
+   "authors": "Scoditti E, Massaro M, Garbarino S, Toraldo DM",
+   "year": 2019,
+   "doi": "10.3390/nu11061357",
+   "url": "https://europepmc.org/article/PMC/PMC6627281",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc11762775",
+   "kind": "review",
+   "title": "The Role of Nutrition and Nutritional Supplements in the Prevention and Treatment of Malnutrition in Chronic Obstructive Pulmonary Disease: Current Approaches in Nutrition Therapy",
+   "publisher": "Current nutrition reports, 2025",
+   "authors": "Tuna T, Samur G",
+   "year": 2025,
+   "doi": "10.1007/s13668-025-00613-8",
+   "url": "https://europepmc.org/article/PMC/PMC11762775",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc8836400",
+   "kind": "review",
+   "title": "Pulmonary Tuberculosis and Risk of Lung Cancer: A Systematic Review and Meta-Analysis",
+   "publisher": "Journal of clinical medicine, 2022",
+   "authors": "Hwang SY, Kim JY, Lee HS, Lee S, Kim D, Kim S, Hyun JH, Shin JI, Lee KH, Han SH, Song YG",
+   "year": 2022,
+   "doi": "10.3390/jcm11030765",
+   "url": "https://europepmc.org/article/PMC/PMC8836400",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc9078090",
+   "kind": "review",
+   "title": "The relationship between previous pulmonary tuberculosis and risk of lung cancer in the future",
+   "publisher": "Infectious agents and cancer, 2022",
+   "authors": "Qin Y, Chen Y, Chen J, Xu K, Xu F, Shi J",
+   "year": 2022,
+   "doi": "10.1186/s13027-022-00434-2",
+   "url": "https://europepmc.org/article/PMC/PMC9078090",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc8765243",
+   "kind": "review",
+   "title": "Effect of pulmonary rehabilitation in patients with chronic obstructive pulmonary disease: a systematic review and meta-analysis of randomized controlled trials",
+   "publisher": "Annals of medicine, 2022",
+   "authors": "Zhang H, Hu D, Xu Y, Wu L, Lou L",
+   "year": 2022,
+   "doi": "10.1080/07853890.2021.1999494",
+   "url": "https://europepmc.org/article/PMC/PMC8765243",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc8622005",
+   "kind": "review",
+   "title": "The Need for Expanding Pulmonary Rehabilitation Services",
+   "publisher": "Life (Basel, Switzerland), 2021",
+   "authors": "Lahham A, Holland AE",
+   "year": 2021,
+   "doi": "10.3390/life11111236",
+   "url": "https://europepmc.org/article/PMC/PMC8622005",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc7503605",
+   "kind": "review",
+   "title": "Impact of Air Pollution on Asthma Outcomes",
+   "publisher": "International journal of environmental research and public health, 2020",
+   "authors": "Tiotiu AI, Novakova P, Nedeva D, Chong-Neto HJ, Novakova S, Steiropoulos P, Kowal K",
+   "year": 2020,
+   "doi": "10.3390/ijerph17176212",
+   "url": "https://europepmc.org/article/PMC/PMC7503605",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc8053261",
+   "kind": "review",
+   "title": "The first 1000 days of life: traffic-related air pollution and development of wheezing and asthma in childhood. A systematic review of birth cohort studies",
+   "publisher": "Environmental health : a global access science source, 2021",
+   "authors": "Bettiol A, Gelain E, Milanesio E, Asta F, Rusconi F",
+   "year": 2021,
+   "doi": "10.1186/s12940-021-00728-9",
+   "url": "https://europepmc.org/article/PMC/PMC8053261",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc7950268",
+   "kind": "review",
+   "title": "Early diagnosis of lung cancer: which is the optimal choice?",
+   "publisher": "Aging, 2021",
+   "authors": "Ning J, Ge T, Jiang M, Jia K, Wang L, Li W, Chen B, Liu Y, Wang H, Zhao S, He Y",
+   "year": 2021,
+   "doi": "10.18632/aging.202504",
+   "url": "https://europepmc.org/article/PMC/PMC7950268",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc8085425",
+   "kind": "review",
+   "title": "The Role of Liquid Biopsy in Early Diagnosis of Lung Cancer",
+   "publisher": "Frontiers in oncology, 2021",
+   "authors": "Freitas C, Sousa C, Machado F, Serino M, Santos V, Cruz-Martins N, Teixeira A, Cunha A, Pereira T, Oliveira HP, Costa JL, Hespanhol V",
+   "year": 2021,
+   "doi": "10.3389/fonc.2021.634316",
+   "url": "https://europepmc.org/article/PMC/PMC8085425",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc6339015",
+   "kind": "review",
+   "title": "Effectiveness of Interventions to Reduce Exposure to Parental Secondhand Smoke at Home among Children in China: A Systematic Review",
+   "publisher": "International journal of environmental research and public health, 2019",
+   "authors": "Zhou YH, Mak YW, Ho GWK",
+   "year": 2019,
+   "doi": "10.3390/ijerph16010107",
+   "url": "https://europepmc.org/article/PMC/PMC6339015",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "id": "pmc6562041",
+   "kind": "review",
+   "title": "Secondhand Smoke Exposure During Pregnancy and Mothers' Subsequent Breastfeeding Outcomes: A Systematic Review and Meta-Analysis",
+   "publisher": "Scientific reports, 2019",
+   "authors": "Suzuki D, Wariki WMV, Suto M, Yamaji N, Takemoto Y, Rahman M, Ota E",
+   "year": 2019,
+   "doi": "10.1038/s41598-019-44786-z",
+   "url": "https://europepmc.org/article/PMC/PMC6562041",
+   "licence": "CC BY",
+   "retrieved": "2026-12-06"
+  }
+ ],
+ "chunks": [
+  {
+   "id": "mp-lung-cancer-1",
+   "sourceId": "mp-lung-cancer",
+   "section": "Lung Cancer",
+   "text": "Lung cancer is cancer that forms in tissues of the lung, usually in the cells that line the air passages. It is the leading cause of cancer death in both men and women. There are two main types: small cell lung cancer and non-small cell lung cancer. These two types grow differently and are treated differently. Non-small cell lung cancer is the more common type. Anyone can develop lung cancer, but certain factors raise your risk of getting it: Smoking. This is the most important risk factor for lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and about 8 out of 10 cases of lung cancer in women. The more years you smoke and the more cigarettes you smoke each day, the more your risk goes up. Your risk is also greater if you smoke a lot and drink alcohol every day or take beta carotene supplements. If you have quit smoking, your risk will be lower than if you had kept smoking. But you will still have a higher risk than people who never smoked."
+  },
+  {
+   "id": "mp-lung-cancer-2",
+   "sourceId": "mp-lung-cancer",
+   "section": "Lung Cancer",
+   "text": "Secondhand smoke, which is the combination of the smoke that comes from a cigarette and the smoke breathed out by a smoker. When you breathe in secondhand smoke, you are exposed to the same cancer-causing agents as smokers, although in smaller amounts. A family history of lung cancer. Being exposed to asbestos, arsenic, chromium, beryllium, nickel, soot, or tar in the workplace. Being exposed to radiation, for example from: Radiation therapy to the breast or chest; Radon in the home or workplace; Certain imaging tests such as CT scans; HIV infection. Your risk is higher if you have HIV. However, smoking rates are higher in people who have HIV, so it's not clear whether the increased risk is from the HIV infection or from smoking. Air pollution. Studies show that living in areas with higher levels of air pollution increases your risk of lung cancer. Lung cancer may not cause any signs or symptoms until the cancer is advanced. Sometimes the cancer is found during a chest x-ray done for another condition. The symptoms of lung cancer may include: Chest pain or discomfort;"
+  },
+  {
+   "id": "mp-lung-cancer-3",
+   "sourceId": "mp-lung-cancer",
+   "section": "Lung Cancer",
+   "text": "A cough that doesn't go away or gets worse over time; Coughing up blood; Trouble breathing; Wheezing; Hoarseness; Loss of appetite; Weight loss for no known reason; Feeling very tired; Trouble swallowing; Swelling in the face and/or veins in the neck; To find out if you have lung cancer, your health care provider: Will take your medical history, which includes asking about your symptoms; Will ask about your family history; Will do a physical exam; May order certain imaging tests, such as a chest x-ray or chest CT scan; May order lab tests, including tests of your blood and sputum; May do a procedure to take a biopsy of the lung; If you do have lung cancer, your provider will do other tests to find out if it has spread through the lungs, lymph nodes, and the rest of the body. This is called staging. Knowing the type and stage of lung cancer you have helps your provider decide what kind of treatment you need."
+  },
+  {
+   "id": "mp-lung-cancer-4",
+   "sourceId": "mp-lung-cancer",
+   "section": "Lung Cancer",
+   "text": "If you have small-cell lung cancer, your provider may also do genetic testing to look for certain gene changes (variants) in your cancer cells. The results of the testing may help guide treatment. For most patients with lung cancer, current treatments do not cure the cancer. Your treatment will depend on which type of lung cancer you have, how far it has spread, your overall health, and other factors. You may get more than one type of treatment. The treatments for small cell lung cancer may include: Surgery. Chemotherapy. Radiation therapy. Immunotherapy. Laser therapy, which uses a laser beam to kill cancer cells. Endoscopic stent placement. An endoscope is a thin, tube-like instrument used to look at tissues inside the body. It may be used to put in a device called a stent. The stent helps to open an airway that has been blocked by abnormal tissue. The treatments for non-small cell lung cancer may include: Surgery. Radiation therapy. Chemotherapy. Targeted therapy, which uses drugs or other substances that attack specific cancer cells with less harm to normal cells. Immunotherapy."
+  },
+  {
+   "id": "mp-lung-cancer-5",
+   "sourceId": "mp-lung-cancer",
+   "section": "Lung Cancer",
+   "text": "Laser therapy. Photodynamic therapy (PDT), which uses a medicine and a certain type of laser light to kill cancer cells. Cryosurgery, which uses an instrument to freeze and destroy abnormal tissue. Electrocautery, a treatment that uses a probe or needle heated by an electric current to destroy abnormal tissue. Avoiding the risk factors may help prevent lung cancer. For example, you can: Quit smoking. And if you don't smoke, don't start. Lower your exposure to hazardous substances at work. Lower your exposure to radon. Radon tests can show whether your home has high levels of radon. You can buy a test kit yourself or hire a professional to do the test. NIH: National Cancer Institute"
+  },
+  {
+   "id": "mp-copd-1",
+   "sourceId": "mp-copd",
+   "section": "COPD",
+   "text": "COPD (chronic obstructive pulmonary disease) is a group of lung diseases that make it hard to breathe and get worse over time. Normally, the airways and air sacs in your lungs are elastic or stretchy. When you breathe in, the airways bring air to the air sacs. The air sacs fill up with air, like a small balloon. When you breathe out, the air sacs deflate, and the air goes out. If you have COPD, less air flows in and out of your airways because of one or more problems: The airways and air sacs in your lungs become less elastic; The walls between many of the air sacs are destroyed; The walls of the airways become thick and inflamed; The airways make more mucus than usual and can become clogged; COPD includes two main types: Emphysema affects the air sacs in your lungs, as well as the walls between them. They become damaged and are less elastic. Chronic bronchitis, in which the lining of your airways is constantly irritated and inflamed. This causes the lining to swell and make mucus."
+  },
+  {
+   "id": "mp-copd-2",
+   "sourceId": "mp-copd",
+   "section": "COPD",
+   "text": "Most people with COPD have both emphysema and chronic bronchitis, but how severe each type is can be different from person to person. The cause of COPD is usually long-term exposure to irritants that damage your lungs and airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause COPD, especially if you inhale them. Exposure to other inhaled irritants can contribute to COPD. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace. Rarely, a genetic condition called alpha-1 antitrypsin deficiency can play a role in causing COPD. Certain factors make you more likely to develop COPD. These include: Smoking. This is the main risk factor. Up to 75% of people who have COPD smoke or used to smoke. Long-term exposure to other lung irritants, such as secondhand smoke, air pollution, and chemical fumes and dusts from the environment or workplace. Age. Most people who have COPD are at least 40 years old when their symptoms begin."
+  },
+  {
+   "id": "mp-copd-3",
+   "sourceId": "mp-copd",
+   "section": "COPD",
+   "text": "Genetics. This includes alpha-1 antitrypsin deficiency, which is a genetic condition. Also, smokers who get COPD are more likely to get it if they have a family history of COPD. Asthma. People who have asthma have more risk of developing COPD than people who don't have asthma. But most people with asthma will not get COPD. At first, you may have no symptoms or only mild symptoms. As the disease gets worse, your symptoms usually become more severe. They can include: Frequent coughing or a cough that produces a lot of mucus; Wheezing or a whistling or squeaky sound when you breathe; Shortness of breath, especially with physical activity; Tightness in your chest; Fatigue; Some people with COPD get frequent respiratory infections such as colds and the flu. In severe cases, COPD can cause weight loss, weakness in your lower muscles, and swelling in your ankles, feet, and legs. To find out if you have COPD, your health care provider may: Ask about your medical history, which includes asking about your symptoms; Ask about your family history;"
+  },
+  {
+   "id": "mp-copd-4",
+   "sourceId": "mp-copd",
+   "section": "COPD",
+   "text": "Ask if you have ever smoked or been exposed to secondhand smoke and other lung irritants; Order various tests, such as lung function tests, a chest x-ray, or a CT scan; Order blood tests, which may include an arterial blood gas test or an alpha-1 antitrypsin test; There is no cure for COPD. However, treatments can help with symptoms, slow the progress of the disease, and improve your ability to stay active. There are also treatments to prevent or treat complications of the disease. Treatments include: Lifestyle changes, such as: Quitting smoking if you are a smoker. This is the most important step you can take to treat COPD. Avoiding secondhand smoke and places where you might breathe in other lung irritants. Following an eating plan that meets your nutritional needs. Increasing your physical activity as your condition allows. Ask your provider about how much physical activity you can do. Physical activity can strengthen the muscles that help you breathe and improve your overall wellness. Medicines, such as:"
+  },
+  {
+   "id": "mp-copd-5",
+   "sourceId": "mp-copd",
+   "section": "COPD",
+   "text": "Bronchodilators, which relax the muscles around your airways. This helps open your airways and makes breathing easier. Most bronchodilators are taken through an inhaler. In more severe cases, the inhaler may also contain steroids to reduce inflammation. Vaccines for the flu and pneumococcal pneumonia, since people with COPD are at higher risk for serious problems from these diseases. Antibiotics if you get a bacterial lung infection. Biologics, which are a type of medicine made from living sources, such as cells, tissues, and proteins. A biologic medicine may reduce inflammation in certain types of COPD. Oxygen therapy, if you have severe COPD and low levels of oxygen in your blood. Oxygen therapy can help you breathe better. You may need extra oxygen all the time or only at certain times. Pulmonary rehabilitation, which is a program that helps improve the well-being of people who have chronic breathing problems. It may include: An exercise program; Disease management training; Nutritional counseling; Psychological counseling;"
+  },
+  {
+   "id": "mp-copd-6",
+   "sourceId": "mp-copd",
+   "section": "COPD",
+   "text": "Surgery, usually as a last resort for people who have severe symptoms that have not gotten better with medicines: For COPD that is mainly related to emphysema, there are surgeries that: Remove damaged lung tissue. Remove large air spaces (bullae) that can form when air sacs are destroyed. The bullae can interfere with breathing. For severe COPD, some people may need a lung transplant. If you have COPD, it's important to know when and where to get help for your symptoms. You should get emergency care if you have severe symptoms, such as trouble catching your breath or talking. Call your provider if your symptoms are getting worse or if you have signs of an infection, such as a fever. Since smoking causes most cases of COPD, the best way to prevent it is not to smoke. It's also important to try to avoid lung irritants such as secondhand smoke, air pollution, chemical fumes, and dusts. NIH: National Heart, Lung, and Blood Institute"
+  },
+  {
+   "id": "mp-asthma-1",
+   "sourceId": "mp-asthma",
+   "section": "Asthma",
+   "text": "Asthma is a chronic (long-term) lung disease. It affects your airways, the tubes that carry air in and out of your lungs. When you have asthma, your airways can become inflamed and narrowed. This can cause wheezing, coughing, and tightness in your chest. When these symptoms get worse than usual, it is called an asthma attack or flare-up. The exact cause of asthma is unknown. Genetics and your environment likely play a role in who gets asthma. An asthma attack can happen when you are exposed to an asthma trigger. An asthma trigger is something that can set off or worsen your asthma symptoms. Different triggers can cause different types of asthma: Allergic asthma is caused by allergens. Allergens are substances that cause an allergic reaction. They can include: Dust mites; Mold; Pets; Pollen from grass, trees, and weeds; Waste from pests such as cockroaches and mice; Nonallergic asthma is caused by triggers that are not allergens, such as: Breathing in cold air; Certain medicines; Household chemicals; Infections such as colds and the flu; Outdoor air pollution; Tobacco smoke;"
+  },
+  {
+   "id": "mp-asthma-2",
+   "sourceId": "mp-asthma",
+   "section": "Asthma",
+   "text": "Occupational asthma is caused by breathing in chemicals or industrial dusts at work; Exercise-induced asthma happens during physical exercise, especially when the air is dry; Asthma triggers may be different for each person and can change over time. Asthma affects people of all ages, but it often starts during childhood. Certain factors can raise your risk of having asthma: Being exposed to secondhand smoke when your mother is pregnant with you or when you are a small child. Being exposed to certain substances at work, such as chemical irritants or industrial dusts. Genetics and family history. You are more likely to have asthma if one of your parents has it, especially if it's your mother. Race or ethnicity. Black and African Americans and Puerto Ricans are at higher risk of asthma than people of other races or ethnicities. Having other diseases or conditions such as obesity and allergies. Often having viral respiratory infections as a young child. Sex. In children, asthma is more common in boys. In teens and adults, it is more common in women. The symptoms of asthma include:"
+  },
+  {
+   "id": "mp-asthma-3",
+   "sourceId": "mp-asthma",
+   "section": "Asthma",
+   "text": "Chest tightness; Coughing, especially at night or early morning; Shortness of breath; Wheezing, which causes a whistling sound when you breathe out; These symptoms can range from mild to severe. You may have them every day or only once in a while. When you are having an asthma attack, your symptoms get much worse. The attacks may come on gradually or suddenly. Sometimes they can be life-threatening. They are more common in people who have severe asthma. If you are having asthma attacks, you may need a change in your treatment. Your health care provider may use many tools to diagnose asthma: Physical exam. Medical history. Lung function tests, including spirometry, to test how well your lungs work. Tests to measure how your airways react to specific exposures. During this test, you inhale different concentrations of allergens or medicines that may tighten the muscles in your airways. Spirometry is done before and after the test. Peak expiratory flow (PEF) tests to measure how fast you can blow air out using maximum effort;"
+  },
+  {
+   "id": "mp-asthma-4",
+   "sourceId": "mp-asthma",
+   "section": "Asthma",
+   "text": "Fractional exhaled nitric oxide (FeNO) tests to measure levels of nitric oxide in your breath when you breathe out. High levels of nitric oxide may mean that your lungs are inflamed. Allergy skin or blood tests, if you have a history of allergies. These tests check which allergens cause a reaction from your immune system. If you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways."
+  },
+  {
+   "id": "mp-asthma-5",
+   "sourceId": "mp-asthma",
+   "section": "Asthma",
+   "text": "Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways. If you have a severe attack and the short-term relief medicines do not work, you will need emergency care. Your provider may adjust your treatment until asthma symptoms are controlled. Sometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider."
+  },
+  {
+   "id": "mp-tuberculosis-1",
+   "sourceId": "mp-tuberculosis",
+   "section": "Tuberculosis",
+   "text": "Tuberculosis (TB) is a bacterial disease that usually attacks the lungs. But it can also attack other parts of the body, including the kidneys, spine, and brain. Not everyone infected with TB bacteria (germs) becomes sick. So, there are two types of TB conditions: Inactive (latent) TB infection, where the TB germs live in your body but don't make you sick. TB disease (active TB) where you get sick from the TB germs. TB disease can almost always be cured with antibiotics. But if it's not treated properly, it can be fatal. TB is found in the U.S., but it is more common in certain other countries. TB is caused by bacteria (germs) called Mycobacterium tuberculosis. The germs spread from person to person through the air. People who have TB disease in their throat or lungs spread the germs in the air when they cough, sneeze, talk, or sing. If you breathe in the air that has the germs, you can get TB. TB is not spread by touching, kissing, or sharing food or dishes. You're more likely to catch TB from people you live or work with than from people you see for shorter amounts of time."
+  },
+  {
+   "id": "mp-tuberculosis-2",
+   "sourceId": "mp-tuberculosis",
+   "section": "Tuberculosis",
+   "text": "Anyone who is near a person with TB disease can get infected with the germs. You are more likely to be near someone with TB disease if you: Were born in or often travel to countries where TB disease is common; Are a health care worker; Work or live in a place where TB is more common, such as shelters for people without homes, jails, and nursing homes; Certain people are more likely to get sick with TB disease after they get infected. They include people who: Have HIV; Became infected with TB in the last 2 years; Have other diseases, such as diabetes, that make it hard for your body to fight TB germs; Have alcohol use disorder (AUD) or inject illegal drugs; Were not treated correctly for TB in the past; Are under age 5; Are an older adult; Take medicines that weaken the immune system, such as medicines taken after an organ transplant, steroids, and specialized treatments for certain autoimmune diseases; Most people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: Don't have symptoms;"
+  },
+  {
+   "id": "mp-tuberculosis-3",
+   "sourceId": "mp-tuberculosis",
+   "section": "Tuberculosis",
+   "text": "Can't spread TB to others; Could get sick with active TB disease in the future if your immune system becomes weak for another reason; Need to take medicine to prevent getting sick with active TB disease in the future; If you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs. With TB disease, your symptoms will depend on where the TB is growing in your body: General symptoms may include: Chills and fever; Night sweats (heavy sweating during sleep); Losing weight without trying; Loss of appetite; Weakness or fatigue; Symptoms from TB disease in your lungs may include: A cough that lasts longer than 3 weeks; Coughing up blood or sputum (a thick mucus from the lungs); Chest pain;"
+  },
+  {
+   "id": "mp-tuberculosis-4",
+   "sourceId": "mp-tuberculosis",
+   "section": "Tuberculosis",
+   "text": "Your health care provider or your local health department can test you to find out if you have TB germs in your body. They will give you either a TB skin or blood test. If your test shows that you have TB germs, you'll need to have other tests to see if the germs are actively growing: Tests for TB disease in the lungs usually include testing samples of your sputum and having chest x-rays. Tests for TB disease in other parts of your body may include tests of urine and tissue samples. You may need a TB test if you have symptoms of TB disease or if you are at high risk because you are more likely to be near someone with TB disease. People who have HIV also need to get tested for TB. HIV weakens your immune system. So if you have both HIV and inactive TB, the TB can quickly become active TB disease. You will need treatment for the inactive TB as soon as possible to prevent active TB disease."
+  },
+  {
+   "id": "mp-tuberculosis-5",
+   "sourceId": "mp-tuberculosis",
+   "section": "Tuberculosis",
+   "text": "The treatment for both inactive TB infection and TB disease is antibiotics. To make sure you get rid of all the TB germs in your body, it's very important to follow the directions for taking your medicine. If you don't follow the directions, the TB germs in your body could change and become antibiotic resistant. That means the medicine may stop working and your TB may become hard to cure. For inactive TB infections, you need to take medicines for three, four, six, or nine months, depending on the treatment plan. Treatment helps make sure you don't get TB disease in the future. For active TB disease, you usually need to take medicines for four, six, or nine months, depending on the treatment plan. Treatment will almost always cure you if you take your pills the right way. For TB disease in your lungs or throat, you'll need to stay home for a few weeks, so you don't spread disease to other people. You can protect the people you live with by: Covering your nose and mouth. Opening windows when possible. Not getting too close to them."
+  },
+  {
+   "id": "mp-tuberculosis-6",
+   "sourceId": "mp-tuberculosis",
+   "section": "Tuberculosis",
+   "text": "For drug-resistant TB disease, which means that the TB germs are resistant to certain TB medicines, you will need to take special medicines. Treatment may take a long time, sometimes months or years. The medicines can cause side effects. Your provider will closely monitor your treatment to make sure the medicines are working. By following medical advice for TB testing and treatment, you can keep yourself healthy and help stop the spread of TB. Centers for Disease Control and Prevention"
+  },
+  {
+   "id": "mp-quitting-smoking-1",
+   "sourceId": "mp-quitting-smoking",
+   "section": "Quitting Smoking",
+   "text": "Quitting smoking is important for your health. Besides being the leading cause of cancer in the United States, smoking tobacco harms most organs of your body and causes many other health problems. Tobacco smoke contains many chemicals and can even be harmful even if you don't smoke. Exposure to secondhand smoke can increase the risk of cancer and other diseases. If you're pregnant, it can harm your fetus. It can be difficult to quit smoking. That's because smoking also causes addiction to nicotine, a stimulant drug in tobacco. Nicotine addiction makes it harder to stop, but quitting smoking can improve the quality and length of your life. Tobacco use is the most common preventable cause of death. The more years you smoke and the more cigarettes you smoke each day, the higher your risk. Quitting smoking can help reduce your risk of health problems as well as improve the quality of your life. Some initial benefits of quitting include: Lower heart rate and blood pressure; Less carbon monoxide in the blood (carbon monoxide reduces the blood's ability to carry oxygen); Better circulation;"
+  },
+  {
+   "id": "mp-quitting-smoking-2",
+   "sourceId": "mp-quitting-smoking",
+   "section": "Quitting Smoking",
+   "text": "Less coughing and wheezing; Sense of smell and taste return; In the long term, quitting tobacco can help you live a longer life. Your risk of getting cancer decreases with each year you stay smoke-free. There are many ways to quit smoking. Common methods used to help quit smoking include: Counseling with a health care provider about your smoking habits, readiness to quit, and setting a quit date. Smoking aids such as nicotine replacement products or medicines to help reduce nicotine addiction. These may not be right for you if you are pregnant, breastfeeding, a teenager, or if you have certain medical issues or take certain medicines. Smoking reduction by slowly reducing the number of cigarettes per day, or stopping smoking altogether, often called \"cold turkey.\"; You may need to try different things, but a mixture of counseling and quit-smoking medicine has been shown to be the best method."
+  },
+  {
+   "id": "mp-quitting-smoking-3",
+   "sourceId": "mp-quitting-smoking",
+   "section": "Quitting Smoking",
+   "text": "Some people think that switching to e-cigarettes can help to quit smoking, but that has not been proven. These battery-operated smoking devices look like cigarettes but work differently. Using an e-cigarette is called vaping. Researchers still have a lot to learn about the health effects of using e-cigarettes. When you stop or cut back on smoking, you may have short-term effects such as irritability, anxiety, moodiness, weight gain, or trouble sleeping. These are called withdrawal symptoms. You can work with your provider to help reduce these symptoms and find the best way for you to quit. NIH: National Cancer Institute"
+  },
+  {
+   "id": "mp-smoking-1",
+   "sourceId": "mp-smoking",
+   "section": "Smoking",
+   "text": "There's no way around it; smoking is bad for your health. It harms nearly every organ of the body, even some that you would not expect. Cigarette smoking causes many cancers and other health problems. It is also the cause of nearly one in five deaths in the United States. Some of the many health problems that smoking can cause include: Cancers. Smoking is the most common cause of lung and oral cancers. But it can also cause cancer in many other parts of your body, such as in your larynx (voice box), esophagus, throat, bladder, kidney, liver, stomach, pancreas, colon and rectum, and cervix. It can also cause acute myeloid leukemia (AML). Lung diseases. Smoking is the most common cause of COPD. It can also worsen asthma and raise your risk of pneumonia. Cardiovascular diseases. Smoking can damage your blood vessels and make them thicken and grow narrower. This makes your heart beat faster and raises your blood pressure. Smoking also increases your risk of blood clots and stroke. Vision problems. Smoking can raise your risk of cataracts and cause macular degeneration (AMD)."
+  },
+  {
+   "id": "mp-smoking-2",
+   "sourceId": "mp-smoking",
+   "section": "Smoking",
+   "text": "You have a greater chance of certain pregnancy problems if you smoke while pregnant. Your baby is also at higher risk of dying of sudden infant death syndrome (SIDS). Smoking also causes addiction to nicotine, a stimulant drug that is in tobacco. Nicotine addiction makes it much harder for people to quit smoking. Your smoke is also bad for other people. If they breathe in your secondhand smoke, they can get many of the same problems as smokers do. These problems can include heart disease and lung cancer. Children exposed to secondhand smoke have a higher risk of ear infections, colds, pneumonia, bronchitis, and more severe asthma. If you breathe secondhand smoke while pregnant, you're more likely to have preterm labor and a baby with low birth weight. Besides cigarettes, there are several other forms of tobacco. Some people smoke tobacco in cigars and water pipes (hookahs). These forms of tobacco also contain harmful chemicals and nicotine. Some cigars contain as much tobacco as an entire pack of cigarettes."
+  },
+  {
+   "id": "mp-smoking-3",
+   "sourceId": "mp-smoking",
+   "section": "Smoking",
+   "text": "E-cigarettes often look like cigarettes, but they work differently. They are battery-operated smoking devices. Using an e-cigarette is called vaping. Researchers still have a lot to learn about the health effects of using e-cigarettes. We do know that they contain nicotine, which is highly addictive and a health danger to you and your fetus if you are pregnant, children, and teens. And e-cigarettes also expose non- smokers to secondhand aerosols (rather than secondhand smoke), which contain harmful chemicals. Smokeless tobacco, such as chewing tobacco and snuff, is also bad for your health. Smokeless tobacco can cause certain cancers, including oral cancer. It also increases your risk of getting heart disease, gum disease, and oral lesions. Remember, there is no safe level of tobacco use. Smoking even just one cigarette per day over a lifetime can cause smoking -related cancers and premature death. Quitting smoking can reduce your risk of health problems and add years to your life. The earlier you quit, the greater the benefit. Some immediate benefits of quitting include:"
+  },
+  {
+   "id": "mp-smoking-4",
+   "sourceId": "mp-smoking",
+   "section": "Smoking",
+   "text": "Lower heart rate and blood pressure; Less carbon monoxide in the blood (carbon monoxide reduces the blood's ability to carry oxygen); Better circulation; Less coughing and wheezing; Quitting smoking can be challenging, but it is so important for your health. Contact your health care provider if you need help quitting."
+  },
+  {
+   "id": "mp-secondhand-smoke-1",
+   "sourceId": "mp-secondhand-smoke",
+   "section": "Secondhand Smoke",
+   "text": "Secondhand smoke is a mixture of the smoke that comes from the burning end of a cigarette, cigar, or pipe, and the smoke breathed out by the smoker. It contains more than 7,000 chemicals. Hundreds of those chemicals are toxic and about 70 can cause cancer. Health effects of secondhand smoke include: Ear infections in children; More frequent and severe asthma attacks in children; Heart disease and lung cancer in adults who have never smoked; There is no safe amount of secondhand smoke. Even low levels of it can be harmful. The only way to fully protect nonsmokers from secondhand smoke is not to allow smoking indoors. Centers for Disease Control and Prevention"
+  },
+  {
+   "id": "mp-radon-1",
+   "sourceId": "mp-radon",
+   "section": "Radon",
+   "text": "Radon is a naturally occurring radioactive gas. It is invisible and has no odor or taste. It comes from the normal decay of uranium and thorium. These are two chemical elements that can be found in soil, rock, and groundwater. Radon breaks down quickly, giving off radioactive particles. Over time, breathing in high levels of these particles can cause lung cancer. Outdoors, there are low levels of radon in the air. But radon can also be indoors. It can enter homes and buildings through cracks in the floors, walls, or foundations. Certain building materials can give off radon. And sometimes radon gets inside through well water. Radon levels can be higher in homes and buildings that are well insulated, tightly sealed, and/or built on soil that has a lot of uranium and thorium. Basements and first floors usually have the highest radon levels because they are closer to the ground."
+  },
+  {
+   "id": "mp-radon-2",
+   "sourceId": "mp-radon",
+   "section": "Radon",
+   "text": "When you breathe in radon, its radioactive decay products can get trapped in your lungs. They can damage the cells that line your lungs. Over time, it can lead to lung cancer. It may take years before this happens. Radon is the second leading cause of lung cancer deaths after cigarette smoking. If you smoke and are exposed to radon, your risk of lung cancer is much higher than if you did not smoke. Most radon -related cancer deaths happen in smokers. Testing is the only way to know if there are high levels of radon in your home. You should test your home's radon levels: If it's never been tested or the radon levels are unknown; When preparing to buy or sell your house; Before and after any renovations, especially after making any repairs to reduce radon levels; Before making any lifestyle changes in the home that would cause someone to spend more time in the basement or lower level (such as converting a basement to a bedroom);"
+  },
+  {
+   "id": "mp-radon-3",
+   "sourceId": "mp-radon",
+   "section": "Radon",
+   "text": "Testing is fairly inexpensive and easy to do. You can buy a test kit at most hardware stores or hire someone to do a test. It's a good idea to first contact a state or local radon official for advice. They can explain the differences between testing devices and recommend the most appropriate test for your needs. They can also give you a list of qualified radon testers. There are both long- and short-term test kits: Short-term kits measure radon for 2-90 days for quick results; Long-term kits measure radon in your home for over 90 days; Radon levels can vary from day to day and month to month. So a long-term test will give a better estimate of your average radon level. If the testing shows that you have an unsafe level of radon in your home, you can have a radon reduction system installed. It can bring the amount of radon down to a safe level. The cost of the system will depend on the size and design of your home. You can also take some other steps to reduce radon levels in your home:"
+  },
+  {
+   "id": "mp-radon-4",
+   "sourceId": "mp-radon",
+   "section": "Radon",
+   "text": "Increase air flow in your house by opening windows and using fans and vents to circulate air. But this will only temporarily reduce the radon levels. Seal cracks in floors and walls with plaster, caulk, or other materials designed for this purpose. After any fixes, monitor the radon levels to make sure that they are lower."
+  },
+  {
+   "id": "mp-asbestos-1",
+   "sourceId": "mp-asbestos",
+   "section": "Asbestos",
+   "text": "Asbestos is the name of a group of minerals with long, thin fibers. It was once used widely as insulation. It also occurs in the environment. Asbestos fibers are so small you can't see them. If you disturb asbestos, the fibers can float in the air. This makes them easy to inhale, and some may become lodged in the lungs. If you breathe in high levels of asbestos over a long period of time, the fibers can build up in the lungs. This causes scarring and inflammation, and can affect breathing. Eventually it can lead to diseases such as: Asbestosis, or scarring of the lungs that makes it hard to breathe; Mesothelioma, a rare cancer that affects the lining of the lungs or abdomen; Lung cancer; Lung diseases associated with asbestos usually develop over many years. People who become ill from asbestos are usually exposed on the job over long periods of time. Smoking cigarettes increases the risk. Agency for Toxic Substances and Disease Registry"
+  },
+  {
+   "id": "mp-pneumonia-1",
+   "sourceId": "mp-pneumonia",
+   "section": "Pneumonia",
+   "text": "Pneumonia is an infection in one or both of the lungs. It causes the air sacs of the lungs to fill up with fluid or pus. It can range from mild to severe, depending on the type of germ causing the infection, your age, and your overall health. Bacterial, viral, and fungal infections can cause pneumonia. Bacteria are the most common cause. Bacterial pneumonia can occur on its own. It can also develop after you've had certain viral infections such as a cold or the flu. Several different types of bacteria can cause pneumonia, including: Streptococcus pneumoniae; Legionella pneumophila; this pneumonia is often called Legionnaires' disease; Mycoplasma pneumoniae; Chlamydia pneumoniae; Haemophilus influenzae; Viruses that infect the respiratory tract may cause pneumonia. Viral pneumonia is often mild and goes away on its own within a few weeks. But sometimes it is serious enough that you need to get treatment in a hospital. If you have viral pneumonia, you are at risk of also getting bacterial pneumonia. The different viruses that can cause pneumonia include:"
+  },
+  {
+   "id": "mp-pneumonia-2",
+   "sourceId": "mp-pneumonia",
+   "section": "Pneumonia",
+   "text": "Respiratory syncytial virus (RSV); Some common cold and flu viruses; SARS-CoV-2, the virus that causes COVID-19; Fungal pneumonia is more common in people who have chronic health problems or weakened immune systems. Some of the types include: Pneumocystis pneumonia (PCP); Coccidioidomycosis, which causes valley fever; Histoplasmosis; Cryptococcus; Anyone can get pneumonia, but certain factors can increase your risk: Age; the risk is higher for children who are age 2 and under and adults age 65 and older; Exposure to certain chemicals, pollutants, or toxic fumes; Lifestyle habits, such as smoking, heavy alcohol use, and malnourishment; Being in a hospital, especially if you are in the ICU. Being sedated and/or on a ventilator raises the risk even more. Having a lung disease; Having a weakened immune system; Have trouble coughing or swallowing, from a stroke or other condition; Recently being sick with a cold or the flu; The symptoms of pneumonia can range from mild to severe and include: Fever; Chills; Cough, usually with phlegm (a slimy substance from deep in your lungs);"
+  },
+  {
+   "id": "mp-pneumonia-3",
+   "sourceId": "mp-pneumonia",
+   "section": "Pneumonia",
+   "text": "Shortness of breath; Chest pain when you breathe or cough; Nausea and/or vomiting; Diarrhea; The symptoms can vary for different groups. Newborns and infants may not show any signs of the infection. Others may vomit and have a fever and cough. They might seem sick, with no energy, or be restless. Older adults and people who have serious illnesses or weak immune systems may have fewer and milder symptoms. They may even have a lower than normal temperature. Older adults who have pneumonia sometimes have sudden changes in mental awareness. Sometimes pneumonia can cause serious complications such as: Bacteremia, which happens when the bacteria move into the bloodstream. It is serious and can lead to septic shock. Lung abscesses, which are collections of pus in cavities of the lungs; Pleural disorders, which are conditions that affect the pleura. The pleura is the tissue that covers the outside of the lungs and lines the inside of your chest cavity. Kidney failure; Respiratory failure;"
+  },
+  {
+   "id": "mp-pneumonia-4",
+   "sourceId": "mp-pneumonia",
+   "section": "Pneumonia",
+   "text": "Sometimes pneumonia can be hard to diagnose. This is because it can cause some of the same symptoms as a cold or the flu. It may take time for you to realize that you have a more serious condition. Your health care provider may use many tools to make a diagnosis: A medical history, which includes asking about your symptoms; A physical exam, including listening to your lungs with a stethoscope; Various tests, such as; A chest x-ray; Blood tests such as a complete blood count (CBC) to see if your immune system is actively fighting an infection; A Blood culture to find out whether you have a bacterial infection that has spread to your bloodstream; If you are in the hospital, have serious symptoms, are older, or have other health problems, you may also have more tests, such as: Sputum test, which checks for bacteria in a sample of your sputum (spit) or phlegm (slimy substance from deep in your lungs). Chest CT scan to see how much of your lungs is affected. It may also show if you have complications such as lung abscesses or pleural effusions."
+  },
+  {
+   "id": "mp-pneumonia-5",
+   "sourceId": "mp-pneumonia",
+   "section": "Pneumonia",
+   "text": "Pleural fluid culture, which checks for bacteria in a fluid sample that was taken from the pleural space; Pulse oximetry or blood oxygen level test, to check how much oxygen is in your blood; Bronchoscopy, a procedure used to look inside your lungs' airways; Treatment for pneumonia depends on the type of pneumonia, which germ is causing it, and how severe it is: Antibiotics treat bacterial pneumonia and some types of fungal pneumonia. They do not work for viral pneumonia. In some cases, your provider may prescribe antiviral medicines for viral pneumonia; Antifungal medicines treat other types of fungal pneumonia; You may need to be treated in a hospital if your symptoms are severe or if you are at risk for complications. While there, you may get additional treatments. For example, if your blood oxygen level is low, you may receive oxygen therapy. It may take time to recover from pneumonia. Some people feel better within a week. For other people, it can take a month or more."
+  },
+  {
+   "id": "mp-pneumonia-6",
+   "sourceId": "mp-pneumonia",
+   "section": "Pneumonia",
+   "text": "Vaccines can help prevent pneumonia caused by pneumococcal bacteria or the flu virus. Having good hygiene, not smoking, and having a healthy lifestyle may also help prevent pneumonia. NIH: National Heart, Lung, and Blood Institute"
+  },
+  {
+   "id": "mp-cough-1",
+   "sourceId": "mp-cough",
+   "section": "Cough",
+   "text": "Coughing is a reflex that keeps your throat and airways clear. Although it can be annoying, coughing helps your body heal or protect itself. Coughs can be either acute or chronic. Acute coughs begin suddenly and usually last no more than 2 to 3 weeks. Acute coughs are the kind you most often get with a cold, flu, or acute bronchitis. Chronic coughs last longer than 2 to 3 weeks. Causes of chronic cough include: Chronic bronchitis; Asthma; Allergies; COPD (chronic obstructive pulmonary disease); GERD (gastroesophageal reflux disease); Smoking; Throat disorders, such as croup in young children; Some medicines; Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines. Children under four should not have cough medicine. For children over four, use caution and read labels carefully."
+  },
+  {
+   "id": "mp-breathing-problems-1",
+   "sourceId": "mp-breathing-problems",
+   "section": "Breathing Problems",
+   "text": "When you're short of breath, it's hard or uncomfortable for you to take in the oxygen your body needs. You may feel as if you're not getting enough air. Sometimes you can have mild breathing problems because of a stuffy nose or intense exercise. But shortness of breath can also be a sign of a serious disease. Many conditions can make you feel short of breath: Lung conditions such as asthma, emphysema, or pneumonia; Problems with your trachea or bronchi, which are part of your airway system; Heart disease, which can make you feel breathless if your heart cannot pump enough blood to supply oxygen to your body; Anxiety and panic attacks; Allergies; If you often have trouble breathing, it is important to find out the cause."
+  },
+  {
+   "id": "mp-pulmonary-rehabilitation-1",
+   "sourceId": "mp-pulmonary-rehabilitation",
+   "section": "Pulmonary Rehabilitation",
+   "text": "Pulmonary rehabilitation, also known as pulmonary rehab or PR, is a program for people who have chronic (ongoing) breathing problems. It can help improve your ability to function and quality of life. PR does not replace your medical treatment. Instead, you use them together. PR is often an outpatient program that you do in a hospital or clinic. Some people have PR in their homes. You work with a team of health care providers to find ways to lessen your symptoms, increase your ability to exercise, and make it easier to do your daily activities. Your health care provider may recommend pulmonary rehabilitation (PR) if you have a chronic lung disease or another condition that makes it hard for you to breathe and limits your activities. For example, PR may help you if you: Have COPD (chronic obstructive pulmonary disease). The two main types are emphysema and chronic bronchitis. In COPD, your airways (tubes that carry air in and out of your lungs) are partially blocked. This makes it hard to get air in and out."
+  },
+  {
+   "id": "mp-pulmonary-rehabilitation-2",
+   "sourceId": "mp-pulmonary-rehabilitation",
+   "section": "Pulmonary Rehabilitation",
+   "text": "Have an interstitial lung disease such as sarcoidosis and pulmonary fibrosis. These diseases cause scarring of the lungs over time. This makes it hard to get enough oxygen. Have cystic fibrosis (CF). CF is an inherited disease that causes thick, sticky mucus to collect in the lungs and block the airways. Need lung surgery. You may have PR before and after lung surgery to help you prepare for and recover from the surgery. Have a muscle-wasting disorder that affects the muscles used for breathing. An example is muscular dystrophy. PR works best if you start it before your disease is severe. However, even people who have advanced lung disease can benefit from PR. When you first start pulmonary rehabilitation (PR), your team of health care providers will want to learn more about your health. You will have lung function, exercise, and possibly blood tests. Your team will go over your medical history and current treatments. They may check on your mental health and ask about your diet. Then they will work together to create a plan that is right for you. It may include:"
+  },
+  {
+   "id": "mp-pulmonary-rehabilitation-3",
+   "sourceId": "mp-pulmonary-rehabilitation",
+   "section": "Pulmonary Rehabilitation",
+   "text": "Exercise training. Your team will come up with an exercise plan to improve your endurance and muscle strength. You will likely have exercises for both your arms and legs. You might use a treadmill, stationary bike, or weights. You may need to start slowly and increase your exercise as you get stronger. Nutritional counseling. Being either overweight or underweight can affect your breathing. A nutritious eating plan can help you work towards a healthy weight. Education about your disease and how to manage it. This includes learning how to avoid situations that make your symptoms worse, how to avoid infections, and how/when to take your medicines. Techniques you can use to save your energy. Your team may teach you easier ways to do daily tasks. For example, you may learn ways to avoid reaching, lifting, or bending. Those movements make it harder to breathe, since they use up energy and make you tighten your abdominal muscles. You may also learn how to better deal with stress, since stress can also take up energy and affect your breathing."
+  },
+  {
+   "id": "mp-pulmonary-rehabilitation-4",
+   "sourceId": "mp-pulmonary-rehabilitation",
+   "section": "Pulmonary Rehabilitation",
+   "text": "Breathing strategies. You will learn techniques to improve your breathing. These techniques may increase your oxygen levels, decrease how often you take breaths, and keep your airways open longer. Psychological counseling and/or group support. It can feel scary to have trouble breathing. If you have a chronic lung disease, you are more likely to have depression, anxiety, or other emotional problems. Many PR programs include counseling and/or support groups. If not, your PR team may be able to refer you to an organization that offers them. NIH: National Heart, Lung, and Blood Institute"
+  },
+  {
+   "id": "mp-pulmonary-fibrosis-1",
+   "sourceId": "mp-pulmonary-fibrosis",
+   "section": "Pulmonary Fibrosis",
+   "text": "Pulmonary fibrosis is a condition in which the tissue deep in your lungs becomes scarred over time. This tissue gets thick and stiff. That makes it hard for you to catch your breath, and your blood may not get enough oxygen. Causes of pulmonary fibrosis include environmental pollutants, some medicines, some connective tissue diseases, and interstitial lung disease. Interstitial lung disease is the name for a large group of diseases that inflame or scar the lungs. In most cases, the cause cannot be found. This is called idiopathic pulmonary fibrosis. Symptoms include: Shortness of breath; A dry, hacking cough that doesn't get better; Fatigue; Weight loss for no known reason; Aching muscles and joints; Clubbing, which is the widening and rounding of the tips of the fingers or toes; Your doctor may use your medical history, imaging tests, a biopsy, and lung function tests to diagnose pulmonary fibrosis. There is no cure. Treatments can help with symptoms and improve your quality of life. They include medicines, oxygen therapy, pulmonary rehabilitation, or a lung transplant."
+  },
+  {
+   "id": "mp-air-pollution-1",
+   "sourceId": "mp-air-pollution",
+   "section": "Air Pollution",
+   "text": "Air pollution is a mixture of solid particles and gases in the air. Car emissions, chemicals from factories, dust, pollen and mold spores may be suspended as particles. Ozone, a gas, is a major part of air pollution in cities. When ozone forms air pollution, it's also called smog. Some air pollutants are poisonous. Inhaling them can increase the chance you'll have health problems. People with heart or lung disease, older adults and children are at greater risk from air pollution. Air pollution isn't just outside - the air inside buildings can also be polluted and affect your health. Environmental Protection Agency"
+  },
+  {
+   "id": "mp-indoor-air-pollution-1",
+   "sourceId": "mp-indoor-air-pollution",
+   "section": "Indoor Air Pollution",
+   "text": "We usually think of air pollution as being outdoors, but the air in your house or office could also be polluted. Sources of indoor pollution include: Mold and pollen; Tobacco smoke; Household products and pesticides; Gases such as radon and carbon monoxide; Materials used in the building such as asbestos, formaldehyde and lead; Sometimes a group of people have symptoms that seem to be linked to time spent in a certain building. There may be a specific cause, such as Legionnaire's disease. Sometimes the cause of the illness cannot be found. This is known as sick building syndrome. Usually indoor air quality problems only cause discomfort. Most people feel better as soon as they remove the source of the pollution. However, some pollutants can cause diseases that show up much later, such as respiratory diseases or cancer. Making sure that your building is well-ventilated and getting rid of pollutants can improve the quality of your indoor air. Environmental Protection Agency"
+  },
+  {
+   "id": "mp-e-cigarettes-1",
+   "sourceId": "mp-e-cigarettes",
+   "section": "E-Cigarettes",
+   "text": "E-cigarettes, or electronic cigarettes, are battery-operated devices that heat a liquid and turn it into an aerosol you breathe in. An aerosol is a mist of tiny particles. Using an e-cigarette is called vaping. E-cigarettes are also called vapes, vape pens, and mods. Some e-cigarettes look like regular cigarettes, cigars, or pipes. Others look like pens, USB flash drives, or other everyday items. Many are disposable. Others use pods or cartridges that you replace or refill. Most e-cigarettes have: A pod, cartridge, or tank that holds the liquid; A heating element; A battery; A mouthpiece; When you puff, the battery powers the heating element, which heats the liquid. The liquid usually contains nicotine, flavorings, and other chemicals. Some people also use e-cigarettes to vape THC (the main chemical in cannabis), or other drugs. Researchers still have a lot to learn about the short- and long-term health effects of using e-cigarettes. We do know that: Most e-cigarettes contain nicotine, which is highly addictive."
+  },
+  {
+   "id": "mp-e-cigarettes-2",
+   "sourceId": "mp-e-cigarettes",
+   "section": "E-Cigarettes",
+   "text": "Nicotine can harm the developing brains of children, teens, and young adults. It can also harm your fetus if you arepregnant. The aerosol can contain harmful chemicals. People nearby can breathe in these chemicals as secondhand aerosol. Vaping may make breathing problems such as asthma and bronchitis worse. Vaping products that contain THC have been linked to serious lung injuries. The liquid can cause nicotine poisoning if someone swallows it, breathes it in, or gets it on their skin or in their eyes. Young children are most at risk. Keep e-liquids out of their reach. If someone swallows e-liquid, call your local poison control center at 1-800-222-1222 right away. Faulty batteries in e-cigarettes can cause fires and explosions that lead to burns and other injuries. Easy access and flavored e-liquids make e-cigarettes appealing to teens. Some teens don't realize that the pods contain nicotine; they think the pods contain only flavoring. Teens who vape are also more likely to start using other tobacco products, including cigarettes."
+  },
+  {
+   "id": "mp-e-cigarettes-3",
+   "sourceId": "mp-e-cigarettes",
+   "section": "E-Cigarettes",
+   "text": "Quitting smoking or vaping can be difficult because nicotine is highly addictive. Some people think e-cigarettes are safer than cigarettes and can help them quit smoking. But many adults who vape continue to smoke cigarettes. Smoking even a few cigarettes a day is harmful. If you try to quit, you may have nicotine withdrawal symptoms such as irritability, anxiety, moodiness, increased appetite, or trouble sleeping. You may need to try more than one way to quit. Counseling, nicotine replacement products, and medicines that don't contain nicotine may help. Talk to your health care provider about ways to quit smoking or vaping. NIH: National Institute on Drug Abuse"
+  },
+  {
+   "id": "nci-lung-cancer-screening-1",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "What Is Screening?",
+   "text": "Screening is looking for cancer before a person has any symptoms. This can help find cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat. By the time symptoms appear, cancer may have begun to spread. Scientists are trying to better understand which people are more likely to get certain types of cancer. They also study the things we do and the things around us to see if they cause cancer. This information helps doctors recommend who should be screened for cancer, which screening tests should be used, and how often the tests should be done. It is important to remember that your doctor does not necessarily think you have cancer if he or she suggests a screening test. Screening tests are given when you have no cancer symptoms. If a screening test result is abnormal, you may need to have more tests done to find out if you have cancer. These are called diagnostic tests."
+  },
+  {
+   "id": "nci-lung-cancer-screening-2",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.",
+   "text": "The lungs are a pair of cone-shaped breathing organs in the chest. The lungs bring oxygen into the body as you breathe in. They release carbon dioxide, a waste product of the body's cells, as you breathe out. Each lung has sections called lobes. The left lung has two lobes. The right lung is slightly larger, and has three lobes. A thin membrane called the pleura surrounds the lungs. Two tubes called bronchi lead from the trachea (windpipe) to the right and left lungs. The bronchi are sometimes also involved in lung cancer. Tiny air sacs called alveoli and small tubes called bronchioles make up the inside of the lungs. There are two main types of lung cancer: small cell lung cancer and non-small cell lung cancer. Other PDQ summaries containing information related to lung cancer include: Lung Cancer Prevention; Non-Small Cell Lung Cancer Treatment; Small Cell Lung Cancer Treatment;"
+  },
+  {
+   "id": "nci-lung-cancer-screening-3",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Lung cancer is the leading cause of cancer death in the United States.",
+   "text": "Lung cancer is the second most common type of non- skin cancer in the United States. Lung cancer is the leading cause of cancer death in men and in women."
+  },
+  {
+   "id": "nci-lung-cancer-screening-4",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Different factors increase or decrease the risk of lung cancer.",
+   "text": "Anything that increases your chance of getting a disease is called a risk factor. Anything that decreases your chance of getting a disease is called a protective factor. Tobacco smoking is the most important risk factor for lung cancer. Cigarette, cigar, and pipe smoking all increase the risk of lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and about 8 out of 10 cases of lung cancer in women. The best way to prevent lung cancer is to not smoke. For information about risk factors and protective factors for lung cancer, see Lung Cancer Prevention."
+  },
+  {
+   "id": "nci-lung-cancer-screening-5",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Tests are used to screen for different types of cancer when a person does not have symptoms.",
+   "text": "Scientists study screening tests to find those with the fewest harms and most benefits. Cancer screening trials also are meant to show whether early detection (finding cancer before it causes symptoms) helps a person live longer or decreases a person's chance of dying from the disease. For some types of cancer, the chance of recovery is better if the disease is found and treated at an early stage."
+  },
+  {
+   "id": "nci-lung-cancer-screening-6",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Three screening tests have been studied to see if they decrease the risk of dying from lung cancer.",
+   "text": "The following screening tests have been studied to see if they decrease the risk of dying from lung cancer: Low-dose computed tomography (LDCT): A procedure that uses low-dose radiation to make a series of very detailed pictures of areas inside the body using an x-ray machine that scans the body in a spiral path. This procedure is also called spiral scan or helical scan. Chest x-ray: An x-ray of the organs and bones inside the chest. An x-ray is a type of energy beam that can go through the body and onto film, making a picture of areas inside the body. Sputum cytology: Sputum cytology is a procedure in which a sample of sputum (mucus that is coughed up from the lungs) is viewed under a microscope to check for cancer cells."
+  },
+  {
+   "id": "nci-lung-cancer-screening-7",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Screening with LDCT scans has been shown to decrease the risk of dying from lung cancer in heavy smokers.",
+   "text": "The National Lung Screening Trial studied people aged 55 years to 74 years who had smoked at least 1 pack of cigarettes per day for 30 years or more. Participants were either current smokers or former smokers who had quit within the last 15 years. The trial used chest x-rays or LDCT scans to check for signs of lung cancer. Screening with LDCT once a year for three years was better than chest x-rays at finding early-stage lung cancer and decreased the risk of dying from lung cancer in current and former heavy smokers. Current smokers whose LDCT scan result shows possible signs of cancer may be more likely to quit smoking. Screening with LDCT can cause possible harms, including: false-positive test results, which may lead to invasive procedures which are not needed; overdiagnosis of some lung cancers, though it is not clear how often this happens; For more information about these possible harms, see the Risks of Lung Cancer Screening below. A Guide is available for patients and doctors to learn more about the benefits and harms of screening for lung cancer."
+  },
+  {
+   "id": "nci-lung-cancer-screening-8",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Screening with chest x-rays and/or sputum cytology does not decrease the risk of dying from lung cancer.",
+   "text": "Chest x-ray and sputum cytology are two screening tests that have been used to check for signs of lung cancer. Screening with chest x-ray, sputum cytology, or both of these tests does not decrease the risk of dying from lung cancer."
+  },
+  {
+   "id": "nci-lung-cancer-screening-9",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Screening tests have risks.",
+   "text": "Decisions about screening tests can be difficult. Not all screening tests are helpful and most have risks. Before having any screening test, you may want to discuss the test with your doctor. It is important to know the risks of the test and whether it has been proven to reduce the risk of dying from cancer."
+  },
+  {
+   "id": "nci-lung-cancer-screening-10",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Finding lung cancer may not improve health or help you live longer.",
+   "text": "Screening may not improve your health or help you live longer if you have lung cancer that has already spread to other places in your body. When a screening test result leads to the diagnosis and treatment of a disease that may never have caused symptoms or become life-threatening, it is called overdiagnosis. It is not known if treatment of these cancers would help you live longer than if no treatment were given, and treatments for cancer may have serious side effects. Harms of treatment may happen more often in people who have medical problems caused by heavy or long-term smoking."
+  },
+  {
+   "id": "nci-lung-cancer-screening-11",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "False-negative test results can occur.",
+   "text": "Screening test results may appear to be normal even though lung cancer is present. A person who receives a false-negative test result (one that shows there is no cancer when there really is) may delay seeking medical care even if there are symptoms."
+  },
+  {
+   "id": "nci-lung-cancer-screening-12",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "False-positive test results can occur.",
+   "text": "Screening test results may appear to be abnormal even though no cancer is present. A false-positive test result (one that shows there is cancer when there really isn't) can cause anxiety and is usually followed by more tests (such as biopsy), which also have risks. A biopsy to diagnose lung cancer can cause part of the lung to collapse. Sometimes surgery is needed to reinflate the lung. Harms of diagnostic tests may happen more often in patients who have medical problems caused by heavy or long-term smoking."
+  },
+  {
+   "id": "nci-lung-cancer-screening-13",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Chest x-rays and CT scans expose the chest to radiation.",
+   "text": "Radiation exposure from chest x-rays and low- dose CT scans may increase the risk of cancer. Younger people and people at low risk for lung cancer are more likely to develop lung cancer caused by radiation exposure from screening than to be spared death from lung cancer."
+  },
+  {
+   "id": "nci-lung-cancer-screening-14",
+   "sourceId": "nci-lung-cancer-screening",
+   "section": "Talk to your doctor about your risk for lung cancer and your need for screening tests.",
+   "text": "Talk to your doctor or other health care provider about your risk for lung cancer, whether a screening test is right for you, and about the benefits and harms of the screening test. You should take part in the decision about whether a screening test is right for you. For more information, see Cancer Screening Overview."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-1",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "What Is Prevention?",
+   "text": "Cancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer. To prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is called a cancer risk factor; anything that decreases your chance of developing cancer is called a cancer protective factor. Some risk factors for cancer can be avoided, but many cannot. For example, both smoking and inheriting certain genes are risk factors for some types of cancer, but only smoking can be avoided. Regular exercise and a healthy diet may be protective factors for some types of cancer. Avoiding risk factors and increasing protective factors may lower your risk, but it does not mean that you will not get cancer. Different ways to prevent cancer are being studied, including: changing lifestyle or eating habits; avoiding things known to cause cancer;"
+  },
+  {
+   "id": "nci-lung-cancer-prevention-2",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.",
+   "text": "The lungs are a pair of cone-shaped breathing organs in the chest. The lungs bring oxygen into the body as you breathe in. They release carbon dioxide, a waste product of the body's cells, as you breathe out. Each lung has sections called lobes. The left lung has two lobes. The right lung is slightly larger, and has three lobes. A thin membrane called the pleura surrounds the lungs. Two tubes called bronchi lead from the trachea (windpipe) to the right and left lungs. The bronchi are sometimes also involved in lung cancer. Tiny air sacs called alveoli and small tubes called bronchioles make up the inside of the lungs. There are two main types of lung cancer: small cell lung cancer and non-small cell lung cancer. Other PDQ summaries containing information related to lung cancer include: Lung Cancer Screening; Non-Small Cell Lung Cancer Treatment; Small Cell Lung Cancer Treatment; Cigarette Smoking: Health Risks and How to Quit;"
+  },
+  {
+   "id": "nci-lung-cancer-prevention-3",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Lung cancer is the leading cause of cancer death in both men and women.",
+   "text": "Lung cancer rates and deaths are higher in Black men than in other racial and ethnic group in the United States."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-4",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Avoiding risk factors and increasing protective factors may help prevent lung cancer.",
+   "text": "Avoiding cancer risk factors may help prevent certain cancers. Risk factors include smoking, having overweight, and not getting enough exercise. Increasing protective factors such as quitting smoking and exercising may also help prevent some cancers. Talk to your doctor or other health care professional about how you might lower your risk of cancer."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-5",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Cigarette, cigar, and pipe smoking",
+   "text": "Tobacco smoking is the most important risk factor for lung cancer. Cigarette, cigar, and pipe smoking all increase the risk of lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and about 8 out of 10 cases of lung cancer in women. Studies have shown that smoking low tar or low nicotine cigarettes does not lower the risk of lung cancer. Studies also show that the risk of lung cancer from smoking cigarettes increases with the number of cigarettes smoked per day and the number of years smoked. People who smoke have about 20 times the risk of lung cancer compared to those who do not smoke."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-6",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Secondhand smoke",
+   "text": "Being exposed to secondhand tobacco smoke is also a risk factor for lung cancer. Secondhand smoke is the smoke that comes from a burning cigarette or other tobacco product, or that is exhaled by smokers. People who inhale secondhand smoke are exposed to the same cancer-causing agents as smokers, although in smaller amounts. Inhaling secondhand smoke is called involuntary or passive smoking."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-7",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Family history",
+   "text": "Having a family history of lung cancer is a risk factor for lung cancer. People with a relative who has had lung cancer may be twice as likely to have lung cancer as people who do not have a relative who has had lung cancer. Because cigarette smoking tends to run in families and family members are exposed to secondhand smoke, it is hard to know whether the increased risk of lung cancer is from the family history of lung cancer or from being exposed to cigarette smoke."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-8",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "HIV infection",
+   "text": "Being infected with the human immunodeficiency virus (HIV), the cause of acquired immunodeficiency syndrome (AIDS), is linked with a higher risk of lung cancer. People infected with HIV may have more than twice the risk of lung cancer than those who are not infected. Since smoking rates are higher in those infected with HIV than in those not infected, it is not clear whether the increased risk of lung cancer is from HIV infection or from being exposed to cigarette smoke."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-9",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Environmental risk factors",
+   "text": "Radiation exposure: Being exposed to radiation is a risk factor for lung cancer. Atomic bomb radiation, radiation therapy, imaging tests, and radon are sources of radiation exposure: Atomic bomb radiation: Being exposed to radiation after an atomic bomb explosion increases the risk of lung cancer. Radiation therapy: Radiation therapy to the chest may be used to treat certain cancers, including breast cancer and Hodgkin lymphoma. Radiation therapy uses x-rays, gamma rays, or other types of radiation that may increase the risk of lung cancer. The higher the dose of radiation received, the higher the risk. The risk of lung cancer following radiation therapy is higher in patients who smoke than in nonsmokers. Imaging tests: Imaging tests, such as CT scans, expose patients to radiation. Low-dose spiral CT scans expose patients to less radiation than higher dose CT scans. In lung cancer screening, the use of low-dose spiral CT scans can lessen the harmful effects of radiation."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-10",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Environmental risk factors",
+   "text": "Radon: Radon is a radioactive gas that comes from the breakdown of uranium in rocks and soil. It seeps up through the ground, and leaks into the air or water supply. Radon can enter homes through cracks in floors, walls, or the foundation, and levels of radon can build up over time. Studies show that high levels of radon gas inside the home or workplace increase the number of new cases of lung cancer and the number of deaths caused by lung cancer. The risk of lung cancer is higher in smokers exposed to radon than in nonsmokers who are exposed to it. In people who have never smoked, about 26% of deaths caused by lung cancer have been linked to being exposed to radon. Workplace exposure: Studies show that being exposed to the following substances increases the risk of lung cancer: asbestos; arsenic; chromium; nickel; beryllium; cadmium; tar and soot;"
+  },
+  {
+   "id": "nci-lung-cancer-prevention-11",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Environmental risk factors",
+   "text": "These substances can cause lung cancer in people who are exposed to them in the workplace and have never smoked. As the level of exposure to these substances increases, the risk of lung cancer also increases. The risk of lung cancer is even higher in people who are exposed and also smoke. Air pollution: Studies show that living in areas with higher levels of air pollution increases the risk of lung cancer."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-12",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Beta carotene supplements in heavy smokers",
+   "text": "Taking beta carotene supplements (pills) increases the risk of lung cancer, especially in smokers who smoke one or more packs a day. The risk is higher in smokers who have at least one alcoholic drink every day."
+  },
+  {
+   "id": "nci-lung-cancer-prevention-13",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Quitting smoking",
+   "text": "Smokers can decrease their risk of lung cancer by quitting. In smokers who have been treated for lung cancer, quitting smoking lowers the risk of new lung cancers. Counseling, the use of nicotine replacement products, and antidepressant therapy have helped smokers quit for good. In a person who has quit smoking, the chance of preventing lung cancer depends on how many years and how much the person smoked and the length of time since quitting. After a person has quit smoking for 10 years, the risk of lung cancer decreases 30% to 60%. Although the risk of dying from lung cancer can be greatly decreased by quitting smoking for a long period of time, the risk will never be as low as the risk in nonsmokers. This is why it is important for young people not to start smoking. See the following for more information on quitting smoking: Tobacco (includes help with quitting); Cigarette Smoking: Health Risks and How to Quit;"
+  },
+  {
+   "id": "nci-lung-cancer-prevention-14",
+   "sourceId": "nci-lung-cancer-prevention",
+   "section": "Lower exposure to workplace risk factors",
+   "text": "Laws that protect workers from being exposed to cancer-causing substances, such as asbestos, arsenic, nickel, and chromium, may help lower their risk of developing lung cancer. Laws that prevent smoking in the workplace help lower the risk of lung cancer caused by secondhand smoke."
+  },
+  {
+   "id": "nhs-symptoms-of-lung-cancer-1",
+   "sourceId": "nhs-symptoms-of-lung-cancer",
+   "section": "Main symptoms of lung cancer",
+   "text": "Common symptoms of lung cancer may include: a cough that is not going away; shortness of breath; coughing up blood; chest or shoulder pain; often having chest infections, or having a chest infection that is not getting better; losing weight without trying; not feeling hungry (loss of appetite); feeling tired all the time; Less common symptoms of lung cancer may include: swelling of your face or neck; difficulty swallowing; a hoarse voice that does not go away; changes in the way your fingers look (clubbing) – your fingertips may look wider than usual or curve downwards. You may not notice any symptoms in the early stages of lung cancer."
+  },
+  {
+   "id": "nhs-symptoms-of-lung-cancer-2",
+   "sourceId": "nhs-symptoms-of-lung-cancer",
+   "section": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+   "text": "you've coughed up blood or noticed blood on a tissue you've coughed into; You can call 111 or get help from 111 online."
+  },
+  {
+   "id": "nhs-symptoms-of-lung-cancer-3",
+   "sourceId": "nhs-symptoms-of-lung-cancer",
+   "section": "Immediate action required: Call 999 or go to A&E if:",
+   "text": "you're struggling to breathe – you are choking, gasping and unable to speak; you have pain in your chest or upper back; Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance. Bring any medicines you take with you."
+  },
+  {
+   "id": "nhs-symptoms-of-lung-cancer-4",
+   "sourceId": "nhs-symptoms-of-lung-cancer",
+   "section": "Important",
+   "text": "Some of these symptoms are very common and can be caused by other conditions. Having the symptoms does not definitely mean you have lung cancer, but it's important to get checked by a GP. If your symptoms are caused by cancer, finding it early may mean it's easier to treat."
+  },
+  {
+   "id": "nhs-symptoms-of-lung-cancer-5",
+   "sourceId": "nhs-symptoms-of-lung-cancer",
+   "section": "What happens at your GP appointment",
+   "text": "The doctor will ask you more about your symptoms, general health, medical history, and if anyone in your family has had lung cancer. They may ask to listen to your chest to check if your breathing sounds normal. You can ask for someone else to be in the room with you when this happens. You may also be asked to have a blood test, or an X-ray of your chest."
+  },
+  {
+   "id": "nhs-causes-of-lung-cancer-1",
+   "sourceId": "nhs-causes-of-lung-cancer",
+   "section": "Who is more likely to get lung cancer",
+   "text": "It's not always known what causes lung cancer, but it can be caused by lifestyle, genetic changes, and environmental factors. Having certain health conditions can also make you more likely to get lung cancer. You may be more likely to get lung cancer if: you smoke; you've often breathed in other peoples' smoke over a long period of time (passive smoking); you have chronic obstructive pulmonary disease (COPD); a close relative has had lung cancer; you work or used to work in the building industry and may have breathed in asbestos fibres over a long period of time; you've breathed in air pollution over a long period of time; you've breathed in radon over a long period of time – radon is a natural gas that's sometimes found in high levels inside buildings in some areas of the UK;"
+  },
+  {
+   "id": "nhs-causes-of-lung-cancer-2",
+   "sourceId": "nhs-causes-of-lung-cancer",
+   "section": "Do",
+   "text": "quit smoking stay active and exercise regularly eat a healthy diet including at least 5 portions of fruit and vegetables a day It's important to get any symptoms of lung cancer checked by a GP. Page last reviewed: 20 August 2026 Next review due: 20 August 2029"
+  },
+  {
+   "id": "nhs-coughing-up-blood-1",
+   "sourceId": "nhs-coughing-up-blood",
+   "section": "Coughing up blood (blood in phlegm)",
+   "text": "Coughing up blood can have lots of possible causes. It could be something serious so it's important to get it checked."
+  },
+  {
+   "id": "nhs-coughing-up-blood-2",
+   "sourceId": "nhs-coughing-up-blood",
+   "section": "Causes of coughing up blood",
+   "text": "Common causes of coughing up blood include: a long-lasting or severe cough; a lung or airway infection like a chest infection, pneumonia, tuberculosis or bronchitis; a problem with your airways that causes them to widen and produce more mucus (bronchiectasis); Sometimes coughing up blood can be a sign of something more serious like a blood clot or lung cancer. It's important to get it checked out as soon as possible."
+  },
+  {
+   "id": "nhs-coughing-up-blood-3",
+   "sourceId": "nhs-coughing-up-blood",
+   "section": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+   "text": "you've coughed up a few small spots, flecks or streaks of blood, or noticed blood in your phlegm or handkerchief; You can call 111 or get help from 111 online."
+  },
+  {
+   "id": "nhs-coughing-up-blood-4",
+   "sourceId": "nhs-coughing-up-blood",
+   "section": "Immediate action required: Call 999 or go to A&E immediately if:",
+   "text": "you're coughing up more than just a few spots or streaks of blood; you're coughing up blood and finding it hard to breathe, have a very fast heartbeat or have pain in your chest or upper back; These symptoms could be a sign of a more serious problem like a blood clot in the lungs (pulmonary embolism). Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance. Bring any medicines you take with you. Page last reviewed: 13 June 2024 Next review due: 13 June 2027"
+  },
+  {
+   "id": "nhs-shortness-of-breath-1",
+   "sourceId": "nhs-shortness-of-breath",
+   "section": "Shortness of breath",
+   "text": "Shortness of breath might not be anything to worry about, but sometimes it can be serious and you'll need to get medical help."
+  },
+  {
+   "id": "nhs-shortness-of-breath-2",
+   "sourceId": "nhs-shortness-of-breath",
+   "section": "Immediate action required: Call 999 or go to A&E immediately if:",
+   "text": "you have severe difficulty breathing – you’re gasping, choking or not able to get words out; your chest feels tight or heavy; you have pain that spreads to your arms, back, neck and jaw; your lips or skin are turning very pale, blue or grey – on brown or black skin, this may be easier to see on the palms of the hands; you feel suddenly confused; Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance. Bring any medicines you take with you."
+  },
+  {
+   "id": "nhs-shortness-of-breath-3",
+   "sourceId": "nhs-shortness-of-breath",
+   "section": "Immediate action required: Call 999 or go to A&E immediately if your child:",
+   "text": "has difficulty breathing – they may make grunting noises or suck their stomach in under their ribcage; has lips or skin that are turning very pale, blue or grey – on brown or black skin, this may be easier to see on the palms of the hands; is suddenly confused (agitated, behaving oddly or crying constantly); is limp, floppy or not responding like they normally do - their head may fall to the side, backwards or forwards, or they may find it difficult to lift their head or focus on your face;"
+  },
+  {
+   "id": "nhs-shortness-of-breath-4",
+   "sourceId": "nhs-shortness-of-breath",
+   "section": "Urgent advice: Contact NHS 111 if:",
+   "text": "you have difficulty breathing – you may be more short of breath than usual; you feel sick or are being sick; you're coughing up blood; you have pain or swelling in 1 of your legs; you have heart palpitations – this may feel like your heart is racing, going too slowly or skipping a beat or like a fluttering feeling in your chest; You can call 111 or get help from 111 online"
+  },
+  {
+   "id": "nhs-shortness-of-breath-5",
+   "sourceId": "nhs-shortness-of-breath",
+   "section": "Non-urgent advice: See a GP if:",
+   "text": "your shortness of breath gets worse when you've been doing your normal activities, or when you lie down; you feel short of breath and have swollen ankles; you've been coughing for 3 weeks or more; It's important to get medical advice to make sure it's nothing serious. You're not wasting anyone's time by getting it checked out."
+  },
+  {
+   "id": "nhs-chest-pain-1",
+   "sourceId": "nhs-chest-pain",
+   "section": "Chest pain",
+   "text": "Most chest pain is not a sign of anything serious but get medical advice just in case. Get immediate medical help if you think you're having a heart attack."
+  },
+  {
+   "id": "nhs-chest-pain-2",
+   "sourceId": "nhs-chest-pain",
+   "section": "Immediate action required: Call 999 if:",
+   "text": "you get sudden pain or discomfort in your chest that does not go away – the pain can feel like squeezing or pressure inside your chest, burning or indigestion; you get pain that spreads to your left or right arm, or your neck, jaw, stomach or back; you have chest pain and you feel sweaty, sick, light headed or short of breath; You could be having a heart attack. Call 999 straight away as you need immediate treatment in hospital."
+  },
+  {
+   "id": "nhs-chest-pain-3",
+   "sourceId": "nhs-chest-pain",
+   "section": "Non-urgent advice: See a GP if:",
+   "text": "you have chest pain that comes and goes; you have chest pain that goes away quickly but you're still worried; It's important to get medical advice to make sure it's nothing serious."
+  },
+  {
+   "id": "nhs-chest-pain-4",
+   "sourceId": "nhs-chest-pain",
+   "section": "Common causes of chest pain",
+   "text": "Chest pain has many different causes. In most cases, chest pain is not caused by a heart problem. Your symptoms might give you an idea of the cause. Do not self-diagnose – see a GP if you're worried. Starts after eating, bringing up food or bitter tasting fluids, feeling full and bloated Heartburn or indigestion Starts after chest injury or chest exercise, may get worse when you breathe in, feels better when resting the muscle Chest sprain or strain An often sharp, continuous pain triggered by worries or a stressful situation, heartbeat gets faster, sweating, dizziness Anxiety, depression or panic attack Gets worse when you breathe in, coughing up yellow or green mucus, high temperature Chest infection, pneumonia or pleurisy Tingling feeling on skin, skin rash appears that turns into blisters Shingles"
+  },
+  {
+   "id": "nhs-cough-1",
+   "sourceId": "nhs-cough",
+   "section": "How you can treat a cough yourself",
+   "text": "There's usually no need to see a GP if you have a cough. You should: rest; drink plenty of fluids; try to stay at home and avoid contact with other people if you have a high temperature or you do not feel well enough to do your normal activities; You could also try: paracetamol or ibuprofen to treat any pain; hot lemon and honey, which can have a similar effect to cough syrup (not suitable for babies under 1 year old); a herbal medicine called pelargonium (suitable for people aged 12 or over); But there's limited evidence to show that hot lemon and honey and herbal medicines help ease a cough. Squeeze half a lemon into a mug of boiled water. Add 1 to 2 teaspoons of honey. Drink while still warm (do not give hot drinks to small children). Some medicines and herbal treatments are not safe for everyone (for example, if you're pregnant). Always check the leaflet or speak to a pharmacist before taking them."
+  },
+  {
+   "id": "nhs-cough-2",
+   "sourceId": "nhs-cough",
+   "section": "A pharmacist can help if you have a cough",
+   "text": "If you have a cough, you can ask a pharmacist about: cough syrup; cough medicine (some cough medicines should not be given to children under 12 years old); cough sweets; These will not stop your cough, but may help you cough less. Decongestants and cough medicines containing codeine will not stop your cough."
+  },
+  {
+   "id": "nhs-cough-3",
+   "sourceId": "nhs-cough",
+   "section": "Non-urgent advice: See a GP if:",
+   "text": "you've had a cough for more than 3 weeks (persistent cough); you're losing weight for no reason; you have a weakened immune system – for example, because of chemotherapy or diabetes;"
+  },
+  {
+   "id": "nhs-cough-4",
+   "sourceId": "nhs-cough",
+   "section": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+   "text": "your cough is very bad or quickly gets worse – for example, you have a hacking cough or cannot stop coughing; you feel very unwell; you have chest pain; the side of your neck feels swollen and painful (swollen glands); you find it hard to breathe; you're coughing up blood; You can call 111 or get help from 111 online."
+  },
+  {
+   "id": "nhs-tuberculosis-tb-1",
+   "sourceId": "nhs-tuberculosis-tb",
+   "section": "Tuberculosis (TB)",
+   "text": "Tuberculosis (TB) is an infection that usually affects the lungs. It can be treated with antibiotics but can be serious if not treated. There's a vaccine that helps protect some people who are at risk from TB."
+  },
+  {
+   "id": "nhs-tuberculosis-tb-2",
+   "sourceId": "nhs-tuberculosis-tb",
+   "section": "Symptoms of tuberculosis (TB)",
+   "text": "Symptoms of tuberculosis (TB) usually come on gradually. Common symptoms include: a cough that lasts more than 3 weeks – you may cough up mucus (phlegm) or mucus with blood in it; feeling tired all the time; a high temperature or night sweats; not feeling as hungry as usual (loss of appetite); losing weight without trying; feeling generally unwell; Children may also have difficulty gaining weight or growing. If TB has spread to another part of your body such as your glands (lymph nodes), bones, skin or brain, you may also have other symptoms, including: swollen glands; body aches and pains; swollen joints or ankles; tummy or pelvic pain; constipation; dark coloured or cloudy pee; a headache; being sick (vomiting); feeling confused or irritable; a rash on the legs, face or other part of the body; Sometimes you can have TB in your body but have no symptoms. This is called latent TB. If you have TB and you have symptoms, it's called active TB."
+  },
+  {
+   "id": "nhs-tuberculosis-tb-3",
+   "sourceId": "nhs-tuberculosis-tb",
+   "section": "Non-urgent advice: See a GP if:",
+   "text": "you've had a cough for more than 3 weeks; you're feeling tired all the time for no reason; you have a high temperature or night sweats that do not go away; you often do not feel hungry; you keep losing weight without trying; you've spent a lot of time with someone who has tuberculosis (TB) and has symptoms (for example, you live with someone who has it);"
+  },
+  {
+   "id": "nhs-tuberculosis-tb-4",
+   "sourceId": "nhs-tuberculosis-tb",
+   "section": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+   "text": "you're coughing up blood or mucus (phlegm) with blood in it; You can call 111 or get help from 111 online."
+  },
+  {
+   "id": "nhs-tuberculosis-tb-5",
+   "sourceId": "nhs-tuberculosis-tb",
+   "section": "Immediate action required: Call 999 or go to A&E if:",
+   "text": "you have a stiff neck and a severe headache; it's painful to look at bright lights; you've had a seizure or fit; you've had a change in behaviour – such as sudden confusion; you have weakness or loss of movement in part of the body; These could be signs that tuberculosis (TB) has spread to your brain (meningitis). Do not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance. Bring any medicines you take with you."
+  },
+  {
+   "id": "nhs-tuberculosis-tb-6",
+   "sourceId": "nhs-tuberculosis-tb",
+   "section": "Tests to check for tuberculosis (TB)",
+   "text": "If you have symptoms of tuberculosis (TB), tests you may have include: an X-ray, ultrasound, echocardiogram or CT scan of your chest or the part of your body that may be affected; taking samples of any mucus you cough up to test for TB; a biopsy to take a sample of tissue, cells or fluid from the affected area; If you have no symptoms but are at risk from TB (for example, you've been in close contact with someone who has TB) you may have a Mantoux test or blood tests to check if you have it. A Mantoux test is a skin test where a small amount of liquid is injected under the skin in your arm. This liquid will cause a small reaction on your skin if you have TB."
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd-1",
+   "sourceId": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "section": "Chronic obstructive pulmonary disease (COPD)",
+   "text": "Chronic obstructive pulmonary disease (COPD) is a condition that affects your lungs and causes coughing and shortness of breath. There is no cure, but treatments can help."
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd-2",
+   "sourceId": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "section": "Symptoms of chronic obstructive pulmonary disease (COPD)",
+   "text": "Symptoms of chronic obstructive pulmonary disease (COPD) include: shortness of breath during or after activities you used to do easily, such as walking uphill; a cough that does not go away and has mucus (phlegm); frequent chest infections; The symptoms of COPD usually start gradually and get worse over time. For example, when COPD reaches an advanced stage, you may find you're short of breath all the time."
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd-3",
+   "sourceId": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "section": "COPD flare-ups",
+   "text": "You may have times when your symptoms get worse. These are known as COPD flare-ups. Flare-ups can be triggered by: chest infections; breathing in smoke; breathing in a strong smell from things like cleaning products, hairspray or perfume; very hot, cold or windy weather, high pollen or high humidity;"
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd-4",
+   "sourceId": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "section": "Causes of chronic obstructive pulmonary disease (COPD)",
+   "text": "Chronic obstructive pulmonary disease (COPD) is caused by damage to your airways and lungs. This can include inflammation of your main breathing tubes (chronic bronchitis) or damage to tiny air sacs inside your lungs (emphysema). You may be more likely to get COPD if you: smoke, or have smoked in the past; have a job where you might breathe in dust, fumes, chemicals, or other types of pollution; had a lung condition as a child, such as asthma, or regularly breathed in other people’s cigarette smoke;"
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd-5",
+   "sourceId": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "section": "When and where to get medical help",
+   "text": "It's important to get medical help if you think you have chronic obstructive pulmonary disease (COPD)."
+  },
+  {
+   "id": "nhs-chronic-obstructive-pulmonary-disease-copd-6",
+   "sourceId": "nhs-chronic-obstructive-pulmonary-disease-copd",
+   "section": "Non-urgent advice: See a GP if:",
+   "text": "you're getting out of breath doing things that never used to take much effort; you've been coughing for 3 weeks or more; you keep getting chest infections;"
+  },
+  {
+   "id": "uspstf-lung-cancer-screening-2021-recommendation-1",
+   "sourceId": "uspstf-lung-cancer-screening-2021-recommendation",
+   "section": "Recommendation summary",
+   "text": "Population Recommendation Grade Adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years The USPSTF recommends annual screening for lung cancer with low-dose computed tomography (LDCT) in adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years. Screening should be discontinued once a person has not smoked for 15 years or develops a health problem that substantially limits life expectancy or the ability or willingness to have curative lung surgery. B"
+  },
+  {
+   "id": "uspstf-lung-cancer-screening-2021-recommendation-2",
+   "sourceId": "uspstf-lung-cancer-screening-2021-recommendation",
+   "section": "Clinician Summary",
+   "text": "What does the USPSTF recommend? Adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years: Screen for lung cancer with low-dose computed tomography (CT) every year. Stop screening once a person has not smoked for 15 years or has a health problem that limits life expectancy or the ability to have lung surgery. Grade: B To whom does this recommendation apply? Adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years. (See below for definition of pack-year.) What’s new? The USPSTF has revised the recommended ages and pack-years for lung cancer screening. It expanded the age range to 50 to 80 years (previously 55 to 80 years), and reduced the pack-year history to 20 pack-years of smoking (previously 30 pack-years). How to implement this recommendation? Assess risk based on age and pack-year smoking history: Is the person aged 50 to 80 years and have they accumulated 20 pack-years or more of smoking?"
+  },
+  {
+   "id": "uspstf-lung-cancer-screening-2021-recommendation-3",
+   "sourceId": "uspstf-lung-cancer-screening-2021-recommendation",
+   "section": "Clinician Summary",
+   "text": "A pack-year is a way of calculating how much a person has smoked in their lifetime. One pack-year is the equivalent of smoking an average of 20 cigarettes—1 pack—per day for a year. Screen: If the person is aged 50 to 80 years and has a 20 pack-year or more smoking history, engage in shared decision-making about screening. The decision to undertake screening should involve a discussion of its potential benefits, limitations, and harms. If a person decides to be screened, refer them for lung cancer screening with low-dose CT, ideally to a center with experience and expertise in lung cancer screening. If the person currently smokes, they should receive smoking cessation interventions. How often? Screen every year with low-dose CT. Stop screening once a person has not smoked for 15 years or has a health problem that limits life expectancy or the ability to have lung surgery. What are other relevant USPSTF recommendations?"
+  },
+  {
+   "id": "uspstf-lung-cancer-screening-2021-recommendation-4",
+   "sourceId": "uspstf-lung-cancer-screening-2021-recommendation",
+   "section": "Clinician Summary",
+   "text": "The USPSTF has made recommendations on interventions to prevent the initiation of tobacco use in children and adolescents, and on behavioral and pharmacotherapy interventions for tobacco smoking cessation in adults, including pregnant women. These recommendations are available at www.uspreventiveservicestaskforce.org. Where to read the full recommendation statement? Visit the USPSTF Web site to read the full recommendation statement. This includes more details on the rationale of the recommendation, including benefits and harms; supporting evidence; and recommendations of others. The USPSTF recognizes that clinical decisions involve more considerations than evidence alone. Clinicians should understand the evidence but individualize decision making to the specific patient or situation. View the Clinician Summary in PDF;"
+  },
+  {
+   "id": "pmc9311401-1",
+   "sourceId": "pmc9311401",
+   "section": "Abstract",
+   "text": "Lung cancer causes more deaths than breast, cervical, and colorectal cancer combined. Nevertheless, population-based lung cancer screening is still not considered standard practice in most countries worldwide. Early lung cancer detection leads to better survival outcomes: patients diagnosed with stage 1A lung cancer have a >75% 5-year survival rate, compared to <5% at stage 4. Low-dose computed tomography (LDCT) thorax imaging for the secondary prevention of lung cancer has been studied at length, and has been shown to significantly reduce lung cancer mortality in high-risk populations. The US National Lung Screening Trial reported a 20% overall reduction in lung cancer mortality when comparing LDCT to chest X-ray, and the Nederlands-Leuvens Longkanker Screenings Onderzoek (NELSON) trial more recently reported a 24% reduction when comparing LDCT to no screening. Hence, the focus has now shifted to implementation research. Consequently, the 4-IN-THE-LUNG-RUN consortium based in five European countries, has set up a large-scale multicenter implementation trial."
+  },
+  {
+   "id": "pmc9311401-2",
+   "sourceId": "pmc9311401",
+   "section": "Abstract",
+   "text": "Successful implementation of and accessibility to LDCT lung cancer screening are dependent on many factors, not limited to population selection, recruitment strategy, computed tomography screening frequency, lung-nodule management, participant compliance, and cost effectiveness. This review provides an overview of current evidence for LDCT lung cancer screening, and draws attention to major factors that need to be addressed to successfully implement standardized, effective, and accessible screening throughout Europe. Evidence shows that through the appropriate use of risk-prediction models and a more personalized approach to screening, efficacy could be improved. Furthermore, extending the screening interval for low-risk individuals to reduce costs and associated harms is a possibility, and through the use of volumetric-based measurement and follow-up, false positive results can be greatly reduced."
+  },
+  {
+   "id": "pmc9311401-3",
+   "sourceId": "pmc9311401",
+   "section": "Abstract",
+   "text": "Finally, smoking cessation programs could be a valuable addition to screening programs and artificial intelligence could offer a solution to the added workload pressures radiologists are facing."
+  },
+  {
+   "id": "pmc9311401-4",
+   "sourceId": "pmc9311401",
+   "section": "Conclusion",
+   "text": "LCS through the use of LDCT can reduce lung cancer mortality. This has now been undeniably proven in multiple RCTs. Therefore, LDCT LCS in high‐risk populations is on the brink of implementation. However, to achieve optimal outcomes, research into factors associated with LDCT‐screening implementation is still necessary. Shifting the focus to this type of research will help to achieve the fundamental goal of implementing accessible, affordable, and applicable CT screening programs in Europe for high‐risk individuals. Once implemented, continuous monitoring of participant eligibility, lung cancer detection rate, false‐positive/negative rates, LCS interval, adherence and referral rate, and CT radiation exposure will be required to ensure efficacy."
+  },
+  {
+   "id": "pmc10486721-1",
+   "sourceId": "pmc10486721",
+   "section": "Abstract",
+   "text": "Lung cancer has one of the worst morbidity and fatality rates of any malignant tumour. Most lung cancers are discovered in the middle and late stages of the disease, when treatment choices are limited, and patients' survival rate is low. The aim of lung cancer screening is the identification of lung malignancies in the early stage of the disease, when more options for effective treatments are available, to improve the patients' outcomes. The desire to improve the efficacy and efficiency of clinical care continues to drive multiple innovations into practice for better patient management, and in this context, artificial intelligence (AI) plays a key role. AI may have a role in each process of the lung cancer screening workflow. First, in the acquisition of low-dose computed tomography for screening programs, AI-based reconstruction allows a further dose reduction, while still maintaining an optimal image quality. AI can help the personalization of screening programs through risk stratification based on the collection and analysis of a huge amount of imaging and clinical data."
+  },
+  {
+   "id": "pmc10486721-2",
+   "sourceId": "pmc10486721",
+   "section": "Abstract",
+   "text": "A computer-aided detection (CAD) system provides automatic detection of potential lung nodules with high sensitivity, working as a concurrent or second reader and reducing the time needed for image interpretation. Once a nodule has been detected, it should be characterized as benign or malignant. Two AI-based approaches are available to perform this task: the first one is represented by automatic segmentation with a consequent assessment of the lesion size, volume, and densitometric features; the second consists of segmentation first, followed by radiomic features extraction to characterize the whole abnormalities providing the so-called \"virtual biopsy\". This narrative review aims to provide an overview of all possible AI applications in lung cancer screening."
+  },
+  {
+   "id": "pmc10486721-3",
+   "sourceId": "pmc10486721",
+   "section": "5. Future Perspectives",
+   "text": "Nowadays AI algorithms are still difficult to create and validate due to the disorganized curation of imaging and clinical data. A forward step in these terms is still a challenge, but necessary for a better future use of AI. Thoracic imaging and thoracic oncology particularly benefit from the development of AI, classical machine learning, and deep learning methods. In recent years, AI-based lung cancer detection, characterization, and risk stratification have demonstrated excellent performance, even comparable to that of histopathology. Automating time-consuming, repetitive tasks like finding image-based biomarkers and checking for lung nodules will eventually be possible thanks to AI. With these advancements, personalized medicine will hopefully be possible, enabling non-invasive, repeatable disease characterization that will improve therapeutic management. Platforms to choose between different AI applications, and the integration of AI technology into image archiving and communication systems, are needed to bring AI into routine practice."
+  },
+  {
+   "id": "pmc10486721-4",
+   "sourceId": "pmc10486721",
+   "section": "5. Future Perspectives",
+   "text": "The future direction is to integrate AI applications for lung cancer screening in a unique path to optimize the screening procedure. The first step will be represented by pre-screening applications for a personalized risk assessment to optimize patients’ eligibility criteria. The second step consists of image acquisition with low-dose protocols, reconstructed through deep learning-based algorithms, in order to maintain an optimal image quality with limited radiation exposure. The third step is represented by an AI-based system for automated nodule detection to reduce the radiologist's workload. This process is followed by the phase of nodule characterization as benign or malignant to resource utilization, costs, and chance of unnecessary biopsy or surgery."
+  },
+  {
+   "id": "pmc9448988-1",
+   "sourceId": "pmc9448988",
+   "section": "Abstract",
+   "text": "Lung cancer is the second most common and the most lethal malignancy worldwide. It is estimated that lung cancer in never smokers (LCINS) accounts for 10-25% of cases, and its incidence is increasing according to recent data, although the reasons remain unclear. If considered alone, LCINS is the 7th most common cause of cancer death. These tumors occur more commonly in younger patients and females. LCINS tend to have a better prognosis, possibly due to a higher chance of bearing an actionable driver mutation, making them amenable to targeted therapy. Notwithstanding, these tumors respond poorly to immune checkpoint inhibitors (ICI)."
+  },
+  {
+   "id": "pmc9448988-2",
+   "sourceId": "pmc9448988",
+   "section": "Abstract",
+   "text": "There are several putative explanations for the poor response to immunotherapy: low immunogenicity due to low tumor mutation burden and hence low MANA (mutation-associated neo-antigen) load, constitutive PD-L1 expression in response to driver mutated protein signaling, high expression of immunosuppressive factors by tumors cells (like CD39 and TGF-beta), non-permissive immune TME (tumor microenvironment), abnormal metabolism of amino acids and glucose, and impaired TLS (Tertiary Lymphoid Structures) organization. Finally, there is an increasing concern of offering ICI as first line therapy to these patients owing to several reports of severe toxicity when TKIs (tyrosine kinase inhibitors) are administered sequentially after ICI. Understanding the biology behind the immune response against these tumors is crucial to the development of better therapeutic strategies."
+  },
+  {
+   "id": "pmc9448988-3",
+   "sourceId": "pmc9448988",
+   "section": "Future perspectives",
+   "text": "Future perspectives for treatment of LCINS with immunotherapy lie in enhancing immunologic activity, something that can be achieved by a myriad of different approaches. Currently, the majority of data is based, since trials that relied on smoking status as a surrogate biomarker for the presence of driver mutations, especially EGFR. By June 2022, there is only one trial recruiting non-smokers, and the population of this trial was mixed with EGFR mutant patients. Table 1 shows data trials that evaluated exclusively (or at least mostly) LCINS from 2010 to 2022 on."
+  },
+  {
+   "id": "pmc9448988-4",
+   "sourceId": "pmc9448988",
+   "section": "Future perspectives",
+   "text": "As previously mentioned, the use of ICI monotherapy for LCINS has conflicting results in the literature and additional strategies to improve these results are in order. One possible approach is to associate chemotherapy with immunotherapy. In the KEYNOTE189 trial (), patients with advanced nonsquamous NSCLC who were treated with platinum-based chemotherapy and pembrolizumab had a significant benefit in overall survival (OS), progression free survival (PFS) and ORR when compared to chemotherapy alone. Among the entire cohort, approximately 10% were never-smokers, and, in the subgroup analysis, these patients also benefited from the combination treatment, with an HR 0.23 (0.10-0.54 for OS). In the IMPOWER150 trial (), which evaluated the benefit of adding atezolizumab to bevacizumab and platinum-based chemotherapy for advanced nonsquamous NSCLC, never-smokers, who represented approximately 20% of the cohort, had a trend towards better overall survival with the combination, with a median OS 22.3 months versus 18.2 months, HR 0.75 (0.49-1.14)."
+  },
+  {
+   "id": "pmc9932279-1",
+   "sourceId": "pmc9932279",
+   "section": "Abstract",
+   "text": "Smoking is a major risk factor for lung cancer, therefore lung cancer epidemiological trends reflect the past trends of cigarette smoking to a great extent. The geographic patterns in mortality closely follow those in incidence. Although lung cancer is strongly associated with cigarette smoking, only about 15% of smokers get lung cancer, and also some never-smokers develop this malignancy. Although less frequent, lung cancer in never smokers is the seventh leading cause of cancer deaths in both sexes worldwide. Lung cancer in smokers and never-smokers differs in many aspects: in histological types, environmental factors representing a risk, and in genes associated with this disease. In this review, we will focus on the genetic differences between lung cancer in smokers versus never-smokers: gene expression, germ-line polymorphisms, gene mutations, as well as ethnic and gender differences. Finally, treatment options for smokers and never-smokers will be briefly reviewed."
+  },
+  {
+   "id": "pmc9932279-2",
+   "sourceId": "pmc9932279",
+   "section": "Conclusion",
+   "text": "Multiple features differentiate lung cancer in smokers and never-smokers, suggesting that they are two different diseases, and smokers suffer from this cancer much more frequently than never-smokers. Inhalation of coal smoke during cooking and heating in some areas carries additional risk of lung cancer, even in never-smokers. Altogether, over 2 million people in the world are diagnosed with lung cancer every year, most of whom die, unfortunately. However, the world population recently approached 8 billion. Therefore, new lung cancer patients make only 0.025% of the total human population. Our organisms are protected against lung cancer by multiple immune and non-immune mechanisms. Although “even monkeys fall from trees”, but only some of them; most monkeys persist on tree branches, and most humans are free from lung cancer, although their activities (smoking, air pollution etc.) increase the probability of suffering from, like monkeys jumping from branch to branch and from tree to tree increase the probability of falling."
+  },
+  {
+   "id": "pmc9932279-3",
+   "sourceId": "pmc9932279",
+   "section": "Conclusion",
+   "text": "Some of us, unfortunately, have a combination of unfavorable alleles of genes predisposing us to lung cancer; they may receive targeted treatment which has improved in recent years together with the progress of science. But they and also others should not artificially increase their risk of lung cancer by smoking and non-ecological behavior both individually and as a society. It depends on our wisdom whether we increase or decrease cancer risk by changing our way of life and ecosystem."
+  },
+  {
+   "id": "pmc12119916-1",
+   "sourceId": "pmc12119916",
+   "section": "Abstract",
+   "text": "Air pollution has a significant global impact on human health. Epidemiological evidence strongly suggests that airborne particulate matter (PM), the dust components of polluted air, is associated with increased incidence and mortality of lung cancer. PM2.5 (PM less than 2.5 µm) from various sources carries different toxic substances, such as sulfates, organic compounds, polycyclic aromatic hydrocarbons, and heavy metals, which are considered major carcinogens that increase lung cancer risk. The incidence and mortality of lung cancer caused by PM2.5 exposure may be due to significant geographical differences, and can be influenced by various factors, including local sources of air pollution, socioeconomic conditions, and public health measures. This review aims to provide comprehensive insights into the health implications of air pollution and to inform strategies for lung cancer prevention, by summarising the relationship between exposure to PM2.5 and lung cancer development."
+  },
+  {
+   "id": "pmc12119916-2",
+   "sourceId": "pmc12119916",
+   "section": "Abstract",
+   "text": "We explore the different sources of PM2.5 and relevant carcinogenic mechanisms in the context of epidemiological studies on the development of lung cancer from various geographical regions worldwide."
+  },
+  {
+   "id": "pmc12119916-3",
+   "sourceId": "pmc12119916",
+   "section": "Conclusion",
+   "text": "Air pollution is associated with several health conditions, including lung cancer, emphasising the importance of addressing air pollution as a public health priority. Implementing measures to reduce PM2.5 levels, such as enforcing stricter emission standards for vehicles and industrial processes, promoting clean energy sources, and encouraging sustainable urban planning, can significantly mitigate the health risks associated with air pollution, including lung cancer. Further studies are required to better understand the mechanisms of action and assess novel treatment approaches to reduced air pollution-associated lung cancer."
+  },
+  {
+   "id": "pmc7833364-1",
+   "sourceId": "pmc7833364",
+   "section": "Abstract",
+   "text": "Small non-coding RNA molecules (miRNAs) play an important role in the epigenetic regulation of gene expression. As these molecules have been repeatedly implicated in human cancers, they have been suggested as biomarkers of the disease. Additionally, miRNA levels have been shown to be affected by environmental pollutants, including airborne contaminants. In this review, we searched the current literature for miRNAs involved in lung cancer, as well as miRNAs deregulated as a result of exposure to air pollutants. We then performed a synthesis of the data and identified those molecules commonly deregulated under both conditions. We detected a total of 25 miRNAs meeting the criteria, among them, miR-222, miR-21, miR-126-3p, miR-155 and miR-425 being the most prominent. We propose these miRNAs as biomarkers of choice for the identification of human populations exposed to air pollution with a significant risk of developing lung cancer."
+  },
+  {
+   "id": "pmc7833364-2",
+   "sourceId": "pmc7833364",
+   "section": "5. Conclusions",
+   "text": "In this review we aimed to summarize the current state of knowledge on miRNAs deregulated in lung cancer and miRNAs affected by exposure to air pollutants. As exposure to air pollution represents a dominant factor in the development of lung cancer and other respiratory system disorders, we further intended to identify the miRNAs commonly affected by both conditions. Such molecules could serve as biomarkers of choice for identification of human populations in greater risk of lung cancer resulting from exposure to air pollution. Our literature search identified a total of 25 miRNAs that meet such criteria. Among them, miR-222, miR-21, miR-126-3p, miR-155 and miR-425 may be considered the prominent molecules, as they were identified to be deregulated in multiple studies. PM2.5 is an air pollutant commonly affecting the expression of molecules. Thus, our observation is in agreement with the classification of air pollution as a human carcinogen."
+  },
+  {
+   "id": "pmc7833364-3",
+   "sourceId": "pmc7833364",
+   "section": "5. Conclusions",
+   "text": "It should however be noted that the number of studies investigating the link between air pollution and miRNA expression is limited when compared with the studies on cancer-miRNA relationship, and the methods used for detection of miRNA expression widely differ. Additionally, the effect of various confounders, including e.g., age of human subjects, lenght of exposure, genetic variability associated single nucleotide polymorphisms (SNPs) in genes encoding miRNAs, or the role of epigenetic adaptation should be considered. In particular, the process of epigenetic adaptation, previously reported by us and other authors (reviewed e.g., in), significantly modifies the environment-organism interactions potentially resulting in a reduction of negative impacts of pollutants on the organism. These facts should be taken into account as they may potentially bias our conclusions."
+  },
+  {
+   "id": "pmc10239152-1",
+   "sourceId": "pmc10239152",
+   "section": "Abstract",
+   "text": "Background Lung cancer has always been the malignant tumor with the highest incidence rate. Smoking is the most important risk factor for lung cancer. Although potential positive effects of smoking cessation interventions on the high-risk population of lung cancer have been observed, evidence of its definitive effect remains uncertain. This study aimed to summarize the evidence related to the effects and safety of smoking cessation interventions for the high-risk population of lung cancer. Methods A systematic literature search was conducted through the following seven databases: PubMed, Embase, Web of Science, CENTRAL, CINAHL, PsycINFO, and Science Direct. Screening and assessment for risk of bias were conducted by two independent reviewers. Meta-analysis was performed for the 7-day-point prevalence of smoking abstinence and continuous smoking abstinence using RevMan 5.3 software."
+  },
+  {
+   "id": "pmc10239152-2",
+   "sourceId": "pmc10239152",
+   "section": "Abstract",
+   "text": "Results Meta-analysis results show that in the 7-day-point prevalence of smoking abstinence (by patient-reported outcome): individualized intervention was significantly higher than that of the standard care [RR = 1.46, 95%CI = (1.04,2.06), P Conclusions The results of this systematic review show that smoking cessation intervention is effective for long-term lung cancer high-risk smokers who participate in early screening, of which E-cigarettes are the best, followed by individual smoking cessation. Trial registration A review protocol was developed and registered in the International Prospective Register of Systematic Reviews (PROSPERO). Trial registration CRD42019147151. Registered 23 June 2022."
+  },
+  {
+   "id": "pmc10239152-3",
+   "sourceId": "pmc10239152",
+   "section": "Conclusions",
+   "text": "In conclusion, the results of this systematic review show that smoking cessation intervention is effective for long-term lung cancer high-risk smokers who participate in early screening. Among them, E-cigarettes are the best, followed by individual smoking cessation. Future research should focus on improving the methodological quality of the trial, shortening the intervention period, and exploring more outcomes. Further studies should consider both the negative and positive influence of the low dose computed tomography screening population and report the test according to CONSORT guidelines; additionally, future research can also evaluate the smoking cessation effectiveness of smoking cessation interventions by observing changes in end points such as Fagestrom test, pack years, eCO, and spirometry; the smoking abstinence expectancies questionnaire (SAEQ) can be used to evaluate smoking abstinence expectancies."
+  },
+  {
+   "id": "pmc10239152-4",
+   "sourceId": "pmc10239152",
+   "section": "Conclusions",
+   "text": "This would help to explore smoking cessation interventions more comprehensively to provide scientific evidence of smoking cessation methods for long-term smokers at high risk of lung cancer."
+  },
+  {
+   "id": "pmc9264880-1",
+   "sourceId": "pmc9264880",
+   "section": "Abstract",
+   "text": "Lung cancer is a public health problem and the first cause of cancer death worldwide. Radon is a radioactive gas that tends to accumulate inside homes, and it is the second lung cancer risk factor after smoking, and the first one in non-smokers. In Europe, there are several radon-prone areas, and although the 2013/59 EURATOM directive is aimed to regulate indoor radon exposition, regulating measures can vary between countries. Radon emits alpha-ionizing radiation that has been linked to a wide variety of cytotoxic and genotoxic effects; however, the link between lung cancer and radon from the genomic point of view remains poorly described. Driver molecular alterations have been recently identified in non-small lung cancer (NSCLC), such as somatic mutations (EGFR, BRAF, HER2, MET) or chromosomal rearrangements (ALK, ROS1, RET, NTRK), mainly in the non-smoking population, where no risk factor has been identified yet. An association between radon exposure and oncogenic NSCLC in non-smokers has been hypothesised."
+  },
+  {
+   "id": "pmc9264880-2",
+   "sourceId": "pmc9264880",
+   "section": "Abstract",
+   "text": "This paper provides a practical, concise and updated review on the implications of indoor radon in lung cancer carcinogenesis, and especially of its potential relation with NSCLC with driver genomic alterations."
+  },
+  {
+   "id": "pmc9264880-3",
+   "sourceId": "pmc9264880",
+   "section": "9. Future Perspectives",
+   "text": "Radon effects can vary widely between patients according to their different individual predisposition. In this vein, it has been recently described that patients with NSCLC and EGFR mutations could harbour other germinal pathogenic molecular alterations, such as TP53 in the Li Fraumeni Syndrome or other genes involved in the DNA repairing machinery, such as BRCA germline mutations. More studies will be needed to assess the individual susceptibility to radon exposition. Worldwide, air pollution has been postulated to be the second cause of lung cancer after tobacco smoking, explaining approximately 14% of lung cancer cases, similarly to the 3–14% of radon-related cases depending on the area and country. The evaluation of radon in combination with other carcinogens remains to be evaluated; thiswill be a RadoNORM task that will soon take place with the participation of other ISRN teams, in which we will be able to contribute with the wealth of data coming from the clinical and translational aforementioned studies."
+  },
+  {
+   "id": "pmc9264880-4",
+   "sourceId": "pmc9264880",
+   "section": "9. Future Perspectives",
+   "text": "The BEIR IV report, in its description of health effects of radon exposition, has included other potentially radon-associated malignancies; however, evidence is weak. RadoNORM will also study the possible correlation between radon, cerebral tumours and leukaemia in the paediatric population. BioRADON will open an innovative area of translational research on radioactivity and cancer genomics. The development of novel and accessible molecular diagnostic platforms, such as NGS techniques that analyse simultaneously multiple molecular alterations, will help to better characterise a radon-associated molecular signature."
+  },
+  {
+   "id": "pmc7139524-1",
+   "sourceId": "pmc7139524",
+   "section": "Abstract",
+   "text": "Radon is the number one cause of lung cancer in non-smokers. microRNA expression in human bronchial epithelium cells is altered by radon, with particular reference to upregulation of miR-16, miR-15, miR-23, miR-19, miR-125, and downregulation of let-7, miR-194, miR-373, miR-124, miR-146, miR-369, and miR-652. These alterations alter cell cycle, oxidative stress, inflammation, oncogene suppression, and malignant transformation. Also DNA methylation is altered as a consequence of miR-29 modification induced by radon. Indeed miR-29 targets DNA methyltransferases causing inhibition of CpG sites methylation. Massive microRNA dysregulation occurs in the lung due to radon expose and is functionally related with the resulting lung damage. However, in humans this massive lung microRNA alterations only barely reflect onto blood microRNAs. Indeed, blood miR-19 was not found altered in radon-exposed subjects. Thus, microRNAs are massively dysregulated in experimental models of radon lung carcinogenesis."
+  },
+  {
+   "id": "pmc7139524-2",
+   "sourceId": "pmc7139524",
+   "section": "Abstract",
+   "text": "In humans these events are initially adaptive being aimed at inhibiting neoplastic transformation. Only in case of long-term exposure to radon, microRNA alterations lead towards cancer development. Accordingly, it is difficult in human to establish a microRNA signature reflecting radon exposure. Additional studies are required to understand the role of microRNAs in pathogenesis of radon-induced lung cancer."
+  },
+  {
+   "id": "pmc7139524-3",
+   "sourceId": "pmc7139524",
+   "section": "8. Conclusions",
+   "text": "Analysis of literature allows us to conclude that alterations of miRNA expression occur upon exposure to radon. These events are initially adaptive, being aimed at inhibiting neoplastic transformation and cancer cell proliferation. However, in the case of long-term exposure to radon, miRNA alterations become leads to the development of cancer. Accordingly, it is difficult to establish a straight miRNA signature reflecting radon exposure. It is more conceivable that miRNA signature can be used retrospectively to evaluate the possible association of a lung cancer with radon exposure. Several etiologic factors have been proposed for the development of lung cancer, including exposure to radon, cooking fumes, asbestos, heavy metals, and environmental tobacco smoke, and inherited genetic susceptibility. miRNA analysis could contribute to highlight the relative significance of radon exposure in the development of lung cancer."
+  },
+  {
+   "id": "pmc7564377-1",
+   "sourceId": "pmc7564377",
+   "section": "Abstract",
+   "text": "Background 3 billion people worldwide rely on polluting fuels and technologies for domestic cooking and heating. We estimate the global, regional, and national health burden associated with exposure to household air pollution. Methods For the systematic review and meta-analysis, we systematically searched four databases for studies published from database inception to April 2, 2020, that evaluated the risk of adverse cardiorespiratory, paediatric, and maternal outcomes from exposure to household air pollution, compared with no exposure. We used a random-effects model to calculate disease-specific relative risk (RR) meta-estimates. Household air pollution exposure was defined as use of polluting fuels (coal, wood, charcoal, agricultural wastes, animal dung, or kerosene) for household cooking or heating. Temporal trends in mortality and disease burden associated with household air pollution, as measured by disability-adjusted life-years (DALYs), were estimated from 2000 to 2017 using exposure prevalence data from 183 of 193 UN member states."
+  },
+  {
+   "id": "pmc7564377-2",
+   "sourceId": "pmc7564377",
+   "section": "Abstract",
+   "text": "95% CIs were estimated by propagating uncertainty from the RR meta-estimates, prevalence of household air pollution exposure, and disease-specific mortality and burden estimates using a simulation-based approach. This study is registered with PROSPERO, CRD42019125060. Findings 476 studies (15·5 million participants) from 123 nations (99 [80%] of which were classified as low-income and middle-income) met the inclusion criteria. Household air pollution was positively associated with asthma (RR 1·23, 95% CI 1·11-1·36), acute respiratory infection in both adults (1·53, 1·22-1·93) and children (1·39, 1·29-1·49), chronic obstructive pulmonary disease (1·70, 1·47-1·97), lung cancer (1·69, 1·44-1·98), and tuberculosis (1·26, 1·08-1·48); cerebrovascular disease (1·09, 1·04-1·14) and ischaemic heart disease (1·10, 1·09-1·11); and low birthweight (1·36, 1·19-1·55) and stillbirth (1·22, 1·06-1·41); as well as with under-5 (1·25, 1·18-1·33), respiratory (1·19, 1·18-1·20), and cardiovascular (1·07, 1·04-1·11) mortality."
+  },
+  {
+   "id": "pmc7564377-3",
+   "sourceId": "pmc7564377",
+   "section": "Abstract",
+   "text": "Household air pollution was associated with 1·8 million (95% CI 1·1-2·7) deaths and 60·9 million (34·6-93·3) DALYs in 2017, with the burden overwhelmingly experienced in low-income and middle-income countries (LMICs; 60·8 million [34·6-92·9] DALYs) compared with high-income countries (0·09 million [0·01-0·40] DALYs). From 2000, mortality associated with household air pollution had reduced by 36% (95% CI 29-43) and disease burden by 30% (25-36), with the greatest reductions observed in higher-income nations. Interpretation The burden of cardiorespiratory, paediatric, and maternal diseases associated with household air pollution has declined worldwide but remains high in the world's poorest regions. Urgent integrated health and energy strategies are needed to reduce the adverse health impact of household air pollution, especially in LMICs. Funding British Heart Foundation, Wellcome Trust."
+  },
+  {
+   "id": "pmc6486605-1",
+   "sourceId": "pmc6486605",
+   "section": "Abstract",
+   "text": "Approximately three billion individuals are exposed to household air pollution (HAP) from the burning of biomass fuels worldwide. Household air pollution is responsible for 2.9 million annual deaths and causes significant health, economic and social consequences, particularly in low- and middle-income countries. Although there is biological plausibility to draw an association between HAP exposure and respiratory diseases, existing evidence is either lacking or conflicting. We abstracted systematic reviews and meta-analyses for summaries available for common respiratory diseases in any age group and performed a literature search to complement these reviews with newly published studies. Based on the literature summarized in this review, HAP exposure has been associated with acute respiratory infections, tuberculosis, asthma, chronic obstructive pulmonary disease, pneumoconiosis, head and neck cancers, and lung cancer. No study, however, has established a causal link between HAP exposure and respiratory disease."
+  },
+  {
+   "id": "pmc6486605-2",
+   "sourceId": "pmc6486605",
+   "section": "Abstract",
+   "text": "Furthermore, few studies have controlled for tobacco smoke exposure and outdoor air pollution. More studies with consistent diagnostic criteria and exposure monitoring are needed to accurately document the association between household air pollution exposure and respiratory disease. Better environmental exposure monitoring is critical to better separate the contributions of household air pollution from that of other exposures, including ambient air pollution and tobacco smoking. Clinicians should be aware that patients with current or past HAP exposure are at increased risk for respiratory diseases or malignancies and may want to consider earlier screening in this population."
+  },
+  {
+   "id": "pmc6627281-1",
+   "sourceId": "pmc6627281",
+   "section": "Abstract",
+   "text": "Chronic obstructive pulmonary disease is one of the leading causes of morbidity and mortality worldwide and a growing healthcare problem. Identification of modifiable risk factors for prevention and treatment of COPD is urgent, and the scientific community has begun to pay close attention to diet as an integral part of COPD management, from prevention to treatment. This review summarizes the evidence from observational and clinical studies regarding the impact of nutrients and dietary patterns on lung function and COPD development, progression, and outcomes, with highlights on potential mechanisms of action. Several dietary options can be considered in terms of COPD prevention and/or progression. Although definitive data are lacking, the available scientific evidence indicates that some foods and nutrients, especially those nutraceuticals endowed with antioxidant and anti-inflammatory properties and when consumed in combinations in the form of balanced dietary patterns, are associated with better pulmonary function, less lung function decline, and reduced risk of COPD."
+  },
+  {
+   "id": "pmc6627281-2",
+   "sourceId": "pmc6627281",
+   "section": "Abstract",
+   "text": "Knowledge of dietary influences on COPD may provide health professionals with an evidence-based lifestyle approach to better counsel patients toward improved pulmonary health."
+  },
+  {
+   "id": "pmc6627281-3",
+   "sourceId": "pmc6627281",
+   "section": "8. Conclusions and Perspectives",
+   "text": "Given the alarming increasing burden of COPD worldwide, identification of modifiable risk factors for prevention and treatment of COPD is highly in demand. Based on the available evidence, greater awareness of diet and dietary factors influencing respiratory health may be of interest for public health due to their disease-modifying effects. Many studies in the general population and in subjects with respiratory disease have reported that current dietary habits are qualitatively poor and therefore leave plenty of opportunities for improvements and interventions. Taking into account the increasing smoking habit in developing countries and the worldwide unstoppable phenomenon of Westernization of lifestyle factors, including a more processed and convenience-orientated diet, a two-hit lifestyle burden (smoking and unhealthy diet) is currently rising."
+  },
+  {
+   "id": "pmc6627281-4",
+   "sourceId": "pmc6627281",
+   "section": "8. Conclusions and Perspectives",
+   "text": "Based on strong evidence of association with improved cardiometabolic health, including lower risk of CV disease, diabetes, and obesity, many scientific organizations recommend the prudent/Mediterranean-like diets as healthy dietary patterns. Published studies also consistently show the adverse effects of the Western diet, rich in refined foods, saturated fat, meat, and sugar, on lung function and the risk of COPD, and, by contrast, the ability of specific dietary factors and diets, mostly the prudent/Mediterranean-like diets loaded by plant-based foods and healthy fats, to preserve lung function and prevent COPD or its evolution over time. Interestingly, the magnitude of effect of diet on lung function is estimated to be comparable to that of chronic smoking, underscoring that healthy dietary approaches may have a great impact jointly on COPD development and the associated metabolic and CV risk."
+  },
+  {
+   "id": "pmc11762775-1",
+   "sourceId": "pmc11762775",
+   "section": "Abstract",
+   "text": "Purpose of review Malnutrition is a significant comorbidity in Chronic Obstructive Pulmonary Disease (COPD), contributing to disease progression and reduced quality of life. This narrative review examines the role of nutritional therapy in the prevention and management of malnutrition in COPD, emphasizing evidence-based approaches and their clinical implications. Recent findings COPD patients face increased metabolic demands, systemic inflammation, and reduced dietary intake, resulting in muscle wasting, sarcopenia, and cachexia. Recent evidence highlights the efficacy of targeted nutritional strategies, including essential amino acid supplementation, omega-3 fatty acids, vitamin D, and antioxidants, in improving respiratory function, muscle strength, and patient well-being. Comprehensive nutritional assessments and personalized interventions are increasingly recognized as critical components of COPD care. However, long-term efficacy data remain limited. Nutritional therapy plays a pivotal role in managing malnutrition and improving clinical outcomes in COPD."
+  },
+  {
+   "id": "pmc11762775-2",
+   "sourceId": "pmc11762775",
+   "section": "Abstract",
+   "text": "This review synthesizes the latest evidence, identifies gaps in current research, and proposes strategies for integrating personalized nutrition into COPD care. Future studies are needed to establish the long-term benefits of these interventions and to develop tailored nutritional guidelines for COPD patients."
+  },
+  {
+   "id": "pmc11762775-3",
+   "sourceId": "pmc11762775",
+   "section": "Conclusion",
+   "text": "Chronic Obstructive Pulmonary Disease (COPD) is a widespread health issue globally, significantly impacting patients’ quality of life. Studies have shown that malnutrition is a common and serious problem among COPD patients, which may worsen the disease course, increase symptoms, and reduce treatment response. Nutrition is a critical component in COPD treatment. Especially in managing COPD, nutritional status assessment is becoming increasingly important, as it is a significant indicator for both clinical outcomes and mortality. Therefore, the goal of nutritional therapy is to preserve respiratory muscle strength, mass, and function, optimize overall patient performance status, preserve muscle mass and body fat reserves due to changes in body composition, correct fluid imbalances, control drug-nutrient interactions that negatively affect food intake and nutrient absorption, and improve the patient’s quality of life."
+  },
+  {
+   "id": "pmc11762775-4",
+   "sourceId": "pmc11762775",
+   "section": "Conclusion",
+   "text": "Nutritional supplementation may be initiated if deemed appropriate after nutritional assessment. Supplements such as vitamin D, antioxidants, and omega-3 fatty acids may slow disease progression and improve general health. However, due to conflicting study results, more clinical studies are needed in this area to observe the long-term effects of nutritional interventions. Additionally, nutritional assessments and personalized dietary therapies are crucial in COPD management and should be integrated to improve patients’ prognosis. These findings highlight the role of nutrition in COPD treatment and recommend greater attention to nutritional interventions in clinical practice. In summary, monitoring nutritional status and implementing appropriate nutritional interventions in COPD patients is vital to prevent disease progression and improve patients’ quality of life. As part of a holistic approach to COPD management, personalized nutritional therapies should be integrated, and the role of nutrition should be further emphasized in clinical applications."
+  },
+  {
+   "id": "pmc8836400-1",
+   "sourceId": "pmc8836400",
+   "section": "Abstract",
+   "text": "Pulmonary tuberculosis (TB) is a known risk factor for lung cancer. However, a detailed analysis of lung cancer type, age, sex, smoking, and TB burden associated with geographic and socioeconomic status has not been performed previously. We systematically appraised relevant observational studies reporting an association between pulmonary TB and lung cancer. All studies were included in the primary analysis, and studies that used robust TB diagnostic methods, such as validated medical diagnostic codes, were included in the secondary analysis. Thirty-two articles were included. The association between the history of pulmonary TB and diagnosis of lung cancer was statistically significant (OR 2.09, 95% CI: 1.62-2.69, p I 2 = 95%), without any publication bias. The analysis indicated a high association in advanced articles describing stringent pulmonary TB diagnosis (OR 2.26, 95% CI: 1.29-3.94, p = 0.004). The subgroup analyses suggested a significant association in countries with medium or high TB burdens, from East Asia and the Pacific region, and upper-middle income countries."
+  },
+  {
+   "id": "pmc8836400-2",
+   "sourceId": "pmc8836400",
+   "section": "Abstract",
+   "text": "Heterogeneity within the subgroups remained high in a majority of the subgroup analyses. A meta-regression analysis revealed that younger patients showed a significantly higher association between TB and lung cancer (regression coefficient = 0.949, p < 0.001). The history of pulmonary TB is an independent risk factor for lung cancer, especially in younger patients diagnosed with pulmonary TB. Clinicians should be aware of this association while treating young patients with a history of pulmonary TB."
+  },
+  {
+   "id": "pmc8836400-3",
+   "sourceId": "pmc8836400",
+   "section": "5. Conclusions",
+   "text": "In conclusion, we found that the diagnosis of pulmonary TB at a young age is a risk factor for lung cancer, regardless of the underlying disease or smoking history. This trend is more pronounced in patients from countries with a high TB burden. This study is significant, as it summarized the results of several observational studies that described the association between pulmonary TB and lung cancer."
+  },
+  {
+   "id": "pmc9078090-1",
+   "sourceId": "pmc9078090",
+   "section": "Abstract",
+   "text": "Various investigations have expanded the views that tuberculosis is an important risk factor for lung cancer occurrence. Lung cancer originates from chronic inflammation and infection. It is becoming clearer that Mycobacterium tuberculosis (M.tb) in tuberculosis patients meticulously schemes multiple mechanisms to induce tumor formation and is indispensable to participate in the occurrence of lung cancer. In addition, some additional factors such as age, sex and smoking, accelerate the development of lung cancer after Mycobacterium tuberculosis infection. The clarification of these insights is fostering new diagnoses and therapeutic approaches to prevention of the patients developing from tuberculosis into lung cancer."
+  },
+  {
+   "id": "pmc9078090-2",
+   "sourceId": "pmc9078090",
+   "section": "Conclusions and perspectives",
+   "text": "The epidemiology and molecular biology association between tuberculosis and lung cancer are well researched. Nevertheless, new molecular mechanisms are constantly being discovered. According to the WHO global burden of cancer in 2018 and the WHO global Tuberculosis Report, there are nearly 2.09 million new lung cancer cases and nearly 10.0 million new tuberculosis cases worldwide each year, both of which constitute the burden of tuberculosis-lung cancer. Therefore, in order to make an early and timely diagnosis, better prevention and effective treatment, and reduce the incidence and mortality of tuberculosis and lung cancer, it is of great significance to study the risk factors related to the development of tuberculosis into lung cancer (Fig. 4). In a cohort study of 1,936,512 patients, tuberculosis is correlated with a 1.67-fold increase in the risk of secondary lung cancer. All complications may increase the risk of secondary lung cancer compared with the non-tuberculosis cohort in primary cancer."
+  },
+  {
+   "id": "pmc9078090-3",
+   "sourceId": "pmc9078090",
+   "section": "Conclusions and perspectives",
+   "text": "Some even believe that Mtb is an absolute lung carcinogen, Mtb acts as an initiator and promoter of tumor growth. As a result, clinicians should consider this in patients with TB infection, because in patients with primary cancer, TB is more likely to cause secondary lung cancer. Although a large number of research results indicate that tuberculosis and lung cancer may be anatomically close and develop in the same anatomical unit in the lung, however, some scholars hold the opposite view that this does not indicate that there is clear pathogenesis between tuberculosis and lung cancer. The relationship between tuberculosis and lung cancer is far more complicated than existing research results, and does not conform to a simple causal relationship scheme. We compared the incidence of lung cancer in countries with a high and low incidence of tuberculosis (data source: https://databank.worldbank.org/reports.aspx?source=2&series=SH.TBS.INCD&country=#; https://stat.link/gc07yo)."
+  },
+  {
+   "id": "pmc9078090-4",
+   "sourceId": "pmc9078090",
+   "section": "Conclusions and perspectives",
+   "text": "It is displayed that in countries with low tuberculosis incidence, their incidence of lung cancer has not decreased (Fig. 5). And countries like Lesotho, with a high incidence of tuberculosis, do not have a high incidence of lung cancer, while countries like Korea have a high incidence of tuberculosis and a high incidence of lung cancer. It is worthy to note that, our statistics about the incidence of lung cancer are limited to 2018. Therefore, tuberculosis can increase the risk of lung cancer, but tuberculosis is not more than a direct risk factor for lung cancer, the occurrence of lung cancer is the result of multiple factors."
+  },
+  {
+   "id": "pmc8765243-1",
+   "sourceId": "pmc8765243",
+   "section": "Abstract",
+   "text": "Objective The present systematic review and meta-analysis of randomized clinical trials (RCTs) aimed to investigate the effects of pulmonary rehabilitation in individuals with chronic obstructive pulmonary disease (COPD). Methods The RCTs of pulmonary rehabilitation programs published between 1999 and 2021 were retrieved from electronic databases (PubMed, Cochrane Library, and Embase). Two reviewers independently assessed the topical relevance and trial quality and extracted data for meta-analysis using the Stata software version 14.0. Results A total of 39 trials involving 2,397 participants with COPD were evaluated. We found that patients who received pulmonary rehabilitation program had significant improvement in the 6-min walk test (6MWT), St. George Respiratory Questionnaire score, and the modified British Medical Research Council score as compared to those who received usual care. Yoga and Tai Chi showed significant improvement in the forced expiratory volume (FEV1)% in 1 s predicted value."
+  },
+  {
+   "id": "pmc8765243-2",
+   "sourceId": "pmc8765243",
+   "section": "Abstract",
+   "text": "However, no significant difference was detected in the modified Borg score, forced vital capacity (FVC), and FEV1/FVC predicted value between the pulmonary rehabilitation and usual care groups. Conclusion Yoga and Tai Chi showed a significant improvement in the FEV1% predicted value. Also, pulmonary rehabilitation program improved the exercise capacity, the quality of life, and dyspnoea in patients with COPD.Key messagesA total of 39 trials involving 2,397 participants with COPD were evaluated.We found that patients who received pulmonary rehabilitation program had significant improvement in the 6MWT, St. George Respiratory Questionnaire score, and the modified British Medical Research Council score as compared to those who received usual care.Yoga and Tai Chi showed significant improvement in the FEV1% predicted value.No significant difference was detected in the modified Borg score, FVC, and FEV1/FVC predicted value between the pulmonary rehabilitation and usual care groups."
+  },
+  {
+   "id": "pmc8765243-3",
+   "sourceId": "pmc8765243",
+   "section": "Conclusions",
+   "text": "Despite the limitations, this meta-analysis confirmed that Yoga and Tai Chi have significantly improved the FEV1% predicted value. The pulmonary rehabilitation program improves the exercise capacity, the quality of life, and dyspnoea in patients with COPD. However, additional studies on large datasets and well-designed models are required to substantiate these findings."
+  },
+  {
+   "id": "pmc8622005-1",
+   "sourceId": "pmc8622005",
+   "section": "Abstract",
+   "text": "Pulmonary rehabilitation is a strongly recommended and effective treatment for people with chronic lung disease. However, access to pulmonary rehabilitation is poor. Globally, pulmonary rehabilitation is accessed by less than 3% of people with chronic lung disease. Barriers to referral, uptake and completion of pulmonary rehabilitation are well documented and linked with organizational, practitioner and patient-related factors. Enhancing the knowledge of health care professionals, family carers, and people with chronic lung disease about the program and its benefits produces modest increases in referral and uptake rates, but evidence of the sustainability of such approaches is limited. Additionally, initiatives focusing on addressing organizational barriers to access, such as expanding services and implementing alternative models to the conventional center-based setting, are not yet widely used in clinical practice. The COVID-19 pandemic has highlighted the urgent need for health care systems to deliver pulmonary rehabilitation programs remotely, safely, and efficiently."
+  },
+  {
+   "id": "pmc8622005-2",
+   "sourceId": "pmc8622005",
+   "section": "Abstract",
+   "text": "This paper will discuss the pressing need to address the issue of the low accessibility of pulmonary rehabilitation. It will also highlight the distinctive challenges to pulmonary rehabilitation delivery in rural and remote regions, as well as low-income countries."
+  },
+  {
+   "id": "pmc8622005-3",
+   "sourceId": "pmc8622005",
+   "section": "10. Conclusions",
+   "text": "Access to pulmonary rehabilitation is suboptimal worldwide. Whilst barriers to referral, uptake and completion are well described, there have been few interventions that successfully modify these factors. Improving access to pulmonary rehabilitation through the use of telerehabilitation and home-based models shows promise but requires policy drivers for widespread implementation. The COVID-19 pandemic has highlighted the need to optimize the remote delivery of pulmonary rehabilitation services, with strong quality assurance to ensure optimal patient outcomes."
+  },
+  {
+   "id": "pmc7503605-1",
+   "sourceId": "pmc7503605",
+   "section": "Abstract",
+   "text": "Asthma is a chronic respiratory disease characterized by variable airflow obstruction, bronchial hyperresponsiveness, and airway inflammation. Evidence suggests that air pollution has a negative impact on asthma outcomes in both adult and pediatric populations. The aim of this review is to summarize the current knowledge on the effect of various outdoor and indoor pollutants on asthma outcomes, their burden on its management, as well as to highlight the measures that could result in improved asthma outcomes. Traffic-related air pollution, nitrogen dioxide and second-hand smoking (SHS) exposures represent significant risk factors for asthma development in children. Nevertheless, a causal relation between air pollution and development of adult asthma is not clearly established. Exposure to outdoor pollutants can induce asthma symptoms, exacerbations and decreases in lung function. Active tobacco smoking is associated with poorer asthma control, while exposure to SHS increases the risk of asthma exacerbations, respiratory symptoms and healthcare utilization."
+  },
+  {
+   "id": "pmc7503605-2",
+   "sourceId": "pmc7503605",
+   "section": "Abstract",
+   "text": "Other indoor pollutants such as heating sources and molds can also negatively impact the course of asthma. Global measures, that aim to reduce exposure to air pollutants, are highly needed in order to improve the outcomes and management of adult and pediatric asthma in addition to the existing guidelines."
+  },
+  {
+   "id": "pmc7503605-3",
+   "sourceId": "pmc7503605",
+   "section": "6. Conclusions",
+   "text": "Indoor and outdoor pollution represents a major public health threat with a negative impact on asthma outcomes. Current data showed that not only is the TRAP a risk factor for asthma development in children, but so are the NO 2 and SHS exposures. A causal relation between air pollution and the development of adult asthma is not yet clearly established. The exposure to ourdoor pollutants (O 3, NO 2, SO 2, CO, PM) could induce asthma symptoms, exacerbations and hospitalizations. The effects are dose and duration-dependent. A decrease in lung function was more frequently reported for O 3, NO 2, SO 2 and PM. Active tobacco smoking is associated with poorer asthma control, more frequent exacerbations/hospitalizations, accelerated decline of lung function and a lower response to CS. Exposure to SHS increases the risk of asthma exacerbations, respiratory symptoms, healthcare utilization, and poor lung function."
+  },
+  {
+   "id": "pmc7503605-4",
+   "sourceId": "pmc7503605",
+   "section": "6. Conclusions",
+   "text": "High-level exposures to indoor pollutants (e.g., PM from wood-burning or NO 2 from UFGHs) could induce more symptoms of asthma and higher rates of exacerbation, and have a negative impact on lung function. The sensitization to Aspergillus fumigatus and Penicillium spp seems to be associated with more severe asthma. These negative effects are more evident in children and older people with asthma. Asthma management according to current guidelines could reduce these effects but global measures are mandatory to minimize the exposure to indoor/outdoor pollutants and to improve asthma outcomes. Limited data exists for the effects of dual exposures (e.g., tobacco smoking and other air pollutants or associations between outdoor and indoor air pollutants) on asthma outcomes. Future research is needed on double or multiple exposures, as well as in the identification of a pattern of respiratory disease that increases susceptibility to air pollution."
+  },
+  {
+   "id": "pmc8053261-1",
+   "sourceId": "pmc8053261",
+   "section": "Abstract",
+   "text": "Background The first 1000 days of life -including pregnancy and the first 2 years after birth- represent a critical window for health interventions. This systematic review aimed to summarize the evidence on the relationship between traffic-related air pollutants exposure in the first 1000 days of life and the development of wheezing and asthma, with a particular focus on windows of exposure. Methods Medline and Embase were searched from January 2000 to May 2020 to retrieve population-based birth-cohort studies, including registries, providing quantitative information on the association between exposure to traffic-related air pollutants during pregnancy or early life, and the risk of developing wheezing and asthma in childhood. Screening and selection of the articles were completed independently by three reviewers. The quality of studies was assessed using the Newcastle-Ottawa scale. Results Out of 9681 records retrieved, 26 studies from 21 cohorts were included. The most common traffic-related air pollutant markers were particulate matter (PM) and nitric oxides (NOx)."
+  },
+  {
+   "id": "pmc8053261-2",
+   "sourceId": "pmc8053261",
+   "section": "Abstract",
+   "text": "The variability in terms of pollutants, exposure assessment methods, and exposure levels chosen to present the results did not allow a meta-analysis. Exposure to PM and NOx in pregnancy (10 cohorts) was consistently associated with an increased risk of asthma development, while the association with wheezing development was unclear. The second trimester of pregnancy seemed to be particularly critical for asthma risk. As for exposure during early life (15 cohorts), most studies found a positive association between PM (7/10 studies) and NOx (11/13 studies) and the risk of asthma development, while the risk of wheezing development was controversial. The period of postnatal exposure, however, was less precisely defined and a partial overlap between the period of exposure measurement and that of outcome development was present in a consistent number of studies (14 out of 15) raising doubts on the associations found. Conclusions Traffic-related air pollution during pregnancy is associated with an increased risk of asthma development among children and adolescents."
+  },
+  {
+   "id": "pmc8053261-3",
+   "sourceId": "pmc8053261",
+   "section": "Abstract",
+   "text": "The relationship between exposure in the first two years of life and the development of wheezing and asthma needs to be confirmed in studies with more precise exposure assessment."
+  },
+  {
+   "id": "pmc8053261-4",
+   "sourceId": "pmc8053261",
+   "section": "Conclusions",
+   "text": "Traffic-related air pollution during pregnancy increases the risk of asthma development among children and adolescents. This is in line with studies that considered lung function as an outcome. Also, in line with part of the studies on lung function is the finding of a susceptible time-window in the second trimester of pregnancy which corresponds to a period of intense airways development. We also confirmed a relationship between exposure in the first 2 years of life and asthma, although the time frame and hence the relationship between air pollutants exposure and asthma incidence needs to be further confirmed in studies with more precise exposure assessment. This is crucial for setting up more efficacious preventive strategies. Few studies with inconsistent results are available on the relationship between exposure to air pollutants either in pregnancy or in the 2 years after birth and wheezing development."
+  },
+  {
+   "id": "pmc7950268-1",
+   "sourceId": "pmc7950268",
+   "section": "Abstract",
+   "text": "The prognosis of lung cancer patients with different clinical stages is significantly different. The 5-year survival of stage IA groups can exceed 90%, while patients with stage IV can be less than 10%. Therefore, early diagnosis is extremely important for lung cancer patients. This research focused on various diagnosis methods of early lung cancer, including imaging screening, bronchoscopy, and emerging potential liquid biopsies, as well as volatile organic compounds, autoantibodies, aiming to improve the early diagnosis rate and explore feasible and effective early diagnosis strategies."
+  },
+  {
+   "id": "pmc7950268-2",
+   "sourceId": "pmc7950268",
+   "section": "Summary",
+   "text": "Among the above-mentioned early screening and diagnostic methods of lung cancer, x-ray screening is not recommended. LDCT has obvious advantages and is the most promising imaging method in early screening of lung cancer. Bronchoscopy has a greater advantage in direct vision of intraluminal lesions and can be used as a diagnostic tool. Liquid biopsy, VOCs and special tumor autoantibodies detection are simple and non-invasive. Especially liquid biopsy, it is a hot spot and the direction of future research in early diagnosis of lung cancer in recent years. However, there is currently no clear threshold and standard operating protocol for liquid biopsy, and tumor stage cannot be evaluated like CT. Therefore, the combination of LDCT and liquid biopsy to diagnose lung cancer or develop a reasonable diagnosis method may achieve early detection, early diagnosis and early treatment, thereby benefiting lung cancer patients. Besides, more large-scale research needs to be carried out."
+  },
+  {
+   "id": "pmc8085425-1",
+   "sourceId": "pmc8085425",
+   "section": "Abstract",
+   "text": "Liquid biopsy is an emerging technology with a potential role in the screening and early detection of lung cancer. Several liquid biopsy-derived biomarkers have been identified and are currently under ongoing investigation. In this article, we review the available data on the use of circulating biomarkers for the early detection of lung cancer, focusing on the circulating tumor cells, circulating cell-free DNA, circulating micro-RNAs, tumor-derived exosomes, and tumor-educated platelets, providing an overview of future potential applicability in the clinical practice. While several biomarkers have shown exciting results, diagnostic performance and clinical applicability is still limited. The combination of different biomarkers, as well as their combination with other diagnostic tools show great promise, although further research is still required to define and validate the role of liquid biopsies in clinical practice."
+  },
+  {
+   "id": "pmc8085425-2",
+   "sourceId": "pmc8085425",
+   "section": "Future Perspectives",
+   "text": "While liquid biopsy-derived biomarkers have shown promising results in the early detection of LC, currently, there is no evidence for its use in the screening or diagnosis of LC outside the research setting. These biomarkers are still limited by a significant proportion of false negatives and a negative plasma test still requires a confirmatory tissue biopsy. Indeed, low or absent values of most liquid biopsy components in the very early stages of LC limit their applicability. Due to tumour heterogeneity, to the emergence of different tumours or pre-cancerous conditions and using conventional tissue biopsy as a reference, positive results not related with LC can also be expected, and their clinical significance needs further clarification. The technological advances expected to happen in the next few years may be able to help mitigate these limitations, with the development of more sensitive and specific assays."
+  },
+  {
+   "id": "pmc8085425-3",
+   "sourceId": "pmc8085425",
+   "section": "Future Perspectives",
+   "text": "Biomarker combination and the combined use of biomarkers and other diagnostic tools, such as imaging techniques, seem to be a promising strategy, although the best combinations are still to be defined. Larger and more robust studies are required to define and validate the role of liquid biopsy in the mainstream clinical practice for the screening or diagnosis of LC."
+  },
+  {
+   "id": "pmc6339015-1",
+   "sourceId": "pmc6339015",
+   "section": "Abstract",
+   "text": "There are health consequences to exposure to secondhand smoke (SHS). About two-thirds of children in China live with at least one person, usually a parent, who smokes at home. However, none of the reviews of interventions for reducing SHS have targeted children in China. The purpose of this study was to review the effectiveness of interventions for reducing parental SHS exposure at home among children in China. We searched various electronic databases for English and Chinese publications appearing between 1997 and 2017. Thirteen relevant studies were identified. Common strategies used in intervention groups were non-pharmacological approaches such as counseling plus self-help materials, and attempting to persuade fathers to quit smoking. Family interactions and follow-up sessions providing counseling or using text messages could be helpful to successful quitting. Several encouraging results were observed, including lower cotinine levels in children (n = 2), reduced tobacco consumption (n = 5), and increased quit rates (n = 6) among parents."
+  },
+  {
+   "id": "pmc6339015-2",
+   "sourceId": "pmc6339015",
+   "section": "Abstract",
+   "text": "However, the positive effects were not sustained 3~6 months after the interventions. Self-reported quitting without bio-chemical validation was the most common outcome measure. A study design using biochemical validations, a longer follow-up period, and targeting all people living with children in the same household is recommended."
+  },
+  {
+   "id": "pmc6339015-3",
+   "sourceId": "pmc6339015",
+   "section": "6. Conclusions",
+   "text": "The present review provides the first comprehensive examination of the effectiveness of interventions for protecting children from SHS exposure at home in China. All of the interventions in these studies demonstrated a positive outcome, such as short-term abstinence from smoking and the implementation of a complete no-smoking policy at homes. However, they did not demonstrate positive or sustained effects in terms of an increase in quit rates or a decrease in the biochemical markers of SHS exposure among children. Further trials introducing other approaches, such as the addition of smoking cessation drugs or other protective strategies, and targeting all of the smokers in a home, are needed in the future. Also recommended is a study design that employs a longer follow-up period and biochemical techniques."
+  },
+  {
+   "id": "pmc6562041-1",
+   "sourceId": "pmc6562041",
+   "section": "Abstract",
+   "text": "Secondhand smoke exposure of non-smoking women during pregnancy is associated with a higher risk of adverse birth outcomes. However, the available evidence regarding the association between expectant mothers' secondhand smoke exposure and breastfeeding outcomes remains limited. This systematic review aimed to examine associations between secondhand smoke exposure of nonsmoking women during pregnancy with the initiation, prevalence, and duration or breastfeeding compared to women who were breastfeeding and had not been exposed to secondhand smoke. Women who smoked during pregnancy were excluded. We included case-control, cross-sectional, and cohort studies with a comparison control group. Medline CINAHL, and EMBASE were searched in January 2017. After screening 2777 records we included eight prospective cohort studies. The risk of bias assessment tool for non-randomized studies indicated a high risk of outcome assessment blinding."
+  },
+  {
+   "id": "pmc6562041-2",
+   "sourceId": "pmc6562041",
+   "section": "Abstract",
+   "text": "Meta-analysis of two studies established that the odds of discontinuation of any brestfeeding before six months were significantly increased in the secondhand smoke exposed women (pooled odds = 1.07 [95%CI = 1.01, 1.14], two studies, 1382 women). Therefore, secondhand smoke might be associated with discontinuing any breastfeeding before six months. More research is necessary to understand the association between secondhand smoke and the initiation, prevalence and duration of breastfeeding."
+  },
+  {
+   "id": "pmc6562041-3",
+   "sourceId": "pmc6562041",
+   "section": "Conclusion",
+   "text": "This was a systematic review and meta-analysis of the effects of SHS for women during pregnancy on breastfeeding outcomes. SHS exposure during pregnancy was associated with discontinuation of any breastfeeding before six months compared to no exposure of SHS during pregnancy. However, of the thousands of research articles found only two had sufficient comparability of methods for synthesis and even then the quality of evidence was low indicating that higher quality research is strongly recommended."
+  }
+ ]
+}
