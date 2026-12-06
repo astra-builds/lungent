@@ -392,7 +392,7 @@ export function Header() {
                 title={`Active Role: ${userRole}`}
               >
                 <User className="size-3.5" />
-                <span className="truncate">{userRole || 'Signed In'}</span>
+                <span className="truncate hidden 2xl:inline">{userRole || 'Signed In'}</span>
               </div>
 
               {/* Sign Out Button with Loading State */}

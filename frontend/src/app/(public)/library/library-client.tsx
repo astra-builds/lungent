@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+import '@/modules/research/components/research.css'
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import {
@@ -121,6 +123,14 @@ export function LibraryClient() {
               {dict.library.subtitle}
             </motion.p>
           </div>
+        </SectionContainer>
+
+        {/* Library sections: patient guides (this page) and the research literature */}
+        <SectionContainer size="lg">
+          <nav aria-label="Library sections" className="rl-tabs mx-auto w-fit">
+            <Link href="/library" aria-current="page">Health guides</Link>
+            <Link href="/library/research">Research literature</Link>
+          </nav>
         </SectionContainer>
 
         {/* Search & Filter Toolbar */}
