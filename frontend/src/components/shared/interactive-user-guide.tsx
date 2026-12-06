@@ -15,7 +15,7 @@ export function InteractiveUserGuide() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-teal-800 text-white dark:bg-teal-700 hover:bg-teal-900 dark:hover:bg-teal-600 shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 active:scale-95"
+          className="group flex items-center gap-2.5 px-4 py-3 rounded-full border border-input bg-popover text-popover-foreground shadow-[0_18px_40px_-18px_rgb(4_8_40/0.8)] hover:border-primary hover:-translate-y-0.5 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95"
           aria-label="How to use Lungent guide"
         >
           <HelpCircle className="size-5 shrink-0 transition-transform group-hover:rotate-12" aria-hidden="true" />
@@ -38,7 +38,7 @@ export function InteractiveUserGuide() {
               className={buttonVariants({
                 variant: 'default',
                 size: 'default',
-                className: 'px-6 font-semibold bg-teal-800 hover:bg-teal-900 text-white cursor-pointer',
+                className: 'px-7 font-semibold cursor-pointer',
               })}
             >
               Got it

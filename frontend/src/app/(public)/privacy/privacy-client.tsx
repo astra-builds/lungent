@@ -13,7 +13,7 @@ export function PrivacyClient() {
   const { dict } = useLanguage()
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col xp-shell">
       <Header />
 
       <main className="flex-1 space-y-12 py-10 sm:py-16">

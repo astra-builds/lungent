@@ -71,7 +71,7 @@ function DesignSystemContent() {
   ]
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col xp-shell">
       <Header />
 
       <main className="flex-1 py-8 sm:py-12">
@@ -155,8 +155,8 @@ function DesignSystemContent() {
                   <div className="h-16 w-full rounded-lg bg-primary flex items-end p-2 text-primary-foreground font-bold text-xs">
                     Primary
                   </div>
-                  <div className="text-xs font-semibold">Deep Clinical Teal</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">oklch(0.48 0.14 195)</div>
+                  <div className="text-xs font-semibold">Venous Blue</div>
+                  <div className="text-[10px] text-muted-foreground font-mono">light #3340cf, dark #9dabff</div>
                 </div>
 
                 {/* Secondary Slate */}
@@ -164,8 +164,8 @@ function DesignSystemContent() {
                   <div className="h-16 w-full rounded-lg bg-secondary flex items-end p-2 text-secondary-foreground font-bold text-xs">
                     Secondary
                   </div>
-                  <div className="text-xs font-semibold">Clinical Slate</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">oklch(0.94 0.015 220)</div>
+                  <div className="text-xs font-semibold">Film Slate</div>
+                  <div className="text-[10px] text-muted-foreground font-mono">light #e3e8f9, dark #1a2257</div>
                 </div>
 
                 {/* Success Emerald */}
@@ -173,8 +173,8 @@ function DesignSystemContent() {
                   <div className="h-16 w-full rounded-lg bg-emerald-600 flex items-end p-2 text-white font-bold text-xs">
                     Success
                   </div>
-                  <div className="text-xs font-semibold">Medical Jade / Low Risk</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">oklch(0.55 0.16 150)</div>
+                  <div className="text-xs font-semibold">Jade / Low Risk</div>
+                  <div className="text-[10px] text-muted-foreground font-mono">light #0c7355, dark #55d9ae</div>
                 </div>
 
                 {/* Warning Amber */}
@@ -182,8 +182,8 @@ function DesignSystemContent() {
                   <div className="h-16 w-full rounded-lg bg-amber-500 flex items-end p-2 text-slate-900 font-bold text-xs">
                     Warning
                   </div>
-                  <div className="text-xs font-semibold">Clinical Amber / Moderate</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">oklch(0.68 0.16 65)</div>
+                  <div className="text-xs font-semibold">Amber / Moderate</div>
+                  <div className="text-[10px] text-muted-foreground font-mono">light #a85e07, dark #ffbe6b</div>
                 </div>
 
                 {/* Destructive Crimson */}
@@ -191,8 +191,8 @@ function DesignSystemContent() {
                   <div className="h-16 w-full rounded-lg bg-rose-600 flex items-end p-2 text-white font-bold text-xs">
                     Destructive
                   </div>
-                  <div className="text-xs font-semibold">Clinical Crimson / High Risk</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">oklch(0.55 0.22 25)</div>
+                  <div className="text-xs font-semibold">Arterial Red / High Risk</div>
+                  <div className="text-[10px] text-muted-foreground font-mono">light #c3122f, dark #ff6b76</div>
                 </div>
 
                 {/* Info Sky */}
@@ -200,8 +200,8 @@ function DesignSystemContent() {
                   <div className="h-16 w-full rounded-lg bg-sky-600 flex items-end p-2 text-white font-bold text-xs">
                     Info
                   </div>
-                  <div className="text-xs font-semibold">Pulmonary Sky Blue</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">oklch(0.56 0.15 240)</div>
+                  <div className="text-xs font-semibold">Breath Cyan</div>
+                  <div className="text-[10px] text-muted-foreground font-mono">light #0d6791, dark #84d8ff</div>
                 </div>
               </div>
             </div>

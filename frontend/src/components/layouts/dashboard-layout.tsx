@@ -50,9 +50,9 @@ export function DashboardLayout({
   const [isMobileOpen, setIsMobileOpen] = React.useState(false)
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen xp-shell flex flex-col">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 flex h-16 sm:h-18 items-center justify-between border-b border-gray-100 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md px-4 sm:px-6 shadow-xs">
+      <header className="sticky top-0 z-30 flex h-16 sm:h-18 items-center justify-between border-b border-border bg-background/75 backdrop-blur-xl px-4 sm:px-6">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -127,13 +127,13 @@ export function DashboardLayout({
         <aside
           aria-label="Sidebar Navigation"
           className={cn(
-            "hidden md:flex flex-col border-r border-gray-100 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md transition-all duration-200",
+            "hidden md:flex flex-col shrink-0 self-start sticky top-18 h-[calc(100dvh-5.5rem)] m-3 mr-0 overflow-hidden rounded-3xl border border-border bg-sidebar/85 backdrop-blur-xl transition-[width] duration-300",
             isSidebarOpen ? "w-64" : "w-16"
           )}
         >
           <div className="flex items-center justify-between p-3 border-b border-border/60">
             {isSidebarOpen ? (
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground pl-2">
+              <span className="text-sm font-semibold text-muted-foreground pl-2">
                 Navigation
               </span>
             ) : null}
@@ -155,10 +155,10 @@ export function DashboardLayout({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 select-none",
+                    "relative flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 select-none",
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-xs font-semibold"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary hover:translate-x-0.5",
+                      ? "bg-primary text-primary-foreground shadow-[0_0_28px_-8px_var(--ring)] font-semibold"
+                      : "text-muted-foreground hover:bg-primary/10 hover:text-foreground hover:translate-x-1",
                     !isSidebarOpen && "justify-center px-2 hover:translate-x-0"
                   )}
                   title={!isSidebarOpen ? item.label : undefined}
@@ -229,7 +229,7 @@ export function DashboardLayout({
         )}
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 bg-slate-50/50 dark:bg-slate-950/50">
+        <main className="flex-1 min-w-0 overflow-x-hidden p-4 sm:p-6 lg:p-8">
           <div className="max-w-7xl mx-auto space-y-6">
             {children}
           </div>

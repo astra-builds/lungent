@@ -1,12 +1,187 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../experience/experience.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* The Tailwind palettes are re-tuned to the brand, so every existing screen
+   inherits the new colour world without its markup changing. */
+@theme {
+  --color-slate-50: #f4f6fd;
+  --color-slate-100: #e9edfa;
+  --color-slate-200: #d7ddf2;
+  --color-slate-300: #b9c2e4;
+  --color-slate-400: #8b95c2;
+  --color-slate-500: #66709f;
+  --color-slate-600: #4a5380;
+  --color-slate-700: #353d66;
+  --color-slate-800: #1c2350;
+  --color-slate-900: #0e1440;
+  --color-slate-950: #070b28;
+  --color-gray-50: #f4f6fd;
+  --color-gray-100: #e9edfa;
+  --color-gray-200: #d7ddf2;
+  --color-gray-300: #b9c2e4;
+  --color-gray-400: #8b95c2;
+  --color-gray-500: #66709f;
+  --color-gray-600: #4a5380;
+  --color-gray-700: #353d66;
+  --color-gray-800: #1c2350;
+  --color-gray-900: #0e1440;
+  --color-gray-950: #070b28;
+  --color-zinc-50: #f4f6fd;
+  --color-zinc-100: #e9edfa;
+  --color-zinc-200: #d7ddf2;
+  --color-zinc-300: #b9c2e4;
+  --color-zinc-400: #8b95c2;
+  --color-zinc-500: #66709f;
+  --color-zinc-600: #4a5380;
+  --color-zinc-700: #353d66;
+  --color-zinc-800: #1c2350;
+  --color-zinc-900: #0e1440;
+  --color-zinc-950: #070b28;
+  --color-neutral-50: #f4f6fd;
+  --color-neutral-100: #e9edfa;
+  --color-neutral-200: #d7ddf2;
+  --color-neutral-300: #b9c2e4;
+  --color-neutral-400: #8b95c2;
+  --color-neutral-500: #66709f;
+  --color-neutral-600: #4a5380;
+  --color-neutral-700: #353d66;
+  --color-neutral-800: #1c2350;
+  --color-neutral-900: #0e1440;
+  --color-neutral-950: #070b28;
+  --color-stone-50: #f4f6fd;
+  --color-stone-100: #e9edfa;
+  --color-stone-200: #d7ddf2;
+  --color-stone-300: #b9c2e4;
+  --color-stone-400: #8b95c2;
+  --color-stone-500: #66709f;
+  --color-stone-600: #4a5380;
+  --color-stone-700: #353d66;
+  --color-stone-800: #1c2350;
+  --color-stone-900: #0e1440;
+  --color-stone-950: #070b28;
+  --color-teal-50: #eefaff;
+  --color-teal-100: #d9f3ff;
+  --color-teal-200: #bdebff;
+  --color-teal-300: #8ad9fa;
+  --color-teal-400: #4fc0ef;
+  --color-teal-500: #1f9fd6;
+  --color-teal-600: #127fb2;
+  --color-teal-700: #11658f;
+  --color-teal-800: #135474;
+  --color-teal-900: #124360;
+  --color-teal-950: #082a40;
+  --color-cyan-50: #effbff;
+  --color-cyan-100: #def5ff;
+  --color-cyan-200: #c0ecff;
+  --color-cyan-300: #93dfff;
+  --color-cyan-400: #5accfa;
+  --color-cyan-500: #2db0ea;
+  --color-cyan-600: #1590c9;
+  --color-cyan-700: #1373a2;
+  --color-cyan-800: #166085;
+  --color-cyan-900: #174f6e;
+  --color-cyan-950: #0f324a;
+  --color-sky-50: #effbff;
+  --color-sky-100: #def5ff;
+  --color-sky-200: #c0ecff;
+  --color-sky-300: #93dfff;
+  --color-sky-400: #5accfa;
+  --color-sky-500: #2db0ea;
+  --color-sky-600: #1590c9;
+  --color-sky-700: #1373a2;
+  --color-sky-800: #166085;
+  --color-sky-900: #174f6e;
+  --color-sky-950: #0f324a;
+  --color-blue-50: #eef0ff;
+  --color-blue-100: #e0e3ff;
+  --color-blue-200: #c7ccff;
+  --color-blue-300: #a6adff;
+  --color-blue-400: #8289ff;
+  --color-blue-500: #5b6cff;
+  --color-blue-600: #4450ee;
+  --color-blue-700: #3840cb;
+  --color-blue-800: #3037a3;
+  --color-blue-900: #2d3481;
+  --color-blue-950: #1b1e4c;
+  --color-indigo-50: #eef0ff;
+  --color-indigo-100: #e0e3ff;
+  --color-indigo-200: #c7ccff;
+  --color-indigo-300: #a6adff;
+  --color-indigo-400: #8289ff;
+  --color-indigo-500: #5b6cff;
+  --color-indigo-600: #4450ee;
+  --color-indigo-700: #3840cb;
+  --color-indigo-800: #3037a3;
+  --color-indigo-900: #2d3481;
+  --color-indigo-950: #1b1e4c;
+  --color-purple-50: #fcf1ff;
+  --color-purple-100: #f8e1fd;
+  --color-purple-200: #f1c6fa;
+  --color-purple-300: #e89df3;
+  --color-purple-400: #d96ce6;
+  --color-purple-500: #c145cc;
+  --color-purple-600: #a22fab;
+  --color-purple-700: #86258b;
+  --color-purple-800: #6f2272;
+  --color-purple-900: #5c215e;
+  --color-purple-950: #3c0a3f;
+  --color-violet-50: #fcf1ff;
+  --color-violet-100: #f8e1fd;
+  --color-violet-200: #f1c6fa;
+  --color-violet-300: #e89df3;
+  --color-violet-400: #d96ce6;
+  --color-violet-500: #c145cc;
+  --color-violet-600: #a22fab;
+  --color-violet-700: #86258b;
+  --color-violet-800: #6f2272;
+  --color-violet-900: #5c215e;
+  --color-violet-950: #3c0a3f;
+  --color-fuchsia-50: #fcf1ff;
+  --color-fuchsia-100: #f8e1fd;
+  --color-fuchsia-200: #f1c6fa;
+  --color-fuchsia-300: #e89df3;
+  --color-fuchsia-400: #d96ce6;
+  --color-fuchsia-500: #c145cc;
+  --color-fuchsia-600: #a22fab;
+  --color-fuchsia-700: #86258b;
+  --color-fuchsia-800: #6f2272;
+  --color-fuchsia-900: #5c215e;
+  --color-fuchsia-950: #3c0a3f;
+  --color-rose-50: #fff0f1;
+  --color-rose-100: #ffe0e3;
+  --color-rose-200: #ffc6cc;
+  --color-rose-300: #ff9ba5;
+  --color-rose-400: #ff6672;
+  --color-rose-500: #ff4a55;
+  --color-rose-600: #e8203a;
+  --color-rose-700: #c3122f;
+  --color-rose-800: #a1132d;
+  --color-rose-900: #87162c;
+  --color-rose-950: #4b0613;
+  --color-red-50: #fff0f1;
+  --color-red-100: #ffe0e3;
+  --color-red-200: #ffc6cc;
+  --color-red-300: #ff9ba5;
+  --color-red-400: #ff6672;
+  --color-red-500: #ff4a55;
+  --color-red-600: #e8203a;
+  --color-red-700: #c3122f;
+  --color-red-800: #a1132d;
+  --color-red-900: #87162c;
+  --color-red-950: #4b0613;
+}
 
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --font-read: var(--font-read);
+
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -75,146 +250,120 @@
 }
 
 :root {
-  /* Lungent Healthcare Palette - Light Theme */
-  --background: oklch(0.985 0.004 200);
-  --foreground: oklch(0.18 0.02 215);
+  --font-sans: 'Bricolage Grotesque Variable', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-read: 'Newsreader Variable', Georgia, serif;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 215);
+  /* Light theme: the lightbox where films are read. */
+  --background: #eef3fa;
+  --foreground: #0a1030;
+  --card: rgb(255 255 255 / 0.84);
+  --card-foreground: #0a1030;
+  --popover: #ffffff;
+  --popover-foreground: #0a1030;
+  --primary: #3340cf;
+  --primary-foreground: #ffffff;
+  --primary-hover: #262fa8;
+  --primary-subtle: #e8eaff;
+  --secondary: #e3e8f9;
+  --secondary-foreground: #141b46;
+  --secondary-hover: #d6ddf4;
+  --muted: #e9eefa;
+  --muted-foreground: #464f7c;
+  --accent: #e7eaff;
+  --accent-foreground: #1c2670;
+  --border: #d4dbef;
+  --input: #c9d2ec;
+  --ring: #5b6cff;
+  --cta: #ff4a55;
+  --cta-foreground: #16030a;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 215);
+  --destructive: #c3122f;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #ffe9ec;
+  --success: #0c7355;
+  --success-foreground: #ffffff;
+  --success-subtle: #e1f6ee;
+  --success-border: #b0e2cf;
+  --warning: #a85e07;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fff2dc;
+  --warning-border: #f2d49f;
+  --info: #0d6791;
+  --info-foreground: #ffffff;
+  --info-subtle: #e1f3fc;
+  --info-border: #b1ddf0;
 
-  /* Muted Clinical Teal - Trustworthy, Calm, Human-Centered */
-  --primary: oklch(0.44 0.08 185);
-  --primary-foreground: oklch(0.99 0 0);
-  --primary-hover: oklch(0.38 0.08 185);
-  --primary-subtle: oklch(0.96 0.015 185);
+  --radius: 0.875rem;
 
-  /* Clinical Slate */
-  --secondary: oklch(0.95 0.008 220);
-  --secondary-foreground: oklch(0.24 0.02 220);
-  --secondary-hover: oklch(0.90 0.01 220);
+  --sidebar: #f7f9ff;
+  --sidebar-foreground: #141b46;
+  --sidebar-primary: #3340cf;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7eaff;
+  --sidebar-accent-foreground: #1c2670;
+  --sidebar-border: #d4dbef;
+  --sidebar-ring: #5b6cff;
 
-  --muted: oklch(0.96 0.005 220);
-  --muted-foreground: oklch(0.42 0.015 220);
-
-  --accent: oklch(0.96 0.015 185);
-  --accent-foreground: oklch(0.25 0.06 185);
-
-  --border: oklch(0.90 0.008 215);
-  --input: oklch(0.90 0.008 215);
-  --ring: oklch(0.44 0.08 185);
-
-  /* Semantic Clinical Statuses - Soft & Muted */
-  --destructive: oklch(0.50 0.12 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --destructive-subtle: oklch(0.96 0.02 25);
-
-  --success: oklch(0.50 0.08 165);
-  --success-foreground: oklch(0.99 0 0);
-  --success-subtle: oklch(0.96 0.018 165);
-  --success-border: oklch(0.86 0.04 165);
-
-  --warning: oklch(0.65 0.09 70);
-  --warning-foreground: oklch(0.22 0.04 70);
-  --warning-subtle: oklch(0.96 0.02 70);
-  --warning-border: oklch(0.88 0.04 70);
-
-  --info: oklch(0.52 0.07 225);
-  --info-foreground: oklch(0.99 0 0);
-  --info-subtle: oklch(0.96 0.015 225);
-  --info-border: oklch(0.88 0.03 225);
-
-  --radius: 0.625rem;
-
-  /* Sidebar Tokens */
-  --sidebar: oklch(0.98 0.004 215);
-  --sidebar-foreground: oklch(0.22 0.015 215);
-  --sidebar-primary: oklch(0.44 0.08 185);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.015 185);
-  --sidebar-accent-foreground: oklch(0.22 0.05 185);
-  --sidebar-border: oklch(0.91 0.008 215);
-  --sidebar-ring: oklch(0.44 0.08 185);
-
-  /* Charts - Clinical and Calm */
-  --chart-1: oklch(0.44 0.08 185);
-  /* Muted Teal Primary */
-  --chart-2: oklch(0.50 0.08 165);
-  /* Soft Sage */
-  --chart-3: oklch(0.65 0.09 70);
-  /* Clinical Amber */
-  --chart-4: oklch(0.50 0.12 25);
-  /* Muted Brick Red */
-  --chart-5: oklch(0.52 0.07 225);
-  /* Slate Blue */
+  --chart-1: #4450ee;
+  --chart-2: #e8456f;
+  --chart-3: #d98a0b;
+  --chart-4: #c3122f;
+  --chart-5: #1590c9;
 }
 
 .dark {
-  /* Lungent Healthcare Palette - Dark Theme */
-  --background: oklch(0.14 0.02 220);
-  --foreground: oklch(0.96 0.01 215);
+  /* Dark theme: a radiograph at night. */
+  --background: #05071a;
+  --foreground: #f2f5ff;
+  --card: rgb(13 19 58 / 0.76);
+  --card-foreground: #f2f5ff;
+  --popover: #0e1440;
+  --popover-foreground: #f2f5ff;
+  --primary: #9dabff;
+  --primary-foreground: #070b28;
+  --primary-hover: #bac4ff;
+  --primary-subtle: #171e55;
+  --secondary: #1a2257;
+  --secondary-foreground: #e8edff;
+  --secondary-hover: #232d6b;
+  --muted: #151c4b;
+  --muted-foreground: #b0bbe5;
+  --accent: #1c2563;
+  --accent-foreground: #dfe5ff;
+  --border: rgb(189 235 255 / 0.16);
+  --input: rgb(189 235 255 / 0.32);
+  --ring: #bdebff;
 
-  --card: oklch(0.18 0.02 220);
-  --card-foreground: oklch(0.96 0.01 215);
+  --destructive: #ff6b76;
+  --destructive-foreground: #1a0308;
+  --destructive-subtle: rgb(255 74 85 / 0.16);
+  --success: #55d9ae;
+  --success-foreground: #03150f;
+  --success-subtle: rgb(45 205 155 / 0.14);
+  --success-border: rgb(85 217 174 / 0.32);
+  --warning: #ffbe6b;
+  --warning-foreground: #1c1002;
+  --warning-subtle: rgb(255 170 70 / 0.14);
+  --warning-border: rgb(255 190 107 / 0.34);
+  --info: #84d8ff;
+  --info-foreground: #03111a;
+  --info-subtle: rgb(110 200 255 / 0.14);
+  --info-border: rgb(132 216 255 / 0.32);
 
-  --popover: oklch(0.18 0.02 220);
-  --popover-foreground: oklch(0.96 0.01 215);
+  --sidebar: #090e2e;
+  --sidebar-foreground: #e8edff;
+  --sidebar-primary: #9dabff;
+  --sidebar-primary-foreground: #070b28;
+  --sidebar-accent: #1c2563;
+  --sidebar-accent-foreground: #dfe5ff;
+  --sidebar-border: rgb(189 235 255 / 0.14);
+  --sidebar-ring: #bdebff;
 
-  /* High-legibility Clinical Teal - Muted & Calm */
-  --primary: oklch(0.64 0.08 185);
-  --primary-foreground: oklch(0.12 0.03 185);
-  --primary-hover: oklch(0.70 0.08 185);
-  --primary-subtle: oklch(0.20 0.025 185);
-
-  --secondary: oklch(0.24 0.015 220);
-  --secondary-foreground: oklch(0.94 0.01 215);
-  --secondary-hover: oklch(0.28 0.02 220);
-
-  --muted: oklch(0.22 0.015 220);
-  --muted-foreground: oklch(0.75 0.015 215);
-
-  --accent: oklch(0.22 0.025 185);
-  --accent-foreground: oklch(0.90 0.04 185);
-
-  --border: oklch(0.26 0.015 220);
-  --input: oklch(0.26 0.015 220);
-  --ring: oklch(0.64 0.08 185);
-
-  --destructive: oklch(0.60 0.12 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --destructive-subtle: oklch(0.22 0.03 25);
-
-  --success: oklch(0.65 0.09 165);
-  --success-foreground: oklch(0.10 0.03 165);
-  --success-subtle: oklch(0.22 0.03 165);
-  --success-border: oklch(0.32 0.05 165);
-
-  --warning: oklch(0.72 0.09 70);
-  --warning-foreground: oklch(0.14 0.03 70);
-  --warning-subtle: oklch(0.22 0.03 70);
-  --warning-border: oklch(0.35 0.05 70);
-
-  --info: oklch(0.66 0.08 225);
-  --info-foreground: oklch(0.10 0.03 225);
-  --info-subtle: oklch(0.22 0.03 225);
-  --info-border: oklch(0.34 0.05 225);
-
-  --sidebar: oklch(0.16 0.015 220);
-  --sidebar-foreground: oklch(0.92 0.01 215);
-  --sidebar-primary: oklch(0.64 0.08 185);
-  --sidebar-primary-foreground: oklch(0.12 0.03 185);
-  --sidebar-accent: oklch(0.22 0.025 185);
-  --sidebar-accent-foreground: oklch(0.92 0.04 185);
-  --sidebar-border: oklch(0.24 0.015 220);
-  --sidebar-ring: oklch(0.64 0.08 185);
-
-  --chart-1: oklch(0.64 0.08 185);
-  --chart-2: oklch(0.65 0.09 165);
-  --chart-3: oklch(0.72 0.09 70);
-  --chart-4: oklch(0.60 0.12 25);
-  --chart-5: oklch(0.66 0.08 225);
+  --chart-1: #8289ff;
+  --chart-2: #ff9bb3;
+  --chart-3: #ffbe6b;
+  --chart-4: #ff6b76;
+  --chart-5: #84d8ff;
 }
 
 @layer base {
@@ -223,12 +372,13 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased text-base leading-relaxed;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply text-foreground antialiased text-base leading-relaxed;
+    font-optical-sizing: auto;
   }
 
+  /* The page colour sits on the root so the living background can show through. */
   html {
-    @apply font-sans scroll-smooth;
+    @apply bg-background font-sans scroll-smooth;
   }
 }
 
@@ -263,11 +413,11 @@
 
   0%,
   100% {
-    box-shadow: 0 0 15px -3px rgba(13, 148, 136, 0.25);
+    box-shadow: 0 0 15px -3px rgba(91, 108, 255, 0.35);
   }
 
   50% {
-    box-shadow: 0 0 28px 4px rgba(13, 148, 136, 0.45);
+    box-shadow: 0 0 28px 4px rgba(91, 108, 255, 0.55);
   }
 }
 
@@ -290,7 +440,7 @@
 
 .btn-cta-glow:hover {
   transform: scale(1.04);
-  box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 10px 30px -6px rgba(91, 108, 255, 0.55);
 }
 
 .btn-cta-glow:active {
@@ -303,8 +453,8 @@
 
 .card-interactive:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 30px -10px rgba(15, 23, 42, 0.08);
-  border-color: rgba(13, 148, 136, 0.4);
+  box-shadow: 0 24px 44px -18px rgba(8, 12, 46, 0.35);
+  border-color: rgba(130, 137, 255, 0.55);
 }
 
 /* Bangla typography enhancement */

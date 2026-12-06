@@ -25,8 +25,8 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           aria-invalid={hasError ? "true" : undefined}
           className={cn(
-            "flex h-9 w-full appearance-none rounded-lg border bg-background px-3 py-1 pr-8 text-sm shadow-xs transition-colors cursor-pointer",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary",
+            "flex h-10 w-full appearance-none rounded-xl border bg-popover px-3.5 py-1 pr-8 text-sm transition-[border-color,box-shadow] cursor-pointer",
+            "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 focus-visible:border-primary",
             "disabled:cursor-not-allowed disabled:opacity-50",
             hasError
               ? "border-destructive text-destructive focus-visible:ring-destructive/30"

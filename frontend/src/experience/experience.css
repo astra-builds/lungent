@@ -1,0 +1,127 @@
+/* The shared visual language: the living background, breathing type and a few
+   signature controls. Colour tokens live in app/globals.css. */
+
+.xp-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  display: block;
+  pointer-events: none;
+}
+
+.no-webgl body {
+  background:
+    radial-gradient(circle at 75% 40%, rgb(91 108 255 / 0.28), transparent 55%) fixed;
+}
+.no-webgl .xp-caption { display: none; }
+/* The closing section keeps its arterial red even without the 3D stage. */
+.no-webgl .xp-finale { background: linear-gradient(#ea2f45, #9c0c34); }
+
+@media print {
+  .xp-stage { display: none; }
+}
+
+/* The old blurred blobs are replaced by the real thing behind them. */
+.xp-shell .animate-lung-breathe { display: none; }
+
+::selection { background: #ff4a55; color: #fff; }
+
+html { scrollbar-color: rgb(130 137 255 / 0.55) transparent; }
+
+:where(h1, h2) { letter-spacing: -0.024em; text-wrap: balance; }
+
+/* One headline colour: weight and breath carry the emphasis instead. */
+main h1 :is(.text-primary, [class*='text-teal-']) { color: inherit; }
+
+/* Headings take a breath as they arrive. Fill is "backwards" only, so nothing
+   lingers on the element to trap fixed-position dialogs. */
+@keyframes xp-inhale {
+  from { opacity: 0; translate: 0 0.22em; font-weight: 220; font-stretch: 75%; letter-spacing: 0.012em; }
+}
+
+@keyframes xp-swell {
+  from { font-weight: 260; font-stretch: 76%; letter-spacing: 0.01em; }
+}
+
+@keyframes xp-page {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main h1 { animation: xp-inhale 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .xp-shell main { animation: xp-page 0.7s ease backwards; }
+
+  @supports (animation-timeline: view()) {
+    main h2 {
+      animation: xp-swell linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    [role='dialog'] h2 { animation: none; }
+  }
+}
+
+/* Page titles on editorial screens speak up. */
+.xp-shell main h1 { font-stretch: 92%; line-height: 1.02; }
+
+/* The one coral action: starting the assessment. */
+.xp-cta {
+  background: #ff4a55 !important;
+  color: #16030a !important;
+  border-color: transparent !important;
+  transition: background-color 0.25s, box-shadow 0.35s, scale 0.2s !important;
+}
+.xp-cta:hover:not(:disabled) {
+  background: #ff6a73 !important;
+  box-shadow: 0 0 46px -6px rgb(255 110 130 / 0.8) !important;
+}
+
+/* A quiet note explaining what the background is showing. */
+.xp-caption {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 1;
+  max-width: 270px;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 1180px) {
+  .xp-caption { display: block; }
+}
+
+/* Giant outline wordmark that closes every public page. */
+.xp-wordmark {
+  font-size: clamp(5rem, 22vw, 23rem);
+  line-height: 0.8;
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--foreground) 22%, transparent);
+  user-select: none;
+  transition: font-stretch 1.2s, -webkit-text-stroke-color 0.6s;
+}
+.xp-wordmark:hover {
+  font-stretch: 100%;
+  -webkit-text-stroke-color: #ff4a55;
+}
+
+/* Anything floating over the page stays solid and legible. */
+.fixed.inset-0 .bg-card { background-color: var(--popover); }
+
+/* Editorial page openings: type takes the left, the lungs keep the right. */
+main h1 .bg-clip-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+.xp-page-hero h1 { font-size: clamp(3rem, 7.4vw, 7.4rem) !important; line-height: 0.95 !important; font-stretch: 84%; font-weight: 750; letter-spacing: -0.03em; }
+@media (min-width: 1180px) {
+  .xp-page-hero { margin-inline: 0 !important; max-width: 56rem !important; text-align: left !important; padding-block: 6svh 3svh; }
+  .xp-page-hero p { margin-inline: 0 !important; max-width: 36rem; }
+}

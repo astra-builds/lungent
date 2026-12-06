@@ -34,8 +34,8 @@ export function Tabs({
       className={cn(
         "flex items-center",
         variant === 'underline' && "border-b border-border gap-6",
-        variant === 'pills' && "gap-1.5 p-1 bg-muted/60 rounded-xl",
-        variant === 'segmented' && "grid w-full grid-flow-col auto-cols-fr p-1 bg-muted rounded-xl",
+        variant === 'pills' && "gap-1.5 p-1 bg-muted/70 rounded-full",
+        variant === 'segmented' && "grid w-full grid-flow-col auto-cols-fr p-1 bg-muted rounded-full",
         className
       )}
     >
@@ -55,19 +55,19 @@ export function Tabs({
               "inline-flex items-center justify-center gap-2 text-sm font-medium transition-all select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-ring rounded-lg",
               tab.disabled && "cursor-not-allowed opacity-40",
               variant === 'underline' && [
-                "pb-2.5 pt-1 px-1 border-b-2 rounded-none -mb-[1px]",
+                "pb-2.5 pt-1 px-1 border-b-[3px] rounded-none -mb-[1px]",
                 isActive
-                  ? "border-primary text-primary font-semibold"
+                  ? "border-[#ff4a55] text-foreground font-semibold"
                   : "border-transparent text-muted-foreground hover:text-foreground hover:border-border",
               ],
               variant === 'pills' && [
-                "px-3 py-1.5 text-xs rounded-lg",
+                "px-3.5 py-1.5 text-xs rounded-full",
                 isActive
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground",
               ],
               variant === 'segmented' && [
-                "py-1.5 px-3 text-xs rounded-lg text-center",
+                "py-1.5 px-3 text-xs rounded-full text-center",
                 isActive
                   ? "bg-card text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground",

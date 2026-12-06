@@ -28,23 +28,23 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card p-5 shadow-xs space-y-3 transition-all hover:border-primary/40",
+        "group rounded-3xl border border-border bg-card p-5 shadow-[0_1px_0_0_rgb(255_255_255/0.05)_inset,0_18px_44px_-34px_rgb(6_10_44/0.55)] space-y-3 transition-all duration-300 hover:border-primary/50 hover:-translate-y-0.5",
         className
       )}
       {...props}
     >
       <div className="flex items-center justify-between text-muted-foreground">
-        <span className="text-xs font-semibold uppercase tracking-wider">{title}</span>
+        <span className="text-sm font-semibold">{title}</span>
         {icon && (
-          <div className="p-2 rounded-lg bg-primary/10 text-primary">
+          <div className="p-2.5 rounded-full bg-primary/12 text-primary transition-transform duration-500 group-hover:scale-110">
             {icon}
           </div>
         )}
       </div>
 
       <div className="space-y-1">
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="text-2xl font-bold tracking-tight text-foreground font-sans">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="min-w-0 break-words text-4xl font-extrabold leading-none tracking-tight [font-stretch:80%] tabular-nums text-foreground font-sans">
             {value}
           </div>
           {badge && <div className="shrink-0">{badge}</div>}

@@ -50,12 +50,12 @@ const sensitivityComparisonData = [
   {
     name: 'Internal Validation (2024)',
     sensitivity: 92.5,
-    fill: '#0d9488',
+    fill: '#6b77ff',
   },
   {
     name: 'External Cohort (2023)',
     sensitivity: 94.4,
-    fill: '#10b981',
+    fill: '#ff7a95',
   },
 ]
 
@@ -67,7 +67,7 @@ export function ModelPerformanceSection() {
   }, [])
 
   return (
-    <section className="relative pt-10 sm:pt-14 pb-4 sm:pb-6 overflow-hidden bg-gradient-to-b from-background via-teal-500/[0.015] to-background">
+    <section className="relative pt-4 pb-4 sm:pb-6 overflow-hidden">
       {/* Pulmonary Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-teal-500/5 dark:bg-teal-400/5 blur-3xl rounded-full pointer-events-none -z-10" />
 
@@ -323,7 +323,7 @@ export function ModelPerformanceSection() {
                 {isMounted ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={rocData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.6} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.9} />
                       <XAxis
                         dataKey="fpr"
                         type="number"
@@ -345,14 +345,14 @@ export function ModelPerformanceSection() {
                           '',
                         ]}
                         labelFormatter={(lbl) => `FPR: ${(Number(lbl) * 100).toFixed(0)}%`}
-                        contentStyle={{ backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '12px' }}
+                        contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '14px', border: '1px solid var(--border)', fontSize: '12px' }}
                       />
                       <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
                       <Line
                         type="monotone"
                         dataKey="internalTPR"
                         name="Internal (AUC = 0.89)"
-                        stroke="#0d9488"
+                        stroke="#6b77ff"
                         strokeWidth={2.5}
                         dot={false}
                         activeDot={{ r: 5 }}
@@ -361,7 +361,7 @@ export function ModelPerformanceSection() {
                         type="monotone"
                         dataKey="externalTPR"
                         name="External (AUC = 0.85)"
-                        stroke="#10b981"
+                        stroke="#ff7a95"
                         strokeWidth={2.5}
                         dot={false}
                         activeDot={{ r: 5 }}
@@ -370,7 +370,7 @@ export function ModelPerformanceSection() {
                         type="monotone"
                         dataKey="baseline"
                         name="Random Guess (AUC = 0.50)"
-                        stroke="#94a3b8"
+                        stroke="#8b95c2"
                         strokeWidth={1.5}
                         strokeDasharray="4 4"
                         dot={false}
@@ -403,7 +403,7 @@ export function ModelPerformanceSection() {
                 {isMounted ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={sensitivityComparisonData} margin={{ top: 15, right: 15, left: -10, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.6} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.9} />
                       <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                       <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
                       <Tooltip
@@ -411,7 +411,7 @@ export function ModelPerformanceSection() {
                           typeof val === 'number' ? `${val}%` : String(val),
                           'Sensitivity',
                         ]}
-                        contentStyle={{ backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '12px' }}
+                        contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '14px', border: '1px solid var(--border)', fontSize: '12px' }}
                       />
                       <Bar dataKey="sensitivity" name="Sensitivity (%)" radius={[8, 8, 0, 0]} maxBarSize={90}>
                         {sensitivityComparisonData.map((entry, index) => (

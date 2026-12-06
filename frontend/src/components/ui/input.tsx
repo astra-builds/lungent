@@ -32,9 +32,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={hasError ? "true" : undefined}
           ref={ref}
           className={cn(
-            "flex h-9 w-full rounded-lg border bg-background px-3 py-1 text-sm shadow-xs transition-colors",
+            "flex h-10 w-full rounded-xl border bg-card px-3.5 py-1 text-sm transition-[border-color,box-shadow]",
             "file:border-0 file:bg-transparent file:text-sm file:font-medium",
-            "placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary",
+            "placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 focus-visible:border-primary",
             "disabled:cursor-not-allowed disabled:opacity-50",
             leftIcon && "pl-9",
             (rightIcon || isPassword) && "pr-9",

@@ -46,7 +46,7 @@ export function DocsClient() {
   const [activeTab, setActiveTab] = useState<TabKey>('overview')
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-background selection:bg-primary/20">
+    <div className="relative flex min-h-screen flex-col xp-shell selection:bg-primary/20">
       {/* Ambient Respiration & Floating Glow (Pulmonary AI Aesthetic) */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[680px] pointer-events-none overflow-hidden -z-10">
         <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />

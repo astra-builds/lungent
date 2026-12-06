@@ -25,7 +25,7 @@ export function PageHeader({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-sans">
+            <h1 className="text-3xl sm:text-4xl font-extrabold [font-stretch:90%] text-foreground font-sans">
               {title}
             </h1>
             {badge && <div className="shrink-0">{badge}</div>}

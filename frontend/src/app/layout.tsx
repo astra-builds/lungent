@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
-import { Geist } from 'next/font/google'
-import { cn } from '@/lib/utils'
+import '@fontsource-variable/bricolage-grotesque/standard.css'
+import '@fontsource-variable/newsreader/standard.css'
+import '@fontsource-variable/newsreader/standard-italic.css'
+import '@fontsource/hind-siliguri/bengali-400.css'
+import '@fontsource/hind-siliguri/bengali-600.css'
 import { LanguageProvider } from '@/i18n'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { OfflineConnectivityBanner } from '@/components/shared/offline-connectivity-banner'
+import { AmbientStage } from '@/experience/ambient'
 import './globals.css'
-
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Lungent - Intelligent Lung Health Assessment',
@@ -29,17 +27,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn('font-sans antialiased', geist.variable)}
+      className="font-sans antialiased"
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background text-foreground flex flex-col transition-colors duration-200">
+      <body className="min-h-screen text-foreground flex flex-col transition-colors duration-200">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
           storageKey="lungent_theme"
         >
+          <AmbientStage />
           <LanguageProvider>
             <OfflineConnectivityBanner />
             {children}

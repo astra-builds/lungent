@@ -10,10 +10,10 @@ export function Footer() {
   const { dict } = useLanguage()
 
   return (
-    <footer className="border-t border-border/80 bg-muted/30 py-12 text-sm text-muted-foreground transition-colors">
-      <div className="container mx-auto px-4 sm:px-6 space-y-10">
+    <footer className="relative overflow-hidden border-t border-border bg-background/85 pt-14 pb-10 text-sm text-muted-foreground transition-colors">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 space-y-12">
         {/* Prominent Emergency and Clinical Disclaimer Banner */}
-        <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center gap-4 text-sm text-foreground">
+        <div className="rounded-3xl border border-destructive/35 bg-destructive-subtle p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center gap-4 text-sm text-foreground">
           <div className="size-10 rounded-xl bg-destructive/10 text-destructive flex items-center justify-center shrink-0">
             <AlertTriangle className="size-5" />
           </div>
@@ -45,7 +45,7 @@ export function Footer() {
 
           {/* Public Portal Navigation */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-foreground">
+            <h4 className="text-base font-bold text-foreground">
               Explore Platform
             </h4>
             <ul className="space-y-2.5 text-sm font-medium">
@@ -84,7 +84,7 @@ export function Footer() {
 
           {/* Dedicated Workspaces */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-foreground">
+            <h4 className="text-base font-bold text-foreground">
               Workspaces & Portals
             </h4>
             <ul className="space-y-2.5 text-sm font-medium">
@@ -118,7 +118,7 @@ export function Footer() {
 
           {/* Legal & Compliance */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-foreground">
+            <h4 className="text-base font-bold text-foreground">
               Legal & Transparency
             </h4>
             <ul className="space-y-2.5 text-sm font-medium">
@@ -146,6 +146,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <p className="xp-wordmark" aria-hidden="true">Lungent</p>
 
         {/* Bottom Bar */}
         <div className="border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">

@@ -73,7 +73,7 @@ export function PatientDemoClient() {
   const activeCase = patientCases[selectedCase]
 
   return (
-    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 flex flex-col selection:bg-primary/20">
+    <div className="min-h-screen xp-shell flex flex-col selection:bg-primary/20">
       {/* Top Portal Navigation Bar */}
       <header className="sticky top-0 z-40 w-full border-b border-gray-100/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md shadow-xs">
         <div className="container mx-auto flex h-16 sm:h-18 items-center justify-between px-4 sm:px-6">

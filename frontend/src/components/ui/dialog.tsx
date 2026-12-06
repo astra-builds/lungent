@@ -60,7 +60,7 @@ export function Dialog({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in-0 duration-200"
+        className="fixed inset-0 bg-[#03040f]/70 backdrop-blur-md transition-opacity animate-in fade-in-0 duration-300"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -72,7 +72,7 @@ export function Dialog({
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         className={cn(
-          "relative z-50 w-full rounded-2xl border border-border bg-card p-6 shadow-xl animate-in fade-in-0 zoom-in-95 duration-200",
+          "relative z-50 w-full rounded-3xl border border-border bg-popover p-6 sm:p-7 shadow-2xl animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-300",
           sizeClasses,
           className
         )}

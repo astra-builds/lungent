@@ -397,7 +397,7 @@ export function SelfCheckClient() {
   const progressPercent = step === 6 ? 100 : Math.round((step / 6) * 100)
 
   return (
-    <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20">
+    <div className="flex min-h-screen flex-col xp-shell selection:bg-primary/20">
       <div className="print:hidden">
         <Header />
       </div>

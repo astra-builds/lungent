@@ -31,6 +31,7 @@ import { Footer } from '@/components/layouts/footer'
 import { SectionContainer } from '@/components/layouts/section-container'
 import { AILoadingSequence } from '@/components/ai-assessment/ai-loading-sequence'
 import { InteractiveUserGuide } from '@/components/shared/interactive-user-guide'
+import { resetAmbient, setAmbient } from '@/experience/store'
 
 // Types
 interface FormData {
@@ -107,9 +108,9 @@ function RiskGauge({ score, tier }: { score: number; tier: string }) {
   const cfg = TIER_CONFIG[tier as keyof typeof TIER_CONFIG] ?? TIER_CONFIG['REVIEW']
   return (
     <div className="space-y-2">
-      <div className="flex justify-between text-xs text-muted-foreground">
+      <div className="flex items-end justify-between gap-3 text-xs text-muted-foreground">
         <span>Estimated Pulmonary Risk Score</span>
-        <span className={`font-bold text-sm ${cfg.color}`}>{(score * 100).toFixed(1)}%</span>
+        <span className={`font-extrabold text-4xl leading-none tabular-nums [font-stretch:80%] ${cfg.color}`}>{(score * 100).toFixed(1)}%</span>
       </div>
       <div className="h-3 w-full rounded-full bg-muted overflow-hidden">
         <div
@@ -351,6 +352,17 @@ export function AIAssessmentClient() {
   const isHighRiskSmoker = calculatedPackYears >= 20
   const packYearsPercent = Math.min(Math.max((calculatedPackYears / 60) * 100, 0), 100)
 
+  // The background lungs mirror what is on screen. Display only: nothing here
+  // feeds the assessment or changes its result.
+  useEffect(() => {
+    setAmbient({
+      soot: Math.min(1, calculatedPackYears / 55),
+      thinking: loading,
+      tier: !loading && result ? (result.prediction.tier as 'RULE-OUT' | 'REVIEW' | 'REFER') : null,
+    })
+  }, [calculatedPackYears, loading, result])
+  useEffect(() => resetAmbient, [])
+
   function update<K extends keyof FormData>(key: K, val: FormData[K]) {
     setForm(prev => ({ ...prev, [key]: val }))
   }
@@ -449,7 +461,7 @@ export function AIAssessmentClient() {
   const TierIcon = tierCfg?.icon ?? Shield
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-background selection:bg-primary/20">
+    <div className="relative flex min-h-screen flex-col xp-shell selection:bg-primary/20">
       {/* Calm Clinical Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden -z-10 opacity-40">
         <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-teal-600/10 dark:bg-teal-500/10 blur-3xl animate-lung-breathe" />
@@ -460,8 +472,13 @@ export function AIAssessmentClient() {
       </div>
 
       <Header />
+      <p className="xp-caption" aria-hidden="true">
+        {result && !loading
+          ? 'The lungs behind take the colour of your result level.'
+          : 'Amber shading on the lungs illustrates your pack-years.'}
+      </p>
       <main className="flex-1 py-10 sm:py-14">
-        <SectionContainer size="lg">
+        <SectionContainer size="lg" className="xl:max-w-[1600px] xl:px-[7vw]">
 
           {/* Page Header */}
           <div className="mb-10 space-y-4">
@@ -522,7 +539,7 @@ export function AIAssessmentClient() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.18 }}
-            className="max-w-3xl mx-auto rounded-2xl border border-amber-300/80 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 p-5 flex gap-3.5 shadow-xs mb-8"
+            className="max-w-3xl mx-auto xl:mx-0 xl:max-w-[44rem] rounded-2xl border border-amber-300/80 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 p-5 flex gap-3.5 shadow-xs mb-8"
           >
             <AlertTriangle className="size-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <p className="text-sm sm:text-[15px] text-amber-900 dark:text-amber-200 leading-relaxed">
@@ -531,7 +548,7 @@ export function AIAssessmentClient() {
           </motion.div>
 
           {/* Continuous Vertically Stacked Form */}
-          <div className="max-w-3xl mx-auto space-y-8">
+          <div className="max-w-3xl mx-auto xl:mx-0 xl:max-w-[44rem] space-y-8">
 
             {/* SECTION 1: Patient Demographics */}
             <motion.div
@@ -539,7 +556,7 @@ export function AIAssessmentClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.45 }}
-              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs"
+              className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-6 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)]"
             >
               <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
@@ -742,7 +759,7 @@ export function AIAssessmentClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.45 }}
-              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs"
+              className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-6 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)]"
             >
               <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
@@ -857,7 +874,7 @@ export function AIAssessmentClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.45 }}
-              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs"
+              className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-6 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)]"
             >
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div className="flex items-center gap-3">
@@ -937,7 +954,7 @@ export function AIAssessmentClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.45 }}
-              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs"
+              className="rounded-[2rem] border border-border bg-card p-6 sm:p-8 space-y-6 shadow-[0_34px_70px_-48px_rgb(4_8_40/0.7)]"
             >
               <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
@@ -1038,7 +1055,7 @@ export function AIAssessmentClient() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading}
-                className="w-full py-4 px-6 rounded-2xl bg-primary text-primary-foreground text-lg font-bold shadow-md hover:bg-primary/95 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 transition-all flex items-center justify-center gap-3 cursor-pointer"
+                className="xp-cta w-full py-5 px-6 rounded-full text-lg font-bold hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-3 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -1089,7 +1106,7 @@ export function AIAssessmentClient() {
                           <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${tierCfg.border} bg-background/80 ${tierCfg.color}`}>
                             {tierCfg.badgeText}
                           </span>
-                          <h2 className={`text-3xl sm:text-4xl font-black tracking-tight ${tierCfg.color}`}>
+                          <h2 className={`text-5xl sm:text-7xl font-extrabold leading-[0.95] [font-stretch:80%] tracking-tight ${tierCfg.color}`}>
                             {tierCfg.label}
                           </h2>
                           <p className="text-base sm:text-lg font-bold text-foreground">

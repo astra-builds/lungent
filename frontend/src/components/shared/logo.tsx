@@ -33,43 +33,17 @@ export function Logo({
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0 transition-transform group-hover:scale-105"
+      className="shrink-0 text-[#ff4a55] transition-transform duration-500 group-hover:scale-110"
       aria-hidden="true"
     >
-      {/* Background circle badge */}
-      <rect width="32" height="32" rx="8" className="fill-primary/10 dark:fill-primary/20" />
-      
-      {/* Central Airway Stem (Trachea) */}
+      {/* Windpipe, the two main bronchi and the first branchings */}
       <path
-        d="M16 6V15"
+        d="M16 3v12m0 0c-6 0-10 5-10 11m10-11c6 0 10 5 10 11M10.5 17.5l.8 9M21.5 17.5l-.8 9M12 9.5 16 13l4-3.5"
         stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        className="text-primary"
-      />
-
-      {/* Left Bronchial Arch & Lobar Flow */}
-      <path
-        d="M16 14C13 14 9 17 9 21C9 23.5 11 25.5 13.5 25.5C15 25.5 16 24 16 22.5"
-        stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-primary"
       />
-
-      {/* Right Bronchial Arch & Lobar Flow */}
-      <path
-        d="M16 14C19 14 23 17 23 21C23 23.5 21 25.5 18.5 25.5C17 25.5 16 24 16 22.5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="text-primary"
-      />
-
-      {/* Cross-vital pulse dot (assessment node) */}
-      <circle cx="16" cy="18" r="1.5" className="fill-primary" />
     </svg>
   )
 
@@ -79,11 +53,11 @@ export function Logo({
       {variant !== 'mark-only' && (
         <div className="flex flex-col leading-tight">
           <div className="flex items-baseline gap-1.5">
-            <span className={cn('font-bold tracking-tight text-foreground font-sans', currentSize.text)}>
-              Lung<span className="text-primary">ent</span>
+            <span className={cn('font-extrabold tracking-[-0.03em] text-foreground font-sans', currentSize.text)}>
+              Lungent
             </span>
             {variant === 'full' && (
-              <span className="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded">
+              <span className="hidden sm:inline-block text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                 Clinical
               </span>
             )}

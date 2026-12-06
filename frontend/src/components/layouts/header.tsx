@@ -42,6 +42,14 @@ export function Header() {
   const [portalsDropdownOpen, setPortalsDropdownOpen] = useState(false)
   const portalsRef = useRef<HTMLDivElement>(null)
   const [prevPathname, setPrevPathname] = useState(pathname)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Strict RBAC Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -245,21 +253,28 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-[100] relative overflow-visible w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 shadow-xs">
-      <div className="container mx-auto flex h-[72px] sm:h-20 items-center justify-between px-4 sm:px-6">
+    <header
+      className={cn(
+        'xp-header sticky top-0 z-[100] overflow-visible w-full border-b transition-[background-color,border-color] duration-300',
+        scrolled || mobileMenuOpen
+          ? 'border-border bg-background/70 backdrop-blur-xl backdrop-saturate-150'
+          : 'border-transparent bg-transparent'
+      )}
+    >
+      <div className="mx-auto flex h-[72px] w-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
         {/* Brand Logo */}
         <Logo size="md" variant="compact" href="/" />
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+        <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-0.5 whitespace-nowrap">
           {/* Home */}
           <Link
             href="/"
             className={cn(
-              'relative px-3 py-2 rounded-xl transition-all duration-200 text-sm xl:text-[15px] font-medium',
+              'relative px-3 py-2 rounded-full transition-all duration-200 text-sm font-medium',
               pathname === '/'
-                ? 'bg-primary/10 text-primary font-bold shadow-xs border border-primary/25'
-                : 'text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 hover:scale-[1.02]'
+                ? 'bg-primary/15 text-foreground font-semibold'
+                : 'text-muted-foreground hover:text-foreground hover:bg-primary/10'
             )}
             aria-current={pathname === '/' ? 'page' : undefined}
           >
@@ -270,10 +285,10 @@ export function Header() {
           <Link
             href="/ai-assessment"
             className={cn(
-              'relative px-3 py-2 rounded-xl transition-all duration-200 text-sm xl:text-[15px] font-medium',
+              'relative px-3 py-2 rounded-full transition-all duration-200 text-sm font-medium',
               pathname.startsWith('/ai-assessment')
-                ? 'bg-primary/10 text-primary font-bold shadow-xs border border-primary/25'
-                : 'text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 hover:scale-[1.02]'
+                ? 'bg-primary/15 text-foreground font-semibold'
+                : 'text-muted-foreground hover:text-foreground hover:bg-primary/10'
             )}
             aria-current={pathname.startsWith('/ai-assessment') ? 'page' : undefined}
           >
@@ -292,10 +307,10 @@ export function Header() {
                 type="button"
                 onClick={() => setPortalsDropdownOpen(!portalsDropdownOpen)}
                 className={cn(
-                  'relative flex items-center gap-1 px-3 py-2 rounded-xl transition-all duration-200 text-sm xl:text-[15px] font-medium cursor-pointer',
+                  'relative flex items-center gap-1 px-3 py-2 rounded-full transition-all duration-200 text-sm font-medium cursor-pointer',
                   isPortalsActive
-                    ? 'bg-primary/10 text-primary font-bold shadow-xs border border-primary/25'
-                    : 'text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 hover:scale-[1.02]'
+                    ? 'bg-primary/15 text-foreground font-semibold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-primary/10'
                 )}
                 aria-expanded={portalsDropdownOpen}
                 aria-haspopup="true"
@@ -307,7 +322,7 @@ export function Header() {
               </button>
 
               {portalsDropdownOpen && (
-                <div className="absolute top-full left-0 mt-1 w-80 rounded-2xl border border-gray-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 p-2 shadow-2xl backdrop-blur-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150 space-y-1">
+                <div className="absolute top-full left-0 mt-1 w-80 whitespace-normal rounded-3xl border border-border bg-popover p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 space-y-1">
                   <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground border-b border-border/40 mb-1 flex items-center justify-between">
                     <span>Authorized Portals</span>
                     <span className="text-[10px] font-semibold text-primary">{userRole}</span>
@@ -348,10 +363,10 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'relative px-3 py-2 rounded-xl transition-all duration-200 text-sm xl:text-[15px] font-medium',
+                  'relative px-3 py-2 rounded-full transition-all duration-200 text-sm font-medium',
                   active
-                    ? 'bg-primary/10 text-primary font-bold shadow-xs border border-primary/25'
-                    : 'text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 hover:scale-[1.02]'
+                    ? 'bg-primary/15 text-foreground font-semibold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-primary/10'
                 )}
                 aria-current={active ? 'page' : undefined}
               >
@@ -362,7 +377,7 @@ export function Header() {
         </nav>
 
         {/* Desktop CTAs & Theme Toggle */}
-        <div className="hidden lg:flex items-center gap-2 xl:gap-3">
+        <div className="hidden xl:flex shrink-0 items-center gap-2 whitespace-nowrap">
           <ThemeToggle />
 
           {isAuthenticated ? (
@@ -370,13 +385,13 @@ export function Header() {
               {/* User Role Badge */}
               <div
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold tracking-tight',
+                  'flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold tracking-tight max-w-[12rem]',
                   userRole ? ROLE_DESCRIPTIONS[userRole]?.badgeColor : 'border-border text-foreground bg-muted'
                 )}
                 title={`Active Role: ${userRole}`}
               >
                 <User className="size-3.5" />
-                <span>{userRole || 'Signed In'}</span>
+                <span className="truncate">{userRole || 'Signed In'}</span>
               </div>
 
               {/* Sign Out Button with Loading State */}
@@ -411,7 +426,7 @@ export function Header() {
                 className={buttonVariants({
                   variant: 'ghost',
                   size: 'default',
-                  className: 'text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary',
+                  className: 'text-sm font-semibold',
                 })}
               >
                 <LogIn className="size-4 mr-1.5" />
@@ -423,7 +438,7 @@ export function Header() {
                 className={buttonVariants({
                   variant: 'default',
                   size: 'default',
-                  className: 'text-sm font-bold shadow-sm hover:scale-105 active:scale-98 transition-all duration-200 hover:shadow-md hover:shadow-primary/25',
+                  className: 'xp-cta text-sm font-bold',
                 })}
               >
                 <span>Get Started</span>
@@ -434,7 +449,7 @@ export function Header() {
         </div>
 
         {/* Mobile Action Controls */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-2">
           <ThemeToggle />
 
           <button
@@ -443,7 +458,7 @@ export function Header() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={t('nav.toggleMenu')}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-border text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring cursor-pointer transition-transform active:scale-95"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-input bg-card text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring cursor-pointer transition-transform active:scale-95"
           >
             {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -461,7 +476,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="absolute top-full left-0 w-full z-[100] bg-white dark:bg-slate-950 shadow-lg border-b border-slate-200 dark:border-slate-800 flex flex-col p-6 gap-4 max-h-[calc(100vh-80px)] overflow-y-auto"
+            className="absolute top-full left-0 w-full z-[100] bg-background shadow-2xl border-b border-border flex flex-col p-6 gap-4 max-h-[calc(100dvh-72px)] overflow-y-auto xl:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-3">
               {/* Authenticated Role Status Banner in Mobile */}

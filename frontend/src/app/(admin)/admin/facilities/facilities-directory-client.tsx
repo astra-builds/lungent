@@ -291,7 +291,7 @@ export function FacilitiesDirectoryClient() {
                 className="pl-9"
               />
             </div>
-            <div className="flex flex-wrap gap-2 items-center">
+            <div className="flex flex-wrap gap-2 items-center [&>div]:w-auto">
               <Select
                 value={selectedDivision}
                 onChange={(e) => setSelectedDivision(e.target.value)}
