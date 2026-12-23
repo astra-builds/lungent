@@ -192,7 +192,7 @@ export function HomeClient() {
         </section>
 
         {/* 4. Model Performance, read on the lightbox */}
-        <section className="xp-evidence" data-chapter="evidence" data-cover>
+        <section className="xp-evidence" data-chapter="evidence">
           <ModelPerformanceSection />
         </section>
 

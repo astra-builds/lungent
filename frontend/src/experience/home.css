@@ -68,16 +68,12 @@ main .xp-title { animation: none; font-size: min(6.5vw, 12svh); line-height: 0.9
 .xp-stat:nth-child(3) b { color: var(--warning); }
 .xp-stat p { font-size: 1.04rem; line-height: 1.55; color: var(--muted-foreground); }
 
-.xp-evidence { position: relative; isolation: isolate; padding: 110px 0 90px; min-height: 100svh; border-top: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--background) 55%, transparent) 0, var(--background) 240px); }
-.xp-evidence-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 38% at 50% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent), radial-gradient(40% 30% at 85% 45%, rgb(255 125 150 / 0.07), transparent); }
-.xp-panel { background: var(--card); }
-.xp-well { background: color-mix(in srgb, var(--background) 55%, transparent); }
-@media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (pointer: fine) {
-  @supports (animation-timeline: view()) {
-    .xp-evidence { animation: xp-lens linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-  }
-}
-@keyframes xp-lens { from { clip-path: circle(8% at 50% 0%); } to { clip-path: circle(150% at 50% 0%); } }
+/* Transparent on purpose: the shared lung/star stage keeps animating behind the whole section. */
+.xp-evidence { position: relative; padding: 110px 0 90px; }
+.xp-panel { background-color: rgb(10 15 50 / 0.78); border-color: rgb(189 235 255 / 0.16); }
+:root:not(.dark) .xp-panel { background-color: rgb(255 255 255 / 0.82); }
+.xp-well { background-color: rgb(5 7 26 / 0.45); }
+:root:not(.dark) .xp-well { background-color: rgb(233 238 250 / 0.7); }
 
 /* The films swing in at an angle, so their corners are clipped rather than widening the page. */
 .xp-care { position: relative; overflow-x: clip; padding: 130px var(--edge) 110px; max-width: 1560px; margin: 0 auto; width: 100%; }

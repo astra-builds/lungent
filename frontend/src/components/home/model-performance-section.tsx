@@ -69,8 +69,7 @@ export function ModelPerformanceSection() {
   return (
     <section className="relative pt-4 pb-4 sm:pb-6 overflow-hidden">
       {/* Pulmonary Ambient Glow */}
-      <div aria-hidden="true" className="xp-evidence-glow" />
-
+      
       <SectionContainer size="lg">
         {/* Section Header */}
         <motion.div
