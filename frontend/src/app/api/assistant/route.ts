@@ -7,6 +7,7 @@ import { createRateLimiter } from '@/modules/assistant/rate-limit'
 import { answerLanguage } from '@/modules/assistant/language'
 import { detectRedFlags } from '@/modules/assistant/red-flags'
 import { searchPassages } from '@/modules/assistant/store'
+import { ResultContextSchema } from '@/modules/assistant/result-context'
 import { MAX_QUESTION, type AssistantEvent } from '@/modules/assistant/types'
 
 export const maxDuration = 60
@@ -14,6 +15,7 @@ export const maxDuration = 60
 const Body = z.object({
   question: z.string().trim().min(2).max(MAX_QUESTION),
   locale: z.enum(['en', 'bn']).default('en'),
+  context: ResultContextSchema.optional(),
 })
 
 const MAX_BYTES = 8_000
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
   }
   const parsed = Body.safeParse(json)
   if (!parsed.success) return refuse(400, 'invalid')
-  const { question, locale } = parsed.data
+  const { question, locale, context } = parsed.data
 
   const abort = new AbortController()
   const own = perCaller(caller)
@@ -85,5 +87,5 @@ export async function POST(request: Request) {
   }
 
   const signal = AbortSignal.any([request.signal, abort.signal])
-  return stream(answerQuestion(question, locale, { provider: createProvider(), search: searchPassages }, signal), abort)
+  return stream(answerQuestion(question, locale, { provider: createProvider(), search: searchPassages }, signal, context), abort)
 }

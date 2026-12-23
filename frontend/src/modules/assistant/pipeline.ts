@@ -3,7 +3,8 @@
 import { decisionRequest, readDecision, THRESHOLDS, type Decision } from './decision'
 import { answerLanguage } from './language'
 import { ProviderError, type Provider } from './openrouter'
-import { answerPrompt, citedNumbers, citeSources, NOT_COVERED } from './prompt'
+import { answerPrompt, citedNumbers, citeSources, NOT_COVERED, resultPrompt } from './prompt'
+import { guidanceQuery, type ResultContext } from './result-context'
 import { detectRedFlags } from './red-flags'
 import type { AssistantEvent, FailureReason, Lang, Passage } from './types'
 
@@ -29,7 +30,8 @@ export async function* answerQuestion(
   question: string,
   chosen: Lang,
   { provider, search }: PipelineDeps,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  context?: ResultContext
 ): AsyncGenerator<AssistantEvent> {
   const lang = answerLanguage(question, chosen)
   const flags = detectRedFlags(question)
@@ -37,15 +39,17 @@ export async function* answerQuestion(
   if (flags.length) yield { type: 'urgent', flags }
 
   yield { type: 'status', step: 'searching' }
+  // With a result, look for guidance that fits it even when the question is vague.
+  const searching = context ? `${question}. ${guidanceQuery(context)}` : question
   let vector: number[] | null = null
   try {
-    vector = await provider.embed(question, signal)
+    vector = await provider.embed(searching, signal)
   } catch (error) {
     report('embedding', error)
   }
   let passages: Passage[] = []
   try {
-    passages = await search(question, vector, CANDIDATES)
+    passages = await search(searching, vector, CANDIDATES)
   } catch (error) {
     report('search', error)
   }
@@ -70,18 +74,20 @@ export async function* answerQuestion(
       yield { type: 'done', outcome: 'urgent' }
       return
     }
-    if (decision.lung < THRESHOLDS.lung) {
+    // About their own result, the question is already in scope; the answer prompt keeps it there.
+    if (!context && decision.lung < THRESHOLDS.lung) {
       yield { type: 'done', outcome: 'off_topic' }
       return
     }
   }
-  if (decision?.boundary) {
+  // Explaining the score shown is not diagnosing, and the answer prompt forbids diagnosing.
+  if (decision?.boundary && !(context && decision.boundary === 'diagnosis')) {
     yield { type: 'done', outcome: 'boundary', boundary: decision.boundary }
     return
   }
 
   const usable = (decision ? decision.supported : clearMatches(passages)).slice(0, USED)
-  if (!usable.length) {
+  if (!usable.length && !context) {
     yield { type: 'done', outcome: 'not_covered' }
     return
   }
@@ -92,7 +98,7 @@ export async function* answerQuestion(
   let answer = ''
   let sent = 0
   try {
-    for await (const text of provider.generate(answerPrompt(question, sources, lang), signal)) {
+    for await (const text of provider.generate(context ? resultPrompt(question, context, sources, lang) : answerPrompt(question, sources, lang), signal)) {
       answer += text
       // Hold the opening back until it cannot be the "not covered" signal.
       const opening = answer.trimStart()
@@ -111,7 +117,8 @@ export async function* answerQuestion(
     return
   }
   // An answer that cites nothing real is not shown as an answer.
-  const cited = citedNumbers(answer).some((n) => n >= 1 && n <= sources.length)
+  // About a result, restating the person's own numbers needs no citation; guidance still does (the prompt asks for it).
+  const cited = context || citedNumbers(answer).some((n) => n >= 1 && n <= sources.length)
   if (answer.includes(NOT_COVERED) || !cited) {
     yield { type: 'done', outcome: 'not_covered' }
     return

@@ -32,6 +32,9 @@ import { SectionContainer } from '@/components/layouts/section-container'
 import { AILoadingSequence } from '@/components/ai-assessment/ai-loading-sequence'
 import { InteractiveUserGuide } from '@/components/shared/interactive-user-guide'
 import { resetAmbient, setAmbient } from '@/experience/store'
+import { ResultAdvisor } from '@/modules/assistant/components/result-advisor'
+import '@/modules/assistant/components/assistant.css'
+import { buildResultContext } from '@/modules/assistant/build-context'
 
 // Types
 interface FormData {
@@ -199,6 +202,8 @@ export function AIAssessmentClient() {
 
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<AnalyzeResponse | null>(null)
+  // The answers as they were when the assessment ran, so later edits cannot change what the assistant is told.
+  const [submittedForm, setSubmittedForm] = useState<FormData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [downloading, setDownloading] = useState(false)
   const resultRef = useRef<HTMLDivElement>(null)
@@ -401,6 +406,7 @@ export function AIAssessmentClient() {
     try {
       console.log('[Lungent Assessment] Initiating AI stratification request with input:', input)
       const res = await analyzePatient(input)
+      setSubmittedForm({ ...form })
       setResult(res)
     } catch (e: unknown) {
       console.error('AI API Error Details:', e)
@@ -456,6 +462,8 @@ export function AIAssessmentClient() {
     if (!result?.summary) return ''
     return result.summary.replace(/(\d+\.\d{2,})/g, (m) => Number(m).toFixed(1))
   }, [result?.summary])
+
+  const advisorContext = useMemo(() => (result && submittedForm ? buildResultContext({ form: submittedForm, prediction: result.prediction }) : null), [submittedForm, result])
 
   const tierCfg = result ? (TIER_CONFIG[result.prediction.tier as keyof typeof TIER_CONFIG] ?? TIER_CONFIG['REVIEW']) : null
   const TierIcon = tierCfg?.icon ?? Shield
@@ -1160,6 +1168,11 @@ export function AIAssessmentClient() {
                         </div>
                       )}
                     </div>
+
+                    {/* A fresh result remounts the advisor, which starts a new conversation. */}
+                    {advisorContext && (
+                      <ResultAdvisor key={`${advisorContext.tier}-${advisorContext.scorePercent}-${advisorContext.profile.packYears}-${advisorContext.profile.ageBand}-${advisorContext.profile.bmi}`} context={advisorContext} />
+                    )}
 
                     {/* TWO-COLUMN GRID BELOW TOP GROUP: SHAP + Environmental Data */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

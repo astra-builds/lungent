@@ -3,12 +3,13 @@
 import * as React from 'react'
 import { resetAmbient, setAmbient } from '@/experience/store'
 import { applyEvent, failed, newTurn, readEvents, unavailable, type Turn } from '../conversation'
+import type { ResultContext } from '../result-context'
 import type { Lang } from '../types'
 
 const TIMEOUT_MS = 65_000
 
 /** Holds the conversation in memory only: nothing is written to the device or a database. */
-export function useConversation() {
+export function useConversation(context?: ResultContext) {
   const [turns, setTurns] = React.useState<Turn[]>([])
   const running = React.useRef<AbortController | null>(null)
   const nextId = React.useRef(1)
@@ -38,7 +39,7 @@ export function useConversation() {
       const response = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: turn.question, locale: chosen }),
+        body: JSON.stringify({ question: turn.question, locale: chosen, ...(context ? { context } : {}) }),
         signal: controller.signal,
       })
       if (response.status === 401) return update((t) => failed(t, { outcome: 'signed_out' }))
@@ -53,7 +54,7 @@ export function useConversation() {
     } finally {
       clearTimeout(timer)
     }
-  }, [])
+  }, [context])
 
   const ask = React.useCallback(
     (question: string, chosen: Lang) => {
